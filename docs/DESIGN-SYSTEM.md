@@ -1,0 +1,54 @@
+# African Intelligence. Global Elegance.
+
+## Creative concept
+
+An editorial institution: the confidence of a publishing house, the warmth of a learning community and the ambition of a global women’s movement. The intended response is belonging with possibility. The homepage introduces transformation before the internal curriculum structure.
+
+The official OpenAI `frontend-app-builder` skill was read at `/home/frankd/.codex/.tmp/plugins/plugins/build-web-apps/skills/frontend-app-builder/SKILL.md`, including its image concept reference. The imagegen skill was also read and used. `frontend-skill` was not installed; an attempted official installer request for `openai/skills` → `skills/.curated/frontend-skill` returned “Skill path not found”. Work continued with the available official skill and the user’s supplied art direction. The linked OpenAI frontend article was consulted as a reference.
+
+## Visual reference
+
+`design-concept.png` is the generated four-panel direction board: homepage, publishing, curriculum and membership. It establishes the ivory field, expressive serif scale, restrained institutional navigation, sharp buttons, fine rules and publishing treatments. Its invented sample book and level names are deliberately excluded; the original Academy content takes precedence. The board is an art-direction reference rather than approved organisational content.
+
+The implementation uses an independently generated campaign photograph, original verified book covers and a mobile composition that places readable typography before the photograph. The hero uses a neutral edge fade to integrate the asset into the ivory canvas; no violet photographic wash is used.
+
+## Tokens
+
+| Purpose | Value |
+| --- | --- |
+| Foundation | Warm ivory `#FAF7F1` |
+| Institutional ink | Aubergine `#201A34` |
+| Campaign violet | `#57378C` |
+| Champagne highlight | `#D9AC65` |
+| Accessible small gold text | `#80572D` |
+| Body | `#25232B` |
+| Muted text | `#65556E` |
+| Quiet rule | `#DCD5D0` |
+| Editorial lavender | `#E9E1EF` |
+| Warm secondary field | `#EEE9E1` |
+
+CSS variables and Tailwind theme tokens live in `src/styles.css`. Text contrast is adjusted by surface rather than applying gold or muted lavender indiscriminately.
+
+## Typography and spacing
+
+Cormorant Garamond Regular and Italic pair with Manrope. Fonts are self-hosted WOFF2 assets. Large headlines use fluid `clamp()` sizing and tight editorial tracking; body text uses generous line height. Interface labels remain a separate sans-serif system. Display typography varies by composition: the hero, institutional statement, publishing feature and closing campaign have different scales.
+
+Page gutters range from 22px on mobile to 100px on wide screens. Section spacing ranges from 65px to 120px. Content width caps at 1440px. Fine horizontal rules organise information without putting every element in a card.
+
+## Component language
+
+Rectangular buttons, underlined directional links, numbered editorial rows, native disclosure accordions, book-cover shelves, open pricing rows and inset paper surfaces. Icons use Lucide with restrained outline weights. No generic trust badges, fictional statistics, testimonials or partner logos are present.
+
+## Image direction
+
+Campaign imagery expresses African intellectual and professional confidence through warm architectural light, natural expressions and intergenerational collaboration. These are conceptual brand assets, not documentary depictions. The founder area uses her real book cover because an approved portrait was not available. See `IMAGERY.md` for provenance and prompts.
+
+## Responsive and motion principles
+
+The homepage changes composition on mobile: clear copy, then a full-width image. Catalogues use two book columns on mobile, three at intermediate widths and four on desktop. Pricing rows become purposeful two-column compositions before their CTA. Institutions and editorial stories become a single reading column. Mobile navigation uses expandable groups.
+
+Motion for React provides modest one-time editorial reveals. CSS handles small hover feedback. Reduced-motion preferences suppress reveals and smooth scrolling. Navigation never hijacks scrolling or delays access to content.
+
+## Accessibility
+
+Skip link, semantic landmarks, one h1 per route, visible focus, native dialog focus containment, labelled inputs, inline validation, live status text and keyboard-operated audience tabs. Small accent text was darkened after axe contrast findings. No certification is claimed. Automated checks supplement rather than replace human assistive-technology review.

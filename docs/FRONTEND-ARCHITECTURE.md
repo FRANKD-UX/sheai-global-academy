@@ -1,0 +1,47 @@
+# Frontend architecture
+
+## Stack and structure
+
+React and TypeScript run on Vite with Tailwind CSS v4. Motion for React supplies restrained reveals; React Router handles routes; Lucide provides icons; React Hook Form and Zod validate interest forms. Vitest checks domain logic and catalogue integrity. Playwright and axe inspect the working browser experience.
+
+- `src/main.tsx`: route composition, lazy feature modules and per-route metadata.
+- `src/components/Layout.tsx`: branding, navigation, mobile experience, footer and newsletter dialog.
+- `src/components/UI.tsx`: links, buttons, page introductions, books, FAQs, breadcrumbs and motion primitives.
+- `src/components/Forms.tsx`: local validation, honest review states and private story reflection.
+- `src/pages/Home.tsx`: flagship marketing narrative and editorial curriculum/audience interactions.
+- `src/pages/Catalogue.tsx`: typed catalogue filters and detail pages.
+- `src/pages/FutureMap.tsx`: local questionnaire and transparent recommendation presentation.
+- `src/pages/Membership.tsx`: selection, billing, currencies and planned-benefit comparison.
+- `src/pages/Editorial.tsx`: long-form institutional and organisational narratives.
+- `src/pages/Community.tsx`, `Events.tsx`, `Utility.tsx`: distinct magazine, event and utility experiences.
+- `src/data/library.json`: verified books, chapter outlines and ten levels.
+- `src/data/applied-chapters.json`: Book One’s ten applied chapter topics.
+- `src/data/content.ts`: models, paths, curriculum helpers, navigation, FAQs and workshop topics.
+- `src/data/pages.ts`: structured long-form page content.
+- `src/hooks/useSaved.ts`: resilient, non-sensitive local preferences.
+- `src/lib/recommend.ts`: deterministic Future Map rules.
+- `scripts/routes.mjs`: complete static route inventory.
+- `scripts/seo.mjs`: sitemap and robots generation.
+- `scripts/prerender.mjs`: optional browser-based static rendering.
+
+## State and privacy
+
+Catalogue filters use local React state; a level can also initialise from a route query. Global search uses `?q=`. Contact interest uses `?interest=`. Membership selection lives in page state and can initialise from `?plan=`. No personal answers are encoded in URLs.
+
+Only book/pathway/workshop IDs are persisted in localStorage. Malformed or unavailable storage falls back to memory. Future Map answers, stories and form values remain in component memory. Navigating away or refreshing clears them. Story drafts are not stored, unlike the original implementation.
+
+## Routing and hosting
+
+All requested static public paths exist. Book, pathway, workshop, event and theme detail routes resolve meaningful local data. Unknown slugs display the custom 404. Legacy room hashes map to the new public structure; book and level hashes also map to the corresponding detail routes. Static hosting uses a Netlify SPA fallback. Optional prerendering creates actual HTML files before that fallback.
+
+## Performance
+
+Public feature areas are lazy-loaded. React/router, Motion and form dependencies have separate vendor chunks. Campaign photographs are WebP; covers have explicit dimensions and lazy loading; the hero has fetch priority. Fonts are local WOFF2. The initial content includes the verified book outline data to support local search without services. There are no analytics or external runtime API requests.
+
+## Extension boundaries
+
+Future content management can replace structured local data behind the existing models. Authentication, enrolment, enquiries, payments, assessments and credential issuance should be implemented behind explicit service adapters. UI selection must not become a trusted authorisation or payment record.
+
+## QA
+
+The automated suite covers public rendering, catalogue details, navigation, filtering, saved preferences, Future Map, membership forms, search, dialogs, privacy, legacy routing, seven responsive widths and representative axe scans. Visual QA is documented separately with desktop and mobile screenshots.

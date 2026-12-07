@@ -1,0 +1,152 @@
+import { useLocation } from "react-router-dom";
+import { pages } from "../data/pages";
+import { ArrowLink, Closing, PageIntro, Reveal } from "../components/UI";
+import { InterestForm, StoryForm } from "../components/Forms";
+import { PassportVisual } from "./Home";
+import NotFound from "./NotFound";
+export default function Editorial() {
+  const { pathname } = useLocation();
+  const p = pages[pathname];
+  if (!p) return <NotFound />;
+  const institutional =
+    pathname.includes("institutions") ||
+    ["/partnerships", "/sponsorship"].includes(pathname);
+  return (
+    <div
+      className={`editorial-page ${p.theme || ""} ${institutional ? "institutional-page" : ""}`}
+    >
+      <PageIntro
+        eyebrow={p.eyebrow}
+        title={p.title}
+        description={p.description}
+        dark={p.theme === "dark"}
+      >
+        {p.image === "founder" ? (
+          <span className="intro-signature">
+            From Sikwane,
+            <br />
+            <em>to the world.</em>
+          </span>
+        ) : null}
+      </PageIntro>
+      {p.image && (
+        <figure
+          className={`editorial-image wrap ${p.image === "founder" ? "founder-image" : ""}`}
+        >
+          <img
+            src={`/images/${p.image === "founder" ? "book-one-original.jpg" : "community.webp"}`}
+            alt={
+              p.image === "founder"
+                ? "Book One by Pretty Segwai Themba"
+                : "Conceptual editorial scene of African women in conversation"
+            }
+            width="1536"
+            height="1024"
+          />
+          <figcaption>
+            {p.image === "founder"
+              ? "The opening book by Pretty Segwai Themba · The Future Belongs to Her"
+              : "Conceptual campaign imagery · An expression of the SHE.AI learning vision"}
+          </figcaption>
+        </figure>
+      )}
+      {p.quote && (
+        <section className="wrap editorial-quote section">
+          <span aria-hidden="true">“</span>
+          <blockquote>{p.quote}</blockquote>
+          <p>THE PRINCIPLE THAT BEGINS THE JOURNEY</p>
+        </section>
+      )}
+      {pathname === "/passport" && (
+        <section className="passport-detail-art">
+          <PassportVisual />
+        </section>
+      )}
+      <div className="editorial-body wrap section">
+        <aside>
+          <span className="eyebrow">EXPLORE THIS CHAPTER</span>
+          {p.sections.map((s, i) => (
+            <a href={`#chapter-${i}`} key={s.title}>
+              {String(i + 1).padStart(2, "0")} <span>{s.title}</span>
+            </a>
+          ))}
+          <div className="editorial-related">
+            {p.links.map(([label, to]) => (
+              <ArrowLink to={to} key={to}>
+                {label}
+              </ArrowLink>
+            ))}
+          </div>
+        </aside>
+        <div>
+          {p.sections.map((s, i) => (
+            <Reveal className="editorial-chapter" key={s.title}>
+              <section id={`chapter-${i}`}>
+                <p className="eyebrow">
+                  {String(i + 1).padStart(2, "0")} / {p.eyebrow}
+                </p>
+                <h2>{s.title}</h2>
+                <p>{s.text}</p>
+                {s.items && (
+                  <ul className="plain-list">
+                    {s.items.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      {pathname === "/community/her-story" && (
+        <section className="story-section section">
+          <div className="wrap two-col">
+            <div>
+              <p className="eyebrow">A SPACE FOR YOUR WORDS</p>
+              <h2>
+                Tell it only
+                <br />
+                <em>if you choose.</em>
+              </h2>
+              <p>
+                Begin with a moment technology changed your work or home. A time
+                your knowledge was not counted. A decision you wish you had been
+                part of.
+              </p>
+            </div>
+            <StoryForm />
+          </div>
+        </section>
+      )}
+      {p.form && (
+        <section className="enquiry-section section">
+          <div className="wrap two-col">
+            <div>
+              <p className="eyebrow">LET’S BEGIN A CONVERSATION</p>
+              <h2>
+                {institutional
+                  ? "Your people. Our shared possibility."
+                  : "Every next chapter begins somewhere."}
+              </h2>
+              <p>
+                Explore your interest below or reach the team through the
+                verified WhatsApp contact.
+              </p>
+              <a
+                className="text-link"
+                href="https://wa.me/26778594449"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp the SHE.AI team ↗
+              </a>
+            </div>
+            <InterestForm kind={p.form} />
+          </div>
+        </section>
+      )}
+      <Closing />
+    </div>
+  );
+}

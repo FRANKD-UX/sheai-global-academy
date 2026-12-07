@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sheaiglobalacademy.netlify.app/sitemap.xml
