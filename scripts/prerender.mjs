@@ -3,6 +3,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 import { routes } from "./routes.mjs";
+import { auditSharingHtml } from "./sharing-html.mjs";
 import {
   normalizeSnapshotAssets,
   assertProductionHtml,
@@ -115,6 +116,7 @@ try {
   console.log(
     `Audited ${audited} production HTML files: no environment-specific asset references.`,
   );
+  auditSharingHtml({ directory: "dist", siteUrl: origin, routes });
   fs.writeFileSync("dist/.nojekyll", "");
   console.log(
     `Prerendered ${routes.length} routes and a custom 404 into dist/.`,

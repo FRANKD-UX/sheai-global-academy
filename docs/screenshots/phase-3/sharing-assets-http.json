@@ -1,0 +1,77 @@
+[
+  {
+    "file": "images/social/academy.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/books.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/conference.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/girls.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/high-tea.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/home.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/membership.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/partnerships.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/passport.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "images/social/voices.jpg",
+    "status": 200,
+    "type": "image/jpeg"
+  },
+  {
+    "file": "favicon.svg",
+    "status": 200,
+    "type": "image/svg+xml"
+  },
+  {
+    "file": "favicon-32.png",
+    "status": 200,
+    "type": "image/png"
+  },
+  {
+    "file": "apple-touch-icon.png",
+    "status": 200,
+    "type": "image/png"
+  },
+  {
+    "file": "icon-192.png",
+    "status": 200,
+    "type": "image/png"
+  },
+  {
+    "file": "icon-512.png",
+    "status": 200,
+    "type": "image/png"
+  }
+]

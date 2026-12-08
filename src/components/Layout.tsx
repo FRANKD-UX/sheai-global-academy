@@ -69,13 +69,14 @@ export default function Layout() {
     function key(e: KeyboardEvent) {
       if (e.key === "Escape") {
         if (menu) document.getElementById(`nav-${menu}`)?.focus();
+        if (mobile) document.getElementById("mobile-menu-toggle")?.focus();
         setMenu(null);
         setMobile(false);
       }
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [menu]);
+  }, [menu, mobile]);
   useEffect(() => {
     document.body.style.overflow = mobile ? "hidden" : "";
     return () => {
@@ -94,7 +95,7 @@ export default function Layout() {
       {announcement && (
         <div className="announcement">
           <Link to="/learn/books/the-future-belongs-to-her">
-            A new chapter begins. Discover Book One, now in editorial{" "}
+            Discover Book One · The Future Belongs to Her · In editorial{" "}
           </Link>
           <button
             aria-label="Dismiss announcement"
@@ -147,6 +148,7 @@ export default function Layout() {
               aria-label={mobile ? "Close navigation" : "Open navigation"}
               aria-expanded={mobile}
               aria-controls="mobile-navigation"
+              id="mobile-menu-toggle"
               className="mobile-toggle icon-button"
               onClick={() => setMobile(!mobile)}
             >
@@ -260,6 +262,15 @@ export default function Layout() {
                 ))}
             </div>
           </div>
+          <nav
+            className="footer-participation"
+            aria-label="Participation and institution"
+          >
+            <Link to="/about/founder">Our founder</Link>
+            <Link to="/about/institute">The Institute</Link>
+            <Link to="/membership">Membership options</Link>
+            <Link to="/membership/founding">Founding membership</Link>
+          </nav>
           <div className="footer-middle">
             <div>
               <p className="eyebrow">STAY PART OF THE CONVERSATION</p>

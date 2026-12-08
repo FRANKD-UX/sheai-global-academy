@@ -135,7 +135,7 @@ export default function Catalogue({
               Bring it to your organisation
             </ButtonLink>
             <ButtonLink secondary to="/contact?interest=Open%20workshop">
-              Join an open workshop
+              Enquire about open workshops
             </ButtonLink>
           </div>
         ) : (
