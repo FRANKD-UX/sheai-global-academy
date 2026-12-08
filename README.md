@@ -33,7 +33,10 @@ The Playwright configuration uses `/usr/bin/google-chrome` in this workspace. El
 - Thirty planned Book One workshop topics with search, level/category/status filters and detail pages.
 - Book, pathway and workshop interests saved as identifiers in localStorage.
 - A six-question Future Map with transparent local recommendation rules.
+- Ask Kitso, a deterministic guided Academy assistant with verified responses.
+- A central launch-readiness overview with consistent product statuses.
 - Membership selection, monthly/yearly comparison and verified USD/BWP/ZAR prices.
+- A focused Join experience that carries a validated membership selection into an intentional contact action.
 - Institutional, community, founder, girls, events and sponsorship experiences.
 - Consent-aware private story reflection and validated interest forms.
 - Native accessible newsletter dialog, mobile navigation, mega menus, search, accordions and curriculum/audience explorers.
@@ -49,7 +52,14 @@ Book One is in editorial; the remaining titles are forthcoming. The 3,000-worksh
 
 ## Deployment
 
-`npm run build` produces `dist/`. Netlify can use the included `netlify.toml` and `_redirects`. No environment variables or credentials are required. For a different canonical domain, set `SITE_URL` when building and update organisation/OG metadata in `index.html` before public launch.
+`npm run build` produces `dist/`. Netlify can use the included `netlify.toml` and `_redirects`. The default build targets the existing GitHub Pages subdirectory. For root hosting, set `SITE_URL` to the approved root origin and `BASE_PATH=/`; metadata is derived from that configuration.
+
+Phase 3 is published at the documented GitHub Pages URL. Phase 3.1 customer
+experience and launch-readiness refinements are currently implemented in source
+for review and have not been published. Deployment requires separate approval.
+Use `INDEXING_MODE=preview` for a noindex review build or the default
+`INDEXING_MODE=public` for an approved public build. See
+[`docs/CUSTOM-DOMAIN-READINESS.md`](docs/CUSTOM-DOMAIN-READINESS.md).
 
 For search engines that do not execute JavaScript, run:
 
@@ -89,7 +99,7 @@ Prerendering normalizes browser-generated preload URLs to the configured deploym
 
 ## Phase 3 and current refinement status
 
-Phase 3 was merged as c998dff and published to GitHub Pages as 12391f5. The `phase-3.1/client-experience` branch contains the next review refinement and is not yet deployed. It includes targeted mobile, founder, footer and catalogue refinements, ten branded social graphics and expanded favicon assets. All public products retain their availability labels and frontend-only interactions.
+Phase 3 was merged as c998dff and published to GitHub Pages as 12391f5. Phase 3.1 reconciles the client-experience work with subsequent Figma changes on `main`; publishing the generated site remains a separate step. It includes targeted mobile, founder, footer and catalogue refinements, ten branded social graphics and expanded favicon assets. All public products retain their availability labels and frontend-only interactions.
 
 - [Refinement report](docs/PHASE-3-FINAL-POLISH.md)
 - [Client asset and approval checklist](docs/CLIENT-ASSET-CHECKLIST.md)
@@ -102,3 +112,9 @@ Run `npm run assets:brand` only when intentionally regenerating artwork. `npm ru
 Phase 3.1 adds an optional, lazy-loaded Kitso guide, focused Join enquiry, central availability/contact/pricing models, `/launch`, authorised learning-preview scaffolding and measured asset optimisations. See [the Phase 3.1 report](docs/PHASE-3.1-CLIENT-EXPERIENCE.md), [domain readiness](docs/CUSTOM-DOMAIN-READINESS.md) and [design freeze checklist](docs/DESIGN-FREEZE-CHECKLIST.md). No new runtime dependency or backend is introduced.
 
 `deployment.config.mjs` centralises SITE_URL, BASE_PATH and INDEXING_MODE. Existing `build:pages` preserves current Pages settings; `build:preview` selects noindex. `npm run assert:deployment` checks sitemap, structured-data origin and indexing alongside existing URL/sharing guards. Future root-domain instructions use an explicit approved domain; no active CNAME is committed.
+
+## Keeping Figma and local work synchronized
+
+Start local work from `main` with `git pull --ff-only origin main`. Before editing in Figma Make, synchronize its project with the latest GitHub `main` as well. After pushing from Figma, pull again locally before making further edits. Use a feature branch for local changes and merge current `origin/main` into it before opening or updating a pull request. Avoid editing the same files in both places at once.
+
+The Figma deployment scripts build with a root asset path and preview indexing; their `SITE_URL` can be overridden for the actual preview host. GitHub Pages keeps its explicit subdirectory build. Historical pre-reconciliation local screenshots are preserved under `docs/screenshots/phase-3.1/local-review-before-figma/`; earlier validation reports describe their original revisions, not the reconciled interface.

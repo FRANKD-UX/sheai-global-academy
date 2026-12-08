@@ -1,0 +1,10 @@
+{
+  "description": "The application’s purpose and audience are not specified; the request describes initial setup for live and deployment previews, not the app’s functionality.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

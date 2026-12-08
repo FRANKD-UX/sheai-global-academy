@@ -85,7 +85,6 @@ test("book collections filter the existing catalogue and expose verified outline
 test("new product and publishing interfaces meet automated accessibility checks", async ({
   page,
 }) => {
-  test.setTimeout(90000);
   for (const route of [
     "/passport",
     "/learn/books",

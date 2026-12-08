@@ -46,8 +46,6 @@ export default function HerVoices() {
         </span>
         <img
           src={asset("/images/community.webp")}
-          srcSet={`${asset("/images/community-780.webp")} 780w, ${asset("/images/community-1080.webp")} 1080w, ${asset("/images/community.webp")} 1536w`}
-          sizes="(max-width: 650px) 100vw, 60vw"
           alt="Conceptual imagery celebrating women's knowledge and conversation"
           width="1536"
           height="1024"

@@ -57,10 +57,18 @@ The automated suite covers public rendering, catalogue details, navigation, filt
 
 `npm run assets:brand` regenerates committed social/favicon assets using local typography and existing imagery. It is a design-time command, not a runtime dependency or normal build requirement. `scripts/phase3-visual-qa.mjs` captures desktop/mobile evidence; `scripts/phase3-performance.mjs` records a three-run throttled CDP lab measurement. Neither is shipped in the browser bundle.
 
-## Phase 3.1 customer experience
+## Phase 3.1 customer-experience boundaries
 
-`data/contact.ts` owns the sole verified direct channel and safe topic-only message templates. No typed form fields enter external URLs. `data/membership.ts` owns existing USD/BWP/ZAR amounts and validates plan/currency/billing parameters (including inherited object-key rejection). `data/availability.ts` owns product states used by the launch overview, guide and practical product copy; source library entries retain their verified per-book editorial/forthcoming labels.
+`data/availability.ts`, `data/contact.ts` and `data/membership.ts` are the typed
+sources for launch status, verified contact actions and membership selection.
+`services/kitso.ts` contains deterministic guide logic behind a presentation
+boundary; `KitsoGuide` is lazy-loaded and can later consume another provider
+without changing the dialog contract. `LearningPreview` accepts verified
+outlines, authorised extracts or an explicit unavailable state. `Launch` and
+`Join` are dedicated lazy routes. No server, persistence, authentication,
+payment, generative AI or content-management dependency was introduced.
 
-`/launch` adds one justified route: 183 content routes plus custom 404. Membership remains the comparison/selection surface; lazy `/join` is a concise enquiry. Kitso is imported only on an intentional request, with native dialog semantics, focus return and a local service boundary. Future member access remains a clearly labelled public preview in the footer. `LearningPreview` separates public source outlines from an optional explicitly authorised content model; no manuscript or exercise is fabricated.
-
-`deployment.config.mjs` supplies Vite, prerendering, sitemap, metadata and production verification settings. The current Pages shortcut remains pinned to the existing origin/base; a separately tested root/noindex mode prepares future domain migration. URL, sharing and new sitemap/structured-data/indexing guards all run before the production completion marker. Local preview verification uses directory-slash routes so it tests actual route HTML rather than the SPA fallback shell.
+`INDEXING_MODE=preview` adds noindex output for review builds; the default
+`public` mode preserves the current indexing behaviour. `SITE_URL` and
+`BASE_PATH` remain the origin/base controls for GitHub Pages and a future
+root-hosted official domain.

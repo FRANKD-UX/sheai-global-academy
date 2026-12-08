@@ -1,5 +1,3 @@
-import { contact, enquiryTopics, topicFor } from "../data/contact";
-import { ContactAction } from "../components/ContactAction";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
@@ -14,6 +12,8 @@ import {
 } from "../data/content";
 import { TextLink, FAQ, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
+import { enquiryTopicFor, enquiryMessages } from "../data/contact";
+import { WhatsAppLink } from "../components/ContactActions";
 export function SearchPage() {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") || "";
@@ -48,7 +48,7 @@ export function SearchPage() {
       title: "Kitso",
       desc: "Kitso means knowledge in Setswana. Find your way through the Academy with local search and a rules-based Future Map. No live AI service is connected.",
       type: "Academy guide",
-      to: "/search?guide=kitso",
+      to: "/learn/future-map",
     },
   ];
   const results = query.trim()
@@ -136,8 +136,8 @@ export function SearchPage() {
 }
 export function Contact() {
   const [params, setParams] = useSearchParams();
-  const topic = topicFor(params.get("interest") || "general");
-  const interest = enquiryTopics[topic][0];
+  const interest = params.get("interest") || "General enquiry";
+  const topic = enquiryTopicFor(interest);
   return (
     <>
       <PageIntro
@@ -153,18 +153,19 @@ export function Contact() {
             <br />
             <em>Let’s talk.</em>
           </h2>
-          <ContactAction topic={topic} className="contact-number">
-            {contact.display}
-          </ContactAction>
+          <WhatsAppLink topic={topic} className="contact-whatsapp">
+            Chat with the SHE.AI team
+          </WhatsAppLink>
           <p>
             Connect directly with the SHE.AI team on WhatsApp. Explore
             membership, a learning opportunity or a conversation for your
             organisation.
           </p>
           <p className="caption">
-            The form is a local preview. To send an actual enquiry, use the
-            WhatsApp link.
+            Prepared message: “{enquiryMessages[topic]}” You can review it in
+            your own WhatsApp application before choosing to send.
           </p>
+          <WhatsAppLink topic={topic}>Continue on WhatsApp</WhatsAppLink>
         </div>
         <div>
           <label htmlFor="interest-type">I would like to explore</label>
@@ -175,29 +176,26 @@ export function Contact() {
               setParams({ interest: e.target.value }, { replace: true })
             }
           >
-            {Object.values(enquiryTopics)
-              .map(([label]) => label)
+            {[
+              params.get("interest"),
+              "General enquiry",
+              "Book release",
+              "Membership",
+              "Workshop hosting",
+              "Institutional programme",
+              "Partnership or sponsorship",
+              "Her Voices nomination",
+              "SHE.AI Girls — adult enquiry",
+              "Invite Pretty to speak",
+            ]
+              .filter((x, i, a): x is string => !!x && a.indexOf(x) === i)
               .map((x) => (
                 <option key={x}>{x}</option>
               ))}
           </select>
-          <div className="contact-action">
-            <h3>{interest}</h3>
-            <p>
-              Open a short message about this topic, review it in WhatsApp and
-              send it when you are ready. No form details or personal
-              information are included.
-            </p>
-            <ContactAction topic={topic}>
-              Enquire about {interest.toLowerCase()}
-            </ContactAction>
+          <div className="contact-form">
+            <InterestForm key={interest} kind={interest} />
           </div>
-          <details className="contact-form-preview">
-            <summary>Preview the future enquiry form</summary>
-            <div className="contact-form">
-              <InterestForm key={interest} kind={interest} />
-            </div>
-          </details>
         </div>
       </section>
     </>

@@ -1,5 +1,5 @@
 {
-  "origin": "http://127.0.0.1:4425/sheai-global-academy",
+  "origin": "http://127.0.0.1:3000",
   "report": [
     {
       "name": "home",
@@ -14,13 +14,13 @@
       "brokenImages": []
     },
     {
-      "name": "passport",
+      "name": "membership",
       "device": "desktop",
       "overflow": false,
       "brokenImages": []
     },
     {
-      "name": "passport",
+      "name": "membership",
       "device": "mobile",
       "overflow": false,
       "brokenImages": []
@@ -62,13 +62,13 @@
       "brokenImages": []
     },
     {
-      "name": "pathways",
+      "name": "book-one",
       "device": "desktop",
       "overflow": false,
       "brokenImages": []
     },
     {
-      "name": "pathways",
+      "name": "book-one",
       "device": "mobile",
       "overflow": false,
       "brokenImages": []
@@ -86,158 +86,26 @@
       "brokenImages": []
     },
     {
-      "name": "book-one",
+      "name": "passport",
       "device": "desktop",
       "overflow": false,
       "brokenImages": []
     },
     {
-      "name": "book-one",
+      "name": "passport",
       "device": "mobile",
       "overflow": false,
       "brokenImages": []
     },
     {
-      "name": "workshops",
+      "name": "institutions",
       "device": "desktop",
       "overflow": false,
       "brokenImages": []
     },
     {
-      "name": "workshops",
+      "name": "institutions",
       "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "membership",
-      "device": "desktop",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "membership",
-      "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "founder",
-      "device": "desktop",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "founder",
-      "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "girls",
-      "device": "desktop",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "girls",
-      "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "high-tea",
-      "device": "desktop",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "high-tea",
-      "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "conference",
-      "device": "desktop",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "conference",
-      "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "voices",
-      "device": "desktop",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "voices",
-      "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "partnerships",
-      "device": "desktop",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "partnerships",
-      "device": "mobile",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "320px",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "375px",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "390px",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "430px",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "768px",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "1024px",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "1440px",
-      "overflow": false,
-      "brokenImages": []
-    },
-    {
-      "name": "kitso",
-      "device": "1920px",
       "overflow": false,
       "brokenImages": []
     }

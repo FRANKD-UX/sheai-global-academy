@@ -1,11 +1,13 @@
 # Phase 3 — final polish and client presentation
 
-> Deployment update (8 December 2026): Phase 3 was subsequently merged as c998dff and published to gh-pages revision 12391f5139cadf8484d9c72c4b70ea9502532d55, independently confirmed built and verified live. Statements below about unchanged live branches or review-only assets describe the historical task state. Phase 3.1 is a new review branch and is not deployed by this update.
-
+> Historical phase record: Phase 3 was subsequently merged and published to the
+> GitHub Pages URL. Phase 3.1 launch-readiness work is implemented separately in
+> source for review and is not yet deployed. See
+> [PHASE-3.1-LAUNCH-READINESS.md](PHASE-3.1-LAUNCH-READINESS.md).
 
 ## Review status
 
-Implemented on `phase-3/client-presentation`, based on main `1c6bdea`. Phase 3 was subsequently merged as `c998dff` and published as gh-pages revision `12391f5139cadf8484d9c72c4b70ea9502532d55`. The live deployment and its routes were independently verified. The screenshots, tests and before/after comparisons below record the original Phase 3 review work; Phase 3.1 is a separate refinement branch awaiting review and deployment.
+Implemented on `phase-3/client-presentation`, based on main `1c6bdea`. This is a conservative refinement of Phase 2.1. The live site has not been deployed or merged by this work. Remote main remains `1c6bdea8a80444774cfc996927712f263a9082f3`; the published gh-pages revision remains `e9f1979dc6b09cbd3da8eec7601877e49facc629` at final verification.
 
 The frontend is ready for a client walkthrough and editorial review. That does not mean products, registration, payments, credentials or events are operational. Remaining organisational approvals are recorded in [the asset checklist](CLIENT-ASSET-CHECKLIST.md). The [presentation guide](CLIENT-PRESENTATION-GUIDE.md) provides a suggested walkthrough and review-build instructions.
 
@@ -57,7 +59,7 @@ Ten purpose-designed 1200×630 JPEG artboards cover Home, Academy, Hundred Books
 
 `scripts/sharing-html.mjs` checks all 183 prerendered HTML documents for canonical/OG/Twitter consistency, meaningful descriptions, correct sharing image URL bases, alt text, 1200×630 JPEG dimensions and asset sizes below 250KB. It runs after the unchanged production HTML URL audit. Asset generation is an intentional design-time command, `npm run assets:brand`; it adds no runtime dependency. Normal page loads do not request the sharing graphics.
 
-The sharing URLs were published with Phase 3 and verified live under the repository base path. At the original review handoff they existed only in the review build; publication followed the user’s explicit instruction after the PR was merged. Phase 3.1 additions remain in their separate review branch.
+The new public sharing URLs will only resolve on the live website after an approved deployment. They resolve now in the local production preview under the repository base path. No live deployment was performed to publish them prematurely.
 
 ## Visual review evidence
 
@@ -117,4 +119,4 @@ Three fresh Chrome contexts per version: 390×844, cache disabled, CPU 4× slowd
 
 The requested frontend-skill was not installed; the official installer was attempted but its curated frontend-skill path was unavailable. The available official `frontend-app-builder` instructions guided preservation of the accepted design and rendered visual review. Browser/IAB and performance MCP tools were not exposed; Playwright/system Chrome and CDP supplied actual evidence. Native SVG/HTML was appropriate for typography and the existing vector system, so replacement campaign imagery was not generated.
 
-Client approval is still needed for master logo assets, actual founder photography/biography, campaign and cover rights, final Passport artwork, membership terms, confirmed event information, legal documents and any real partnership/social claims. These are documented rather than fabricated. The frontend provides appropriate honest temporary treatments. Backend services remain a separate future scope. The original review branch was delivered without changing live main/gh-pages; the subsequent merge and publication are recorded above. Phase 3.1 has its own review and deployment status.
+Client approval is still needed for master logo assets, actual founder photography/biography, campaign and cover rights, final Passport artwork, membership terms, confirmed event information, legal documents and any real partnership/social claims. These are documented rather than fabricated. The frontend provides appropriate honest temporary treatments. Backend services remain a separate future scope. The review branch is the deliverable; live main/gh-pages remain untouched.

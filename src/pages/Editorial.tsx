@@ -1,4 +1,3 @@
-import { whatsappHref, topicFor } from "../data/contact";
 import { asset } from "../lib/assets";
 import { useLocation } from "react-router-dom";
 import { pages } from "../data/pages";
@@ -6,6 +5,8 @@ import { TextLink, Closing, PageIntro, Reveal } from "../components/UI";
 import { InterestForm, StoryForm } from "../components/Forms";
 import { Ecosystem } from "../components/Ecosystem";
 import NotFound from "./NotFound";
+import { enquiryTopicFor } from "../data/contact";
+import { WhatsAppLink } from "../components/ContactActions";
 export default function Editorial() {
   const { pathname: rawPathname } = useLocation();
   const pathname = rawPathname.replace(/\/+$/, "") || "/";
@@ -87,9 +88,6 @@ export default function Editorial() {
           <figure className="editorial-image wrap">
             <img
               src={asset("/images/community.webp")}
-              srcSet={`${asset("/images/community-780.webp")} 780w, ${asset("/images/community-1080.webp")} 1080w, ${asset("/images/community.webp")} 1536w`}
-              sizes="(max-width: 650px) 100vw, 90vw"
-              fetchPriority={institutional ? "high" : "auto"}
               alt="Conceptual editorial scene of African women in conversation"
               width="1536"
               height="1024"
@@ -201,14 +199,12 @@ export default function Editorial() {
                 Explore your interest below or reach the team through the
                 verified WhatsApp contact.
               </p>
-              <a
-                className="text-link"
-                href={whatsappHref(topicFor(p.title))}
-                target="_blank"
-                rel="noreferrer"
+              <WhatsAppLink
+                className="text-link whatsapp-inline"
+                topic={enquiryTopicFor(p.form)}
               >
-                WhatsApp the SHE.AI team
-              </a>
+                Chat with the SHE.AI team
+              </WhatsAppLink>
             </div>
             <InterestForm kind={p.form} />
           </div>

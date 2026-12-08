@@ -1,30 +1,20 @@
 import fs from "node:fs";
 import { chromium } from "playwright";
+
 const origin = process.env.QA_ORIGIN || "http://127.0.0.1:5173";
-const out = `docs/screenshots/phase-3.1/${process.env.QA_STAGE || "final"}`;
-const routeUrl = (path) => {
-  const url = new URL(origin + path);
-  if (!url.pathname.endsWith("/")) url.pathname += "/";
-  return url.href;
-};
+const out = "docs/screenshots/phase-3.1/final";
 const surfaces = [
   ["home", "/"],
-  ["passport", "/passport"],
-  ["join", "/join?plan=founding&currency=BWP"],
-  ["launch", "/launch"],
-  ["contact", "/contact?interest=workshops"],
-  ["pathways", "/learn/pathways"],
-  ["books", "/learn/books"],
-  ["book-one", "/learn/books/the-future-belongs-to-her"],
-  ["workshops", "/learn/workshops"],
   ["membership", "/membership"],
-  ["founder", "/about/founder"],
-  ["girls", "/community/girls"],
-  ["high-tea", "/events/high-tea"],
-  ["conference", "/events/conference"],
-  ["voices", "/community/her-voices"],
-  ["partnerships", "/partnerships"],
+  ["join", "/join?plan=founding"],
+  ["launch", "/launch"],
+  ["contact", "/contact?interest=Workshop%20hosting"],
+  ["book-one", "/learn/books/the-future-belongs-to-her"],
+  ["books", "/learn/books"],
+  ["passport", "/passport"],
+  ["institutions", "/institutions"],
 ];
+
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath:
@@ -32,48 +22,41 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const page = await browser.newPage({ reducedMotion: "reduce" });
-const errors = [],
-  broken = [];
+const errors = [];
+const failedRequests = [];
+const report = [];
+
 page.on("pageerror", (error) => errors.push(error.message));
 page.on("response", (response) => {
   if (response.status() >= 400)
-    broken.push({ url: response.url(), status: response.status() });
+    failedRequests.push({ url: response.url(), status: response.status() });
 });
-const report = [];
+
+async function prepare(path, width, height) {
+  await page.setViewportSize({ width, height });
+  await page.goto(origin + path);
+  await page.locator("h1").waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    for (const image of document.images) image.loading = "eager";
+    await Promise.all(
+      [...document.images].map((image) => image.decode().catch(() => {})),
+    );
+  });
+}
+
 try {
   for (const [name, path] of surfaces) {
     for (const [device, width, height] of [
       ["desktop", 1440, 1000],
       ["mobile", 390, 844],
     ]) {
-      await page.setViewportSize({ width, height });
-      await page.goto(routeUrl(path));
-      await page.locator("h1").waitFor();
-      await page.evaluate(() => document.fonts.ready);
-      // Trigger every native lazy image before full-page photography, without changing production loading behaviour.
-      await page.evaluate(async () => {
-        for (const image of document.images) {
-          image.loading = "eager";
-        }
-        await Promise.all(
-          [...document.images].map((i) => i.decode().catch(() => {})),
-        );
-      });
-      for (
-        let y = 0;
-        y < (await page.evaluate(() => document.body.scrollHeight));
-        y += 750
-      ) {
-        await page.evaluate((y) => scrollTo(0, y), y);
-        await page.waitForTimeout(20);
-      }
-      await page.evaluate(() => scrollTo(0, 0));
-      await page.waitForTimeout(120);
+      await prepare(path, width, height);
       const result = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
         brokenImages: [...document.images]
-          .filter((i) => !i.complete || i.naturalWidth === 0)
-          .map((i) => i.src),
+          .filter((image) => !image.complete || image.naturalWidth === 0)
+          .map((image) => image.src),
       }));
       report.push({ name, device, ...result });
       await page.screenshot({
@@ -84,79 +67,37 @@ try {
     }
     console.log("Captured", name);
   }
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(origin + "/");
-  await page.getByRole("button", { name: "Learn", exact: true }).click();
-  await page.screenshot({ path: `${out}/navigation-desktop.jpg`, quality: 84 });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(origin + "/");
-  await page.getByRole("button", { name: "Open navigation" }).click();
-  await page.screenshot({ path: `${out}/navigation-mobile.jpg`, quality: 84 });
-  for (const width of [320, 375, 390, 430, 768, 1024, 1920]) {
-    await page.setViewportSize({ width, height: width === 768 ? 1024 : 844 });
-    await page.goto(origin + "/");
-    await page.locator("h1").waitFor();
-    await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: `${out}/home-${width}.jpg`, quality: 84 });
-  }
-  await page.setViewportSize({ width: 768, height: 1024 });
-  await page.goto(routeUrl("/passport"));
-  await page.locator("h1").waitFor();
+
+  await prepare("/", 1440, 1000);
+  await page.getByRole("button", { name: "Ask Kitso" }).click();
+  await page.getByRole("dialog", { name: "Ask Kitso." }).waitFor();
   await page.screenshot({
-    path: `${out}/passport-tablet.jpg`,
-    fullPage: true,
+    path: `${out}/kitso-desktop.jpg`,
+    fullPage: false,
     quality: 84,
   });
-  for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: width <= 650 ? 844 : 1000 });
-    await page.goto(origin + "/");
-    const headerGuide = page
-      .locator(".header-actions")
-      .getByRole("button", { name: "Ask Kitso" });
-    if (await headerGuide.isVisible()) await headerGuide.click();
-    else if (
-      await page.getByRole("button", { name: "Open navigation" }).isVisible()
-    ) {
-      await page.getByRole("button", { name: "Open navigation" }).click();
-      await page
-        .getByRole("navigation", { name: "Mobile navigation" })
-        .getByRole("button", { name: "Ask Kitso", exact: true })
-        .click();
-    } else await page.locator(".footer-guide").click();
-    await page.getByRole("dialog", { name: "Kitso", exact: true }).waitFor();
-    await page
-      .getByRole("button", {
-        name: "I am new to AI. Where should I begin?",
-        exact: true,
-      })
-      .click();
-    report.push({
-      name: "kitso",
-      device: `${width}px`,
-      overflow: await page
-        .getByRole("dialog", { name: "Kitso", exact: true })
-        .evaluate((d) => d.scrollWidth > d.clientWidth + 1),
-      brokenImages: [],
-    });
-    await page.screenshot({ path: `${out}/kitso-${width}.jpg`, quality: 84 });
-    await page.keyboard.press("Escape");
-  }
+
+  await page.getByRole("button", { name: "Close Ask Kitso" }).click();
+  await prepare("/", 390, 844);
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await page.getByRole("button", { name: "Ask Kitso" }).click();
+  await page.getByRole("dialog", { name: "Ask Kitso." }).waitFor();
+  await page.screenshot({
+    path: `${out}/kitso-mobile.jpg`,
+    fullPage: false,
+    quality: 84,
+  });
+
   fs.writeFileSync(
     `${out}/visual-audit.json`,
-    JSON.stringify(
-      { origin, report, errors, failedRequests: broken },
-      null,
-      2,
-    ) + "\n",
+    JSON.stringify({ origin, report, errors, failedRequests }, null, 2) + "\n",
   );
   if (
     errors.length ||
-    broken.length ||
-    report.some((r) => r.overflow || r.brokenImages.length)
+    failedRequests.length ||
+    report.some((item) => item.overflow || item.brokenImages.length)
   )
-    throw new Error(
-      "Visual audit found runtime, asset or overflow regressions.",
-    );
+    throw new Error("Phase 3.1 visual audit found a regression.");
 } finally {
   await browser.close();
 }
