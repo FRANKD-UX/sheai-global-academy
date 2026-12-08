@@ -1,3 +1,4 @@
+import { availability } from "../data/availability";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { books, levels, bookPath, levelPath, workshops } from "../data/content";
@@ -27,11 +28,7 @@ export default function Passport() {
             <p className="lead">
               A record of what a woman has learned, built and contributed.
             </p>
-            <p>
-              Designed to help institutions understand capability alongside
-              experience. The Passport is in development; it does not currently
-              issue or verify credentials.
-            </p>
+            <p>{availability.passport.description}</p>
             <div className="button-row">
               <a className="button" href="#passport-collection">
                 Explore the ten editions

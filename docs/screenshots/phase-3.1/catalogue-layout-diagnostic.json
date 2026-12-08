@@ -1,0 +1,215 @@
+[
+  {
+    "run": 1,
+    "shifts": [
+      {
+        "time": 1403.8999999761581,
+        "value": 0.11776203119708634,
+        "sources": [
+          {
+            "node": "<section class=\"collection-discovery wrap\" aria-labelledby=\"collection-discovery-title\"><div class=\"section-heading\"><div><p class=\"eyebrow\">TEN COLLECTIONS · ONE CONNECTED CURRICULUM</p><h2 id=\"collection-discovery-title\">Find your <em>collection.</",
+            "previous": {
+              "x": 22,
+              "y": 505.59375,
+              "width": 346,
+              "height": 338.40625
+            },
+            "current": {
+              "x": 22,
+              "y": 461.59375,
+              "width": 346,
+              "height": 382.40625
+            }
+          },
+          {
+            "node": "<div class=\"intro-bottom\"><p class=\"lead\">An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter outlines and ten-level curriculum. Book One is in editorial; all other titles are forthcoming.</p><div class=\"c",
+            "previous": {
+              "x": 22,
+              "y": 301.59375,
+              "width": 346,
+              "height": 155
+            },
+            "current": {
+              "x": 22,
+              "y": 257.59375,
+              "width": 346,
+              "height": 155
+            }
+          },
+          {
+            "node": "<div class=\"collection-shelf\" aria-label=\"Book collections by curriculum level\"><button class=\"collection-spine\" aria-label=\"Collection 1: Digital Awareness\" aria-pressed=\"false\" style=\"--level-primary: #6C33FF; --level-face: #6A2EFB; --level-on: #FF",
+            "previous": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "current": {
+              "x": 22,
+              "y": 775.078125,
+              "width": 346,
+              "height": 68.921875
+            }
+          },
+          {
+            "node": "AI",
+            "previous": {
+              "x": 22,
+              "y": 47.5,
+              "width": 107.46875,
+              "height": 42
+            },
+            "current": {
+              "x": 22,
+              "y": 46.5,
+              "width": 96.671875,
+              "height": 42
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "shifts": [
+      {
+        "time": 1525.5,
+        "value": 0.11776203119708634,
+        "sources": [
+          {
+            "node": "<section class=\"collection-discovery wrap\" aria-labelledby=\"collection-discovery-title\"><div class=\"section-heading\"><div><p class=\"eyebrow\">TEN COLLECTIONS · ONE CONNECTED CURRICULUM</p><h2 id=\"collection-discovery-title\">Find your <em>collection.</",
+            "previous": {
+              "x": 22,
+              "y": 505.59375,
+              "width": 346,
+              "height": 338.40625
+            },
+            "current": {
+              "x": 22,
+              "y": 461.59375,
+              "width": 346,
+              "height": 382.40625
+            }
+          },
+          {
+            "node": "<div class=\"intro-bottom\"><p class=\"lead\">An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter outlines and ten-level curriculum. Book One is in editorial; all other titles are forthcoming.</p><div class=\"c",
+            "previous": {
+              "x": 22,
+              "y": 301.59375,
+              "width": 346,
+              "height": 155
+            },
+            "current": {
+              "x": 22,
+              "y": 257.59375,
+              "width": 346,
+              "height": 155
+            }
+          },
+          {
+            "node": "<div class=\"collection-shelf\" aria-label=\"Book collections by curriculum level\"><button class=\"collection-spine\" aria-label=\"Collection 1: Digital Awareness\" aria-pressed=\"false\" style=\"--level-primary: #6C33FF; --level-face: #6A2EFB; --level-on: #FF",
+            "previous": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "current": {
+              "x": 22,
+              "y": 775.078125,
+              "width": 346,
+              "height": 68.921875
+            }
+          },
+          {
+            "node": "AI",
+            "previous": {
+              "x": 22,
+              "y": 47.5,
+              "width": 107.46875,
+              "height": 42
+            },
+            "current": {
+              "x": 22,
+              "y": 46.5,
+              "width": 96.671875,
+              "height": 42
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "shifts": [
+      {
+        "time": 1452.199999988079,
+        "value": 0.11776203119708634,
+        "sources": [
+          {
+            "node": "<section class=\"collection-discovery wrap\" aria-labelledby=\"collection-discovery-title\"><div class=\"section-heading\"><div><p class=\"eyebrow\">TEN COLLECTIONS · ONE CONNECTED CURRICULUM</p><h2 id=\"collection-discovery-title\">Find your <em>collection.</",
+            "previous": {
+              "x": 22,
+              "y": 505.59375,
+              "width": 346,
+              "height": 338.40625
+            },
+            "current": {
+              "x": 22,
+              "y": 461.59375,
+              "width": 346,
+              "height": 382.40625
+            }
+          },
+          {
+            "node": "<div class=\"intro-bottom\"><p class=\"lead\">An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter outlines and ten-level curriculum. Book One is in editorial; all other titles are forthcoming.</p><div class=\"c",
+            "previous": {
+              "x": 22,
+              "y": 301.59375,
+              "width": 346,
+              "height": 155
+            },
+            "current": {
+              "x": 22,
+              "y": 257.59375,
+              "width": 346,
+              "height": 155
+            }
+          },
+          {
+            "node": "<div class=\"collection-shelf\" aria-label=\"Book collections by curriculum level\"><button class=\"collection-spine\" aria-label=\"Collection 1: Digital Awareness\" aria-pressed=\"false\" style=\"--level-primary: #6C33FF; --level-face: #6A2EFB; --level-on: #FF",
+            "previous": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "current": {
+              "x": 22,
+              "y": 775.078125,
+              "width": 346,
+              "height": 68.921875
+            }
+          },
+          {
+            "node": "AI",
+            "previous": {
+              "x": 22,
+              "y": 47.5,
+              "width": 107.46875,
+              "height": 42
+            },
+            "current": {
+              "x": 22,
+              "y": 46.5,
+              "width": 96.671875,
+              "height": 42
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

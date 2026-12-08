@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUp, ChevronDown, Menu, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -10,7 +10,9 @@ import {
   levels,
   levelPath,
 } from "../data/content";
-import { InterestForm } from "./Forms";
+import { contact } from "../data/contact";
+import { ContactAction } from "./ContactAction";
+const Kitso = lazy(() => import("../features/kitso/Kitso"));
 export function Logo() {
   return (
     <Link className="brand" to="/">
@@ -31,8 +33,13 @@ export default function Layout() {
     [mobile, setMobile] = useState(false),
     [announcement, setAnnouncement] = useState(true),
     [newsletter, setNewsletter] = useState(false);
+  const [kitso, setKitso] = useState(false);
   const location = useLocation(),
     navigate = useNavigate();
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("guide") === "kitso")
+      setKitso(true);
+  }, [location.search]);
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const newsletterButton = useRef<HTMLButtonElement>(null);
@@ -119,8 +126,12 @@ export default function Layout() {
                   id={`nav-${item.label}`}
                   aria-expanded={menu === item.label}
                   aria-controls={`menu-${item.label}`}
-                  onClick={() =>
-                    setMenu(menu === item.label ? null : item.label)
+                  onClick={(event) =>
+                    setMenu(
+                      event.detail === 0 && menu === item.label
+                        ? null
+                        : item.label,
+                    )
                   }
                   onMouseEnter={() => setMenu(item.label)}
                 >
@@ -138,9 +149,12 @@ export default function Layout() {
             >
               <Search size={18} />
             </Link>
-            <Link className="sign-in" to="/sign-in">
-              Sign in
-            </Link>
+            <button
+              className="sign-in kitso-entry"
+              onClick={() => setKitso(true)}
+            >
+              Ask Kitso
+            </button>
             <Link className="button header-join" to="/join">
               Join SHE.AI
             </Link>
@@ -219,7 +233,15 @@ export default function Layout() {
               ))}
             </details>
           ))}
-          <Link to="/sign-in">Sign in</Link>
+          <button
+            className="text-link"
+            onClick={() => {
+              setMobile(false);
+              setKitso(true);
+            }}
+          >
+            Ask Kitso
+          </button>
           <Link className="button" to="/join">
             Join SHE.AI
           </Link>
@@ -270,6 +292,11 @@ export default function Layout() {
             <Link to="/about/institute">The Institute</Link>
             <Link to="/membership">Membership options</Link>
             <Link to="/membership/founding">Founding membership</Link>
+            <Link to="/launch">Launch information</Link>
+            <Link to="/sign-in">Future member access</Link>
+            <button className="footer-guide" onClick={() => setKitso(true)}>
+              Ask Kitso
+            </button>
           </nav>
           <div className="footer-middle">
             <div>
@@ -284,13 +311,9 @@ export default function Layout() {
             </div>
             <div>
               <Link to="/contact">Talk to SHE.AI </Link>
-              <a
-                href="https://wa.me/26778594449"
-                target="_blank"
-                rel="noreferrer"
-              >
-                WhatsApp · +267 78594449
-              </a>
+              <ContactAction className="footer-contact">
+                WhatsApp · {contact.display}
+              </ContactAction>
               <Link to="/shop">The SHE.AI Shop </Link>
             </div>
           </div>
@@ -321,6 +344,17 @@ export default function Layout() {
           </div>
         </div>
       </footer>
+      {kitso && (
+        <Suspense
+          fallback={
+            <p role="status" className="guide-loading">
+              Opening Kitso…
+            </p>
+          }
+        >
+          <Kitso onDismiss={() => setKitso(false)} />
+        </Suspense>
+      )}
       <dialog
         ref={dialog}
         aria-labelledby="newsletter-title"
@@ -343,7 +377,24 @@ export default function Layout() {
           <br />
           in your inbox.
         </h2>
-        {newsletter && <InterestForm kind="Newsletter" compact />}
+        <p>
+          Newsletter subscriptions are not open yet. Ask the team about launch
+          updates through its verified WhatsApp channel, or explore the launch
+          overview.
+        </p>
+        <ContactAction topic="newsletter">
+          Ask about launch updates
+        </ContactAction>
+        <Link
+          className="text-link"
+          to="/launch"
+          onClick={() => setNewsletter(false)}
+        >
+          View launch information
+        </Link>
+        <p className="caption">
+          No email address is collected and no subscription is created here.
+        </p>
       </dialog>
     </>
   );

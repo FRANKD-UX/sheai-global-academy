@@ -1,3 +1,5 @@
+import { deployment } from "../deployment.config.mjs";
+import { auditDeployment } from "./verify-deployment.mjs";
 import fs from "node:fs";
 import { auditProductionHtml } from "./production-html.mjs";
 import { routes } from "./routes.mjs";
@@ -6,11 +8,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 if (!fs.existsSync("dist/.nojekyll") || !fs.existsSync("dist/404.html"))
   throw new Error("Run npm run build:pages before deploying.");
-auditProductionHtml({
-  basePath: "/sheai-global-academy/",
-  siteUrl: "https://frankd-ux.github.io/sheai-global-academy",
-  routes,
-});
+auditProductionHtml({ ...deployment(), routes });
+auditDeployment();
 const run = (args, cwd = process.cwd()) =>
   execFileSync(
     "git",

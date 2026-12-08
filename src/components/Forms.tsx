@@ -1,3 +1,5 @@
+import { ContactAction } from "./ContactAction";
+import { topicFor, type EnquiryContext } from "../data/contact";
 import { ActionButton } from "./UI";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -18,9 +20,11 @@ type Values = z.infer<typeof schema>;
 export function InterestForm({
   kind = "General enquiry",
   compact = false,
+  context,
 }: {
   kind?: string;
   compact?: boolean;
+  context?: EnquiryContext;
 }) {
   const id = useId();
   const [review, setReview] = useState(false);
@@ -43,14 +47,9 @@ export function InterestForm({
           registration has been made.
         </p>
         <p>To take the next step, contact the SHE.AI team directly.</p>
-        <a
-          className="button"
-          href="https://wa.me/26778594449"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <ContactAction topic={topicFor(kind)} context={context}>
           Continue on WhatsApp
-        </a>
+        </ContactAction>
         <button
           className="text-link"
           onClick={() => {
@@ -72,6 +71,13 @@ export function InterestForm({
         Preview form · details are checked on this page only. Submissions are
         not connected to a live service.
       </p>
+      <ContactAction
+        topic={topicFor(kind)}
+        context={context}
+        className="text-link form-contact"
+      >
+        Enquire directly on WhatsApp
+      </ContactAction>
       <p className="eyebrow">{kind}</p>
       <div className="form-grid">
         <div>

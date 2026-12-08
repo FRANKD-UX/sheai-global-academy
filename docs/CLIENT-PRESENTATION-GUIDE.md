@@ -1,35 +1,35 @@
-# SHE.AI client walkthrough
+# SHE.AI client presentation guide
 
-Allow 15–20 minutes. Use the Phase 3 review branch and production preview, not the unchanged live site. Keep one desktop tab and a 390px mobile view ready.
+Allow approximately 20 minutes. Phase 3 is publicly deployed at https://frankd-ux.github.io/sheai-global-academy/. Phase 3.1 is a separate review branch, `phase-3.1/client-experience`; do not describe its new features as live until that revision is deployed and independently verified. No organisational approval is implied by publication.
 
-1. **Homepage:** open with “The future belongs to her.” Point out the explicit AI education/leadership proposition and visible learning action. The imagery is a conceptual campaign, not a founder or member photograph.
-2. **Academy and Institute:** explain the Institute behind the Academy and the verified educational philosophy. On the founder page, show how the source book now supports the philosophy rather than standing in for a portrait. An approved portrait remains a client asset request.
-3. **Curriculum:** select levels in the ten-colour explorer. Explain that original names and colours connect pathways, books and Passport editions. Use the Future Map as a rules-based local orientation tool, not an AI assessment.
-4. **The Hundred Books:** use a collection spine to filter the catalogue, then search a title. Open Book One and its verified chapter questions. All 100 source covers and titles remain; covers do not imply publication.
-5. **Passport:** select several editions, including gold Level Nine and ink Level Ten. Show the five evidence categories, four houses and five-stage roadmap. The visual is conceptual and no record, payment capability or accreditation is issued.
-6. **Ecosystem:** select books, capstones and houses. The ordered map turns the original room-based complexity into an understandable relationship between knowledge, practice and contribution.
-7. **Girls and community:** show the source age stages and adult enquiry routes. Visit Her Voices and High Tea to demonstrate distinct editorial/campaign compositions. Events are planned; voices are theme previews awaiting consent and approval.
-8. **Membership:** show current source pricing, annual/monthly preferences, founding distinctions and planned benefit comparison. Select a plan and demonstrate validation. Explain that reviewing an interest does not send information, reserve a place, activate membership or charge anyone.
-9. **Institutions:** show the corporate value proposition and direct programme enquiry. Credibility comes from curriculum, founder/institute context and development transparency, not invented partner logos.
-10. **Mobile and sharing:** open the navigation, show the visible Join action and clear first-viewport learning CTA. Demonstrate Passport selection and catalogue filtering at 390px. Show the dedicated 1200×630 sharing artwork rather than webpage screenshots.
+The original website contained a rich room-based ecosystem. The redesign makes that intellectual substance easier for a first-time visitor to understand. Preserve its accepted visual direction during the walkthrough and focus on practical value.
 
-## Strong design decisions to explain
+| Stop | Original challenge and improvement | Customer benefit and current demonstration | Future dependency |
+| --- | --- | --- | --- |
+| 1. Homepage | Internal room structure became a clear public introduction, retaining “The future belongs to her.” | Understand the women’s AI education/leadership proposition and find a starting point | Approved campaign imagery/copy |
+| 2. Brand and institute | Institutional identity was difficult to scan; editorial hierarchy now establishes purpose | Explain the institute, Botswana roots and source-based founder story | Master logo, portrait, final biography and legal identity approval |
+| 3. Curriculum | Ten levels are discoverable using original colours and exact names | Select levels; follow related books and intended workshops | Programme delivery and educational standards |
+| 4. Hundred Books | The library now behaves like a curated publishing collection | Search/filter all 100 entries; save identifiers locally | Final publication and cover rights approval |
+| 5. Book One | Featured book identity is unambiguous; Book Two is intentional secondary collection artwork | Original cover, verified questions and a navigable outline preview | Authorised manuscript/lesson sample; no invented extract is shown |
+| 6. Workshops | Practical topics and enquiries are easier to find | Search/filter thirty verified Book One topics; prepare an enquiry | Dates, facilitators, delivery and future registrations |
+| 7. Future Map | Visitors can identify a direction without account creation | Answer six questions and inspect transparent rules-based suggestions | Future assessment/LMS integration, separately authorised |
+| 8. Passport | The original flagship becomes a distinctive product showcase | Select all ten editions; explore five evidence categories, four houses and roadmap | Final artwork, product development, governance; no issued credentials |
+| 9. Ecosystem | Product relationships are selectable and readable | Explain how books, practice, community and the intended record connect | Operational programmes and partnerships |
+| 10. Ask Kitso | Original culturally grounded guide returns as optional public discovery | Open intentionally; select a question, search a title/level, try an unknown question and dismiss with Escape | Future provider behind the service boundary; no generative AI or live agent today |
+| 11. SHE.AI Girls | Seeing/Understanding/Shaping are framed for adults guiding young learners | Parents/educators explore the vision and make adult enquiries | Safeguarding, guardian consent and delivery approvals |
+| 12. Community/events | Dedicated campaign experiences replace undifferentiated rooms | Explore High Tea, conference and Her Voices with honest timing/content labels | Dates, venues, speakers, contributor consent; no bookings claimed |
+| 13. Membership | A decision-making page retains prices and intended benefit comparison | Compare currency/billing, standard/founding and sponsored participation | Client-confirmed commercial terms and rollout |
+| 14. Join SHE.AI | A focused enquiry replaces the duplicated membership page | Carry a selected option/price, change it, intentionally open a topic-only WhatsApp message | Future enrolment and payments are separate; none are simulated |
+| 15. Institutions | Corporate/education/partnership routes communicate practical value | Follow a context-specific enquiry; prospective relationships remain explicit | Approved delivery agreements and partner permissions |
+| 16. Launch overview | Different development states are understandable in one place | Explore available tools, editorial books, planned programmes and unconfirmed events without a fictional schedule | Confirmed releases and client status maintenance |
+| 17. Mobile | Dedicated composition retains typography and comfortable controls | Show the first viewport, navigation, Kitso, catalogue, Passport and membership enquiry | Continue device QA as approved content changes |
 
-- The accepted editorial typography, ivory/aubergine identity and original button geometry are preserved.
-- Source intellectual property has visible continuity: ten curriculum colours, real cover artwork, Passport and the original weave.
-- Practical copy, readable product metadata and direct enquiry labels reduce friction without removing aspiration.
-- The founder treatment is honest about missing photography. Concept art is labelled, not passed off as issued products.
-- The public site supports discovery and enquiries; the future learning/service platform remains a separate integration phase.
+## Demonstration boundaries
+
+Forms validate locally but do not deliver enquiries. The real contact alternative opens WhatsApp with a short topic-only message; the visitor reviews and sends it intentionally. Do not enter a child’s details or sensitive stories. The newsletter does not collect an email or create a subscription. Saved books/pathways are non-sensitive local preferences, not account progress. The member-access page is a future concept, not authentication. Product imagery and generated campaign scenes remain labelled conceptual treatments.
 
 ## Review build
 
-```sh
-git switch phase-3/client-presentation
-npm install
-PRERENDER_PORT=4186 npm run build:pages
-BASE_PATH=/sheai-global-academy/ npm run preview -- --port 4176
-```
+Switch to `phase-3.1/client-experience`, run `npm install`, `npm run build:pages`, then `npm run preview -- --port 4371`. Open `http://localhost:4371/sheai-global-academy/`. Stop the preview before prerendering another build to avoid Vite’s project lock. Static route checks use trailing slashes in the preview so each route serves its own HTML.
 
-Open `http://localhost:4176/sheai-global-academy/` locally. The generated HTML itself contains production URLs and portable asset paths, never local preview URLs. The live `gh-pages` branch is deliberately unchanged. New public sharing-image URLs become available only after the reviewed version is approved and deployed.
-
-Close with `CLIENT-ASSET-CHECKLIST.md`. Discuss approvals and authentic client material before describing future operational services. Avoid presenting the frontend as a functioning LMS or credential platform.
+Use `docs/PHASE-3.1-CLIENT-EXPERIENCE.md` for executed test evidence, `CLIENT-ASSET-CHECKLIST.md` for approvals and `DESIGN-FREEZE-CHECKLIST.md` for the boundary between engineering completion and formal client acceptance. Agree a controlled freeze and separate future integrations rather than reopening successful design decisions.

@@ -1,3 +1,4 @@
+import { availability } from "../data/availability";
 import { Link, useParams } from "react-router-dom";
 import { TextLink, ButtonLink, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
@@ -118,8 +119,8 @@ export function EventDetail({ type }: { type?: "tea" | "conference" }) {
           </div>
           <span className="status-line">
             {tea
-              ? "Date to be announced · In the room and online"
-              : "Date and venue to be announced · Programme remains a draft"}
+              ? `${availability.tea.status} · In the room and online`
+              : `${availability.conference.status} · Programme remains a draft`}
           </span>
         </div>
       </section>

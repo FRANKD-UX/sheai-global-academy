@@ -1,5 +1,8 @@
 # Phase 2 — SHE.AI brand identity restoration
 
+> Deployment update (8 December 2026): Phase 3 was subsequently merged as c998dff and published to gh-pages revision 12391f5139cadf8484d9c72c4b70ea9502532d55, independently confirmed built and verified live. Statements below about unchanged live branches or review-only assets describe the historical task state. Phase 3.1 is a new review branch and is not deployed by this update.
+
+
 Implemented in the existing React project. The master typography, photography, homepage headline, navigation structure, catalogue interactions and GitHub Pages base path are preserved.
 
 ## Discovery and provenance

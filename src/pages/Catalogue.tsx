@@ -1,3 +1,5 @@
+import { availability } from "../data/availability";
+import LearningPreview, { bookPreview } from "../components/LearningPreview";
 import { BookCollections, FeaturedBook } from "../components/BookCollections";
 import { curriculumStyle } from "../data/curriculum";
 import { useState } from "react";
@@ -54,7 +56,7 @@ export default function Catalogue({
       ? "An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter outlines and ten-level curriculum. Book One is in editorial; all other titles are forthcoming."
       : kind === "pathways"
         ? "Ten connected levels, from Digital Awareness to AI Mastery and Influence. Explore the curriculum at your own starting point."
-        : "A planned ecosystem of 3,000 chapter-based workshops. Discover Book One’s thirty workshop topics; schedules and facilitators will be announced.";
+        : availability.workshops.description;
   const data =
     kind === "books"
       ? books.map((b) => ({
@@ -365,6 +367,7 @@ export function BookDetail() {
           <TextLink to={levelPath(l)}>Explore {l.t}</TextLink>
         </div>
       </section>
+      {b.n === 1 && <LearningPreview content={bookPreview(b)} />}
       <section className="chapter-section section">
         <div className="wrap two-col">
           <div>
@@ -410,7 +413,10 @@ export function BookDetail() {
             through this preview.
           </p>
         </div>
-        <InterestForm kind={`Book ${b.w} release interest`} />
+        <InterestForm
+          kind={`Book ${b.w} release interest`}
+          context={{ bookNumber: b.n }}
+        />
       </section>
       <section className="wrap section">
         <div className="section-heading">
@@ -587,7 +593,10 @@ export function WorkshopDetail() {
             ))}
           </div>
         </div>
-        <InterestForm kind={`Workshop interest: ${w.title}`} />
+        <InterestForm
+          kind={`Workshop interest: ${w.title}`}
+          context={{ workshopId: w.id }}
+        />
       </section>
     </>
   );

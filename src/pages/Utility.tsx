@@ -1,3 +1,5 @@
+import { contact, enquiryTopics, topicFor } from "../data/contact";
+import { ContactAction } from "../components/ContactAction";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
@@ -46,7 +48,7 @@ export function SearchPage() {
       title: "Kitso",
       desc: "Kitso means knowledge in Setswana. Find your way through the Academy with local search and a rules-based Future Map. No live AI service is connected.",
       type: "Academy guide",
-      to: "/learn/future-map",
+      to: "/search?guide=kitso",
     },
   ];
   const results = query.trim()
@@ -134,7 +136,8 @@ export function SearchPage() {
 }
 export function Contact() {
   const [params, setParams] = useSearchParams();
-  const interest = params.get("interest") || "General enquiry";
+  const topic = topicFor(params.get("interest") || "general");
+  const interest = enquiryTopics[topic][0];
   return (
     <>
       <PageIntro
@@ -150,14 +153,9 @@ export function Contact() {
             <br />
             <em>Let’s talk.</em>
           </h2>
-          <a
-            href="https://wa.me/26778594449"
-            className="contact-number"
-            target="_blank"
-            rel="noreferrer"
-          >
-            +267 78594449
-          </a>
+          <ContactAction topic={topic} className="contact-number">
+            {contact.display}
+          </ContactAction>
           <p>
             Connect directly with the SHE.AI team on WhatsApp. Explore
             membership, a learning opportunity or a conversation for your
@@ -177,26 +175,29 @@ export function Contact() {
               setParams({ interest: e.target.value }, { replace: true })
             }
           >
-            {[
-              params.get("interest"),
-              "General enquiry",
-              "Book release",
-              "Membership",
-              "Workshop hosting",
-              "Institutional programme",
-              "Partnership or sponsorship",
-              "Her Voices nomination",
-              "SHE.AI Girls — adult enquiry",
-              "Invite Pretty to speak",
-            ]
-              .filter((x, i, a): x is string => !!x && a.indexOf(x) === i)
+            {Object.values(enquiryTopics)
+              .map(([label]) => label)
               .map((x) => (
                 <option key={x}>{x}</option>
               ))}
           </select>
-          <div className="contact-form">
-            <InterestForm key={interest} kind={interest} />
+          <div className="contact-action">
+            <h3>{interest}</h3>
+            <p>
+              Open a short message about this topic, review it in WhatsApp and
+              send it when you are ready. No form details or personal
+              information are included.
+            </p>
+            <ContactAction topic={topic}>
+              Enquire about {interest.toLowerCase()}
+            </ContactAction>
           </div>
+          <details className="contact-form-preview">
+            <summary>Preview the future enquiry form</summary>
+            <div className="contact-form">
+              <InterestForm key={interest} kind={interest} />
+            </div>
+          </details>
         </div>
       </section>
     </>

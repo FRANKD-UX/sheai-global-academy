@@ -10,6 +10,9 @@ import "./styles.css";
 import "./styles/actions.css";
 import "./styles/phase2.css";
 import "./styles/phase3.css";
+import "./styles/phase31.css";
+const Join = lazy(() => import("./pages/Join"));
+const Launch = lazy(() => import("./pages/Launch"));
 const Passport = lazy(() => import("./pages/Passport"));
 const Editorial = lazy(() => import("./pages/Editorial"));
 const Catalogue = lazy(() => import("./pages/Catalogue"));
@@ -74,6 +77,11 @@ function Metadata() {
       element.content = value;
     };
     for (const [name, value] of Object.entries({
+      robots:
+        import.meta.env.VITE_INDEXING_MODE === "preview" ||
+        ["/join", "/search", "/sign-in", "/page-not-found"].includes(pathname)
+          ? "noindex, nofollow"
+          : "index, follow",
       description: metadata.description,
       "twitter:card": "summary_large_image",
       "twitter:title": document.title,
@@ -151,7 +159,8 @@ function App() {
                 path="/membership/founding"
                 element={<Membership founding />}
               />
-              <Route path="/join" element={<Membership join />} />
+              <Route path="/join" element={<Join />} />
+              <Route path="/launch" element={<Launch />} />
               <Route path="/community/her-voices" element={<HerVoices />} />
               <Route
                 path="/community/her-voices/:slug"

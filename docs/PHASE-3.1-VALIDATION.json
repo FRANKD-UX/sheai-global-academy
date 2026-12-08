@@ -1,0 +1,433 @@
+{
+  "phase": "3.1",
+  "branch": "phase-3.1/client-experience",
+  "base": "c998dff6f46fc9a6050d17f92139c68f824c23c7",
+  "sourceImplemented": true,
+  "productionBuildVerified": true,
+  "liveDeploymentPerformed": false,
+  "livePhase3": "12391f5139cadf8484d9c72c4b70ea9502532d55",
+  "lint": "passed",
+  "typecheck": "passed",
+  "unit": {
+    "vitest": 17,
+    "node": 9,
+    "failed": 0
+  },
+  "browser": {
+    "passed": 45,
+    "failed": 0,
+    "duration": "9.3m"
+  },
+  "static": {
+    "contentRoutes": 183,
+    "custom404": 1,
+    "auditedHtml": 184,
+    "urlGuard": "passed",
+    "sharingGuard": "passed",
+    "deploymentGuard": "passed"
+  },
+  "customDomain": {
+    "configured": false,
+    "activeCname": false,
+    "testOrigin": "https://academy.example",
+    "rootPortabilityPreflight": "passed",
+    "currentPreviewRobotsPolicy": "fixture-tested: permit fetch for noindex, omit advertised sitemap"
+  },
+  "visual": {
+    "origin": "http://127.0.0.1:4425/sheai-global-academy",
+    "report": [
+      {
+        "name": "home",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "home",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "passport",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "passport",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "join",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "join",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "launch",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "launch",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "contact",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "contact",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "pathways",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "pathways",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "books",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "books",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "book-one",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "book-one",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "workshops",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "workshops",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "membership",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "membership",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "founder",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "founder",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "girls",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "girls",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "high-tea",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "high-tea",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "conference",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "conference",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "voices",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "voices",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "partnerships",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "partnerships",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "320px",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "375px",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "390px",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "430px",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "768px",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "1024px",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "1440px",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "kitso",
+        "device": "1920px",
+        "overflow": false,
+        "brokenImages": []
+      }
+    ],
+    "errors": [],
+    "failedRequests": []
+  },
+  "performance": [
+    {
+      "route": "/",
+      "before": {
+        "lcp": 3320,
+        "cls": 0.00024964855608330033,
+        "blocking": 204,
+        "bytes": 552889,
+        "js": 239126,
+        "images": 120986,
+        "fonts": 159636,
+        "fontRequests": 3
+      },
+      "after": {
+        "lcp": 2204,
+        "cls": 0,
+        "blocking": 226,
+        "bytes": 379305,
+        "js": 217647,
+        "images": 43738,
+        "fonts": 82876,
+        "fontRequests": 3
+      }
+    },
+    {
+      "route": "/passport",
+      "before": {
+        "lcp": 1348,
+        "cls": 0.011533659523630252,
+        "blocking": 132,
+        "bytes": 434925,
+        "js": 242721,
+        "images": 0,
+        "fonts": 159636,
+        "fontRequests": 3
+      },
+      "after": {
+        "lcp": 1356,
+        "cls": 0,
+        "blocking": 76,
+        "bytes": 364663,
+        "js": 246700,
+        "images": 0,
+        "fonts": 82876,
+        "fontRequests": 3
+      }
+    },
+    {
+      "route": "/learn/books",
+      "before": {
+        "lcp": 3668,
+        "cls": 0.00015677247743646185,
+        "blocking": 181,
+        "bytes": 523178,
+        "js": 244987,
+        "images": 80591,
+        "fonts": 159636,
+        "fontRequests": 3
+      },
+      "after": {
+        "lcp": 1412,
+        "cls": 0,
+        "blocking": 68,
+        "bytes": 453480,
+        "js": 249590,
+        "images": 80591,
+        "fonts": 82876,
+        "fontRequests": 3
+      }
+    },
+    {
+      "route": "/membership",
+      "before": {
+        "lcp": 1120,
+        "cls": 0.053108935348645615,
+        "blocking": 231,
+        "bytes": 432206,
+        "js": 241927,
+        "images": 0,
+        "fonts": 159636,
+        "fontRequests": 3
+      },
+      "after": {
+        "lcp": 1880,
+        "cls": 0,
+        "blocking": 478,
+        "bytes": 336346,
+        "js": 221185,
+        "images": 0,
+        "fonts": 82876,
+        "fontRequests": 3
+      }
+    },
+    {
+      "route": "/institutions",
+      "before": {
+        "lcp": 3452,
+        "cls": 0.00031867192219934816,
+        "blocking": 191,
+        "bytes": 601832,
+        "js": 241867,
+        "images": 170690,
+        "fonts": 159636,
+        "fontRequests": 3
+      },
+      "after": {
+        "lcp": 2932,
+        "cls": 0,
+        "blocking": 65,
+        "bytes": 439756,
+        "js": 245968,
+        "images": 78744,
+        "fonts": 82876,
+        "fontRequests": 3
+      }
+    }
+  ],
+  "limitations": [
+    "Institutions median LCP remains 2.932s against approximate 2.5s target",
+    "Membership blocking is variable; metrics are not uniformly improved",
+    "No formal Lighthouse TBT, INP or field performance measurement",
+    "Organisational approvals remain outstanding"
+  ],
+  "clientChecklist": "CLIENT-ASSET-CHECKLIST.md",
+  "consoleAudit": {
+    "routes": [
+      "/",
+      "/about",
+      "/about/founder",
+      "/about/institute",
+      "/learn/pathways",
+      "/learn/books",
+      "/learn/books/the-future-belongs-to-her",
+      "/learn/workshops",
+      "/learn/future-map",
+      "/passport",
+      "/membership",
+      "/join?plan=founding",
+      "/launch",
+      "/contact",
+      "/community/girls",
+      "/events/high-tea",
+      "/events/conference",
+      "/community/her-voices",
+      "/partnerships",
+      "/sign-in",
+      "/privacy"
+    ],
+    "consoleAndPageErrors": []
+  }
+}

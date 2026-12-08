@@ -1,3 +1,4 @@
+import { whatsappHref, topicFor } from "../data/contact";
 import { asset } from "../lib/assets";
 import { useLocation } from "react-router-dom";
 import { pages } from "../data/pages";
@@ -86,6 +87,9 @@ export default function Editorial() {
           <figure className="editorial-image wrap">
             <img
               src={asset("/images/community.webp")}
+              srcSet={`${asset("/images/community-780.webp")} 780w, ${asset("/images/community-1080.webp")} 1080w, ${asset("/images/community.webp")} 1536w`}
+              sizes="(max-width: 650px) 100vw, 90vw"
+              fetchPriority={institutional ? "high" : "auto"}
               alt="Conceptual editorial scene of African women in conversation"
               width="1536"
               height="1024"
@@ -199,7 +203,7 @@ export default function Editorial() {
               </p>
               <a
                 className="text-link"
-                href="https://wa.me/26778594449"
+                href={whatsappHref(topicFor(p.title))}
                 target="_blank"
                 rel="noreferrer"
               >

@@ -1,12 +1,15 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-const siteUrl = (
-  process.env.SITE_URL || "https://sheaiglobalacademy.netlify.app"
-).replace(/\/$/, "");
-export default defineConfig({
-  base: process.env.BASE_PATH || "/",
-  define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl) },
+import { contact } from "./src/data/contact";
+import { deployment } from "./deployment.config.mjs";
+const { siteUrl, basePath, indexing, robots } = deployment();
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === "serve" && !isPreview ? "/" : basePath,
+  define: {
+    "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl),
+    "import.meta.env.VITE_INDEXING_MODE": JSON.stringify(indexing),
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -14,6 +17,11 @@ export default defineConfig({
       name: "deployment-metadata",
       transformIndexHtml(html) {
         return html
+          .replace("__ACADEMY_PHONE__", `+${contact.whatsappNumber}`)
+          .replace(
+            "<!-- indexing -->",
+            `<meta name="robots" content="${robots}">`,
+          )
           .replaceAll("https://sheaiglobalacademy.netlify.app/", `${siteUrl}/`)
           .replace(
             'content="/images/social/home.jpg"',
@@ -44,4 +52,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

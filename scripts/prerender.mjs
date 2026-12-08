@@ -1,3 +1,5 @@
+import { deployment } from "../deployment.config.mjs";
+import { auditDeployment } from "./verify-deployment.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -12,10 +14,7 @@ import {
 if (!fs.existsSync("dist/index.html"))
   throw new Error("Run npm run build before prerendering.");
 const port = Number(process.env.PRERENDER_PORT || 4174);
-const basePath = (process.env.BASE_PATH || "/").replace(/\/?$/, "/");
-const origin = (
-  process.env.SITE_URL || "https://sheaiglobalacademy.netlify.app"
-).replace(/\/$/, "");
+const { basePath, siteUrl: origin } = deployment();
 const server = spawn(
   process.execPath,
   [
@@ -117,6 +116,7 @@ try {
     `Audited ${audited} production HTML files: no environment-specific asset references.`,
   );
   auditSharingHtml({ directory: "dist", siteUrl: origin, routes });
+  auditDeployment();
   fs.writeFileSync("dist/.nojekyll", "");
   console.log(
     `Prerendered ${routes.length} routes and a custom 404 into dist/.`,

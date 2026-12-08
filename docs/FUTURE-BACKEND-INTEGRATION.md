@@ -40,3 +40,11 @@ Approve legal drafts, deployment domain, asset rights and accessibility review. 
 ## Phase 2 product boundaries
 
 Passport edition selection and ecosystem selection are presentation state only. They create no holder, credential, evidence, finance or institution records. Any future Passport adapter must obtain verified evidence and consent from a trusted service; never infer achievement from a selected colour, saved book or frontend question response. Collection selection reuses local filters. Membership identity art follows local selection and is not an activation record.
+
+## Phase 3.1 boundaries
+
+Kitso presentation lives in `features/kitso/Kitso.tsx`; `GuideService` in `service.ts` supplies a typed response contract. The current adapter is deterministic and local, using verified topics plus existing books/levels. A future provider needs explicit consent, content provenance, data retention rules, safeguards, abuse handling, failure states and authentication only if justified by the approved product. No conversation or personal question is persisted now, and no remote AI request is made.
+
+`LearningPreviewContent` supports authorised extracts, objectives, explanations, exercises, reflections and knowledge checks. Public use currently supplies only source chapter questions. Populate `authorisedSample` only with client-approved material and attribution. A future content repository can supply this model; LMS progress, assessments and membership access controls belong behind separately authorised services. Client-side visibility is never an access-control mechanism, and the current outline counter is not recorded learning progress.
+
+Membership selection is a validated, non-sensitive URL contract (plan/currency/billing). Join only prepares a topic-only WhatsApp enquiry that the visitor chooses to send. Future enrolment should replace this contact step with verified server-side plan/pricing and explicit consent; this frontend must not be mistaken for checkout. Existing enquiry forms retain local validation only; newsletter delivery is not implemented and no email is collected by its modal.

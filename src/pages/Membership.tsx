@@ -1,45 +1,34 @@
 import { BrandWeave } from "../components/BrandWeave";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { Check } from "lucide-react";
 import { faq, memberBenefits } from "../data/content";
 import { TextLink, FAQ, PageIntro } from "../components/UI";
-import { InterestForm } from "../components/Forms";
+import { prices, membershipSelection, joinPath } from "../data/membership";
+import { ButtonLink } from "../components/UI";
+import { AvailabilityLine } from "../components/Availability";
 export default function Membership({
   founding = false,
-  join = false,
 }: {
   founding?: boolean;
-  join?: boolean;
 }) {
   const [params] = useSearchParams();
-  const [plan, setPlan] = useState(
-    founding ? "founding" : params.get("plan") || "member",
+  const navigate = useNavigate();
+  const selection = membershipSelection(params);
+  const [plan, setPlan] = useState(founding ? "founding" : selection.plan);
+  const [annual, setAnnual] = useState(selection.annual);
+  const [currency, setCurrency] = useState<"USD" | "BWP" | "ZAR">(
+    selection.currency,
   );
-  const [annual, setAnnual] = useState(false);
-  const [currency, setCurrency] = useState<"USD" | "BWP" | "ZAR">("USD");
-  const prices = {
-    USD: { monthly: 30, annual: 300, founding: 370, symbol: "$" },
-    BWP: { monthly: 450, annual: 4500, founding: 5000, symbol: "P" },
-    ZAR: { monthly: 550, annual: 5500, founding: 6800, symbol: "R" },
-  };
   const price = prices[currency];
   return (
     <>
       <PageIntro
-        eyebrow={
-          join
-            ? "BEGIN YOUR SHE.AI JOURNEY"
-            : founding
-              ? "THE FOUNDING CHAPTER"
-              : "SHE.AI MEMBERSHIP"
-        }
+        eyebrow={founding ? "THE FOUNDING CHAPTER" : "SHE.AI MEMBERSHIP"}
         title={
           founding
             ? "Be part of the beginning."
-            : join
-              ? "Explore SHE.AI membership."
-              : "Learning, community and participation."
+            : "Learning, community and participation."
         }
         description={
           founding
@@ -152,9 +141,7 @@ export default function Membership({
             className="button"
             onClick={() => {
               setPlan("member");
-              document
-                .getElementById("membership-interest")
-                ?.scrollIntoView({ behavior: "smooth" });
+              navigate(joinPath("member", currency, annual));
             }}
           >
             Select membership
@@ -187,9 +174,7 @@ export default function Membership({
             className="button secondary"
             onClick={() => {
               setPlan("founding");
-              document
-                .getElementById("membership-interest")
-                ?.scrollIntoView({ behavior: "smooth" });
+              navigate(joinPath("founding", currency, annual));
             }}
           >
             Select founding
@@ -207,9 +192,7 @@ export default function Membership({
             className="text-link"
             onClick={() => {
               setPlan("sponsored");
-              document
-                .getElementById("membership-interest")
-                ?.scrollIntoView({ behavior: "smooth" });
+              navigate(joinPath("sponsored", currency, annual));
             }}
           >
             Explore sponsored membership
@@ -284,29 +267,20 @@ export default function Membership({
       </section>
       <section id="membership-interest" className="wrap section two-col">
         <div>
-          <p className="eyebrow">YOUR SELECTED INTEREST</p>
           <h2>
-            {plan === "founding"
-              ? "Founding membership."
-              : plan === "sponsored"
-                ? "Sponsored membership."
-                : "SHE.AI membership."}
+            Ask about your <em>selected membership.</em>
           </h2>
-          <p>
-            This is the first step in exploring your interest. Your selection
-            does not reserve a place or create an account.
-          </p>
-          <TextLink to="/contact">Speak to the team directly</TextLink>
-          {!founding && (
-            <TextLink to="/membership/founding">
-              Learn about the founding chapter
-            </TextLink>
-          )}
+          <AvailabilityLine offering="membership" />
         </div>
-        <InterestForm
-          key={plan}
-          kind={`${plan === "founding" ? "Founding" : plan === "sponsored" ? "Sponsored" : "SHE.AI"} membership interest`}
-        />
+        <div>
+          <p>
+            Compare the published options above, then prepare a focused enquiry.
+            There is no payment or live enrolment on this website.
+          </p>
+          <ButtonLink to={joinPath(plan, currency, annual)}>
+            Continue with your selection
+          </ButtonLink>
+        </div>
       </section>
       <section className="wrap section two-col">
         <div>

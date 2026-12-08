@@ -1,0 +1,420 @@
+/* Phase 3.1 extends the accepted editorial system; button tokens remain unchanged. */
+.kitso-entry {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+  padding: 8px 0;
+}
+.kitso-dialog {
+  width: min(760px, calc(100% - 40px));
+  max-height: 88svh;
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.kitso-dialog::backdrop {
+  background: #201a3480;
+}
+.kitso-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.kitso-heading > svg {
+  width: 46px;
+  height: 46px;
+  color: #57378c;
+  flex-shrink: 0;
+}
+.kitso-heading h2 {
+  font-size: 48px;
+  margin: 0;
+  line-height: 1;
+}
+.kitso-heading .eyebrow {
+  margin: 0 0 8px;
+}
+.kitso-heading .icon-button {
+  margin-left: auto;
+  align-self: flex-start;
+}
+.kitso-intro {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.kitso-dialog label {
+  display: block;
+  font-size: 13px;
+  margin: 25px 0 10px;
+}
+.kitso-search {
+  display: flex;
+  gap: 10px;
+}
+.kitso-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #9d91a5;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+}
+.kitso-search .button {
+  --action-padding-inline: 20px;
+  white-space: nowrap;
+}
+.kitso-answer {
+  border-left: 2px solid #57378c;
+  background: #eee6f966;
+  padding: 24px;
+  margin: 25px 0;
+}
+.kitso-answer h3 {
+  font-size: 31px;
+  line-height: 1.15;
+}
+.kitso-answer p {
+  font-size: 14px;
+  line-height: 1.85;
+}
+.kitso-links,
+.kitso-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.kitso-followups {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.kitso-dialog .text-link {
+  font-size: 12px;
+  text-align: left;
+  min-height: 30px;
+}
+.kitso-topics > button {
+  display: block;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  width: 100%;
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.kitso-topics > button[aria-pressed="true"] {
+  color: #57378c;
+  font-weight: 600;
+}
+.guide-loading {
+  position: fixed;
+  bottom: 15px;
+  right: 20px;
+  background: var(--paper);
+  padding: 15px;
+  z-index: 100;
+}
+.footer-participation button {
+  color: inherit;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.footer-contact {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+.contact-action {
+  margin-top: 32px;
+  border-left: 2px solid #57378c;
+  padding: 0 0 12px 24px;
+}
+.contact-action h3 {
+  font-size: 32px;
+}
+.contact-form-preview {
+  margin-top: 35px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.contact-form-preview summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-size: 13px;
+}
+.form-contact {
+  margin-bottom: 20px;
+}
+.join-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(35px, 7vw, 100px);
+  align-items: start;
+}
+.join-identity {
+  background: #eee6f9;
+  padding: clamp(28px, 4vw, 55px);
+  position: relative;
+  overflow: hidden;
+}
+.join-identity.founding {
+  background: var(--ink);
+  color: var(--paper);
+}
+.join-identity > svg {
+  width: 110px;
+  height: 110px;
+  opacity: 0.15;
+  position: absolute;
+  right: -15px;
+  top: 20px;
+}
+.join-identity.founding .text-link {
+  color: var(--paper);
+  border-color: #d9ac65;
+}
+.join-identity h2,
+.join-next h2 {
+  font-size: clamp(36px, 4vw, 56px);
+}
+.join-price {
+  font: 400 30px/1.3 var(--serif);
+  margin: 25px 0;
+}
+.join-next ol {
+  padding-left: 20px;
+  margin: 25px 0 30px;
+}
+.join-next li {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.join-next .text-link {
+  margin-top: 20px;
+}
+.availability-line {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.availability-line a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.launch-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding-block: 48px;
+  border-bottom: 1px solid var(--line);
+}
+.launch-preview h2 {
+  font-size: clamp(34px, 3.5vw, 48px);
+}
+.launch-preview p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.launch-group {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(35px, 8vw, 110px);
+  padding-block: 65px;
+  border-bottom: 1px solid var(--line);
+}
+.launch-group h2 {
+  font-size: clamp(36px, 4vw, 52px);
+}
+.launch-group dl {
+  margin: 0;
+}
+.launch-group dl > div {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.launch-group dl > div:first-child {
+  padding-top: 0;
+}
+.launch-group dt > a {
+  font: 400 30px/1.2 var(--serif);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+.launch-group dt > span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  margin-top: 12px;
+  color: #57378c;
+}
+.launch-group dd {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.85;
+  max-width: 62ch;
+}
+.learning-preview {
+  border-top: 1px solid var(--line);
+}
+.learning-preview header {
+  max-width: 800px;
+}
+.learning-preview h2 {
+  font-size: clamp(36px, 4.5vw, 60px);
+}
+.learning-preview-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  margin-top: 35px;
+}
+.learning-preview-grid label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.learning-preview-grid select {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid #9d91a5;
+  font: inherit;
+  font-size: 13px;
+}
+.learning-preview-grid h3 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+.learning-preview-grid article {
+  padding-top: 22px;
+}
+.learning-preview-grid aside {
+  background: #eee6f966;
+  padding: 30px;
+}
+@media (max-width: 950px) {
+  .join-summary,
+  .learning-preview-grid,
+  .launch-group {
+    gap: 35px;
+  }
+}
+@media (max-width: 650px) {
+  .kitso-dialog {
+    width: calc(100% - 24px);
+    max-height: 92svh;
+    padding: 24px 20px;
+  }
+  .kitso-search {
+    flex-direction: column;
+  }
+  .kitso-search .button {
+    align-self: flex-start;
+  }
+  .kitso-answer {
+    padding: 20px;
+  }
+  .join-summary,
+  .learning-preview-grid,
+  .launch-group,
+  .launch-preview {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .launch-group {
+    padding-block: 40px;
+  }
+  .launch-preview {
+    padding-block: 35px;
+  }
+  .join-price {
+    font-size: 27px;
+  }
+  .learning-preview-grid aside {
+    padding: 24px;
+  }
+  .footer-participation .text-link {
+    min-height: 30px;
+  }
+  .contact-action {
+    padding-left: 18px;
+  }
+}
+/* First visual review: deliberate modal centring, persistent dismissal and native footer alignment. */
+.kitso-dialog {
+  margin: auto;
+  inset: 0;
+  max-width: 760px;
+}
+.kitso-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding-block: 10px;
+}
+.header-actions .kitso-entry {
+  font-size: 12px;
+}
+.footer-participation {
+  align-items: center;
+}
+.footer-participation .footer-guide {
+  margin: 0;
+  padding: 0;
+  min-height: 28px;
+  flex: 0 0 auto;
+}
+.footer-guide:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+/* Keep a newly selected answer below the persistent Kitso heading. */
+.kitso-answer {
+  scroll-margin-block-start: calc(110px + clamp(24px, 4vw, 48px));
+}
+/* Separate the persistent guide heading from its scrollable reading area. */
+.kitso-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.kitso-heading {
+  position: static;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: clamp(24px, 4vw, 48px);
+  padding-bottom: 20px;
+}
+.kitso-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+}
+.kitso-answer {
+  scroll-margin-block-start: 12px;
+}
+@media (max-width: 650px) {
+  .kitso-heading {
+    padding: 24px 20px 18px;
+  }
+  .kitso-body {
+    padding: 0 20px 24px;
+  }
+}

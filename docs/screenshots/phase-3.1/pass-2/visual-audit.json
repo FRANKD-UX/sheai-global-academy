@@ -1,0 +1,199 @@
+{
+  "origin": "http://127.0.0.1:4395/sheai-global-academy",
+  "report": [
+    {
+      "name": "home",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "home",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "passport",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "passport",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "join",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "join",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "launch",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "launch",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "contact",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "contact",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "pathways",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "pathways",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "books",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "books",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "book-one",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "book-one",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "workshops",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "workshops",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "membership",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "membership",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "founder",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "founder",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "girls",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "girls",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "high-tea",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "high-tea",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "conference",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "conference",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "voices",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "voices",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "partnerships",
+      "device": "desktop",
+      "overflow": false,
+      "brokenImages": []
+    },
+    {
+      "name": "partnerships",
+      "device": "mobile",
+      "overflow": false,
+      "brokenImages": []
+    }
+  ],
+  "errors": [],
+  "failedRequests": []
+}

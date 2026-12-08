@@ -36,6 +36,7 @@ const routes = [
   "/membership",
   "/membership/founding",
   "/join",
+  "/launch",
   "/sign-in",
   "/shop",
   "/contact",
@@ -199,9 +200,20 @@ test("Future Map gives transparent recommendations and allows revision", async (
 test("membership selection and honest form validation", async ({ page }) => {
   await page.goto("/membership");
   await page.getByRole("button", { name: "Select founding" }).click();
-  await expect(page.locator("#membership-interest h2")).toHaveText(
+  await expect(page).toHaveURL(/join\?plan=founding/);
+  await expect(page.locator(".join-identity h2")).toHaveText(
     "Founding membership.",
   );
+  await expect(
+    page.getByRole("link", {
+      name: "Ask about founding membership",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", /wa.me\/26778594449\?text=/);
+  await page.goto("/contact?interest=founding");
+  await page
+    .getByText("Preview the future enquiry form", { exact: true })
+    .click();
   await page.getByRole("button", { name: "Review my interest" }).click();
   await expect(page.getByText("Please enter your name.")).toBeVisible();
   await page.getByLabel("Your name", { exact: true }).fill("Test Reader");

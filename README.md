@@ -78,7 +78,7 @@ npm run deploy:pages
 npm run verify:pages
 ```
 
-Deployment requires Git and an authenticated GitHub CLI. The deploy script publishes the generated `dist/` to `gh-pages`, preserving branch history. Asset resolution and React Router share Vite’s `/sheai-global-academy/` base path. All 182 content routes are prerendered for direct navigation and refresh. The generated `404.html` handles unknown paths and `.nojekyll` preserves the static files.
+Deployment requires Git and an authenticated GitHub CLI. The deploy script publishes the generated `dist/` to `gh-pages`, preserving branch history. Asset resolution and React Router share Vite’s `/sheai-global-academy/` base path. All 183 content routes are prerendered for direct navigation and refresh. The generated `404.html` handles unknown paths and `.nojekyll` preserves the static files.
 
 Branch-based publishing is used because the connected OAuth app does not have the `workflow` scope. An optional Actions example is saved at `docs/github-pages-workflow.yml`; it is not active. If enabling that workflow later, switch Pages to GitHub Actions and install the example under `.github/workflows/` using an account with workflow permission.
 
@@ -87,13 +87,18 @@ Branch-based publishing is used because the connected OAuth app does not have th
 
 Prerendering normalizes browser-generated preload URLs to the configured deployment base and audits every generated HTML file before completing. The Pages publisher repeats the audit before uploading. Run `npm run assert:production-html` to check an existing Pages build. The check rejects local development URLs, incorrect asset base paths and missing asset files. See [the URL audit](docs/PRERENDER-URL-AUDIT.md).
 
-## Phase 3 review build
+## Phase 3 and current refinement status
 
-The `phase-3/client-presentation` branch preserves the live deployment for review. It includes targeted mobile, founder, footer and catalogue refinements, ten branded social graphics and expanded favicon assets. All public products retain their availability labels and frontend-only interactions.
+Phase 3 was merged as c998dff and published to GitHub Pages as 12391f5. The `phase-3.1/client-experience` branch contains the next review refinement and is not yet deployed. It includes targeted mobile, founder, footer and catalogue refinements, ten branded social graphics and expanded favicon assets. All public products retain their availability labels and frontend-only interactions.
 
 - [Refinement report](docs/PHASE-3-FINAL-POLISH.md)
 - [Client asset and approval checklist](docs/CLIENT-ASSET-CHECKLIST.md)
 - [Client presentation guide](docs/CLIENT-PRESENTATION-GUIDE.md)
 - [Before and after evidence](docs/screenshots/phase-3/)
 
-Run `npm run assets:brand` only when intentionally regenerating artwork. `npm run build:pages` retains the production URL assertions and adds sharing metadata/asset assertions across 183 HTML files. Do not run `deploy:pages` during client review.
+Run `npm run assets:brand` only when intentionally regenerating artwork. `npm run build:pages` retains the production URL assertions and adds sharing metadata/asset assertions across 184 HTML files. Do not run `deploy:pages` during client review.
+
+
+Phase 3.1 adds an optional, lazy-loaded Kitso guide, focused Join enquiry, central availability/contact/pricing models, `/launch`, authorised learning-preview scaffolding and measured asset optimisations. See [the Phase 3.1 report](docs/PHASE-3.1-CLIENT-EXPERIENCE.md), [domain readiness](docs/CUSTOM-DOMAIN-READINESS.md) and [design freeze checklist](docs/DESIGN-FREEZE-CHECKLIST.md). No new runtime dependency or backend is introduced.
+
+`deployment.config.mjs` centralises SITE_URL, BASE_PATH and INDEXING_MODE. Existing `build:pages` preserves current Pages settings; `build:preview` selects noindex. `npm run assert:deployment` checks sitemap, structured-data origin and indexing alongside existing URL/sharing guards. Future root-domain instructions use an explicit approved domain; no active CNAME is committed.
