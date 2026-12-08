@@ -26,3 +26,5 @@ Final build and published verification results are recorded in the delivery mess
 
 
 Validation before publication: lint and type checking passed; ten Vitest tests and five pipeline test cases passed; the Pages build prerendered and audited all 183 HTML files; the standalone assertion and production-preview browser verification passed. All 15 hashed production assets are byte-identical to the previous deployment, confirming no JavaScript or CSS changes.
+
+Published verification passed for deployment `e9f1979dc6b09cbd3da8eec7601877e49facc629`: all 182 route responses plus `404.html` contain no rejected URLs and use the correct asset base. Live browser checks for images, direct links, reloads, catalogue filtering, mobile navigation, Passport selection and ecosystem controls also passed. The published Passport preload is `/sheai-global-academy/assets/Passport-BKLP-jI4.js`.
