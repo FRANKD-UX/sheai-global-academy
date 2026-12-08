@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frankd-ux.github.io/sheai-global-academy/sitemap.xml
