@@ -265,7 +265,6 @@ export default function Home() {
           <ButtonLink to="/learn/pathways">
             Explore your learning journey
           </ButtonLink>
-          <TextLink to="/about">Discover SHE.AI</TextLink>
         </div>
         <div className="hero-bottom">
           <span>INTELLIGENCE. BELONGING. POSSIBILITY.</span>
