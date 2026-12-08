@@ -1,7 +1,9 @@
 # Production HTML URL audit
 
-> Deployment update (8 December 2026): Phase 3 was subsequently merged as c998dff and published to gh-pages revision 12391f5139cadf8484d9c72c4b70ea9502532d55, independently confirmed built and verified live. Statements below about unchanged live branches or review-only assets describe the historical task state. Phase 3.1 is a new review branch and is not deployed by this update.
-
+> Route-count note: this document records the 182-route Phase 2/3 remediation.
+> Phase 3.1 adds the justified `/launch` route, so current builds contain 183
+> public routes plus the custom 404. The same URL and asset assertions remain in
+> force.
 
 Both the previous generated output and the published site contained preview-server URLs in 182 of 183 HTML files (182 public routes plus the custom 404). Vite creates absolute `modulepreload` links when a lazy route loads in the browser. Saving `page.content()` copied these preview-origin links into production HTML. Writing snapshots into the served `dist` directory during capture also allowed later SPA fallback requests to inherit earlier snapshots and their preload links.
 

@@ -10,9 +10,27 @@ import {
   levels,
   levelPath,
 } from "../data/content";
-import { contact } from "../data/contact";
-import { ContactAction } from "./ContactAction";
-const Kitso = lazy(() => import("../features/kitso/Kitso"));
+import { InterestForm } from "./Forms";
+import { WhatsAppLink } from "./ContactActions";
+
+const KitsoGuide = lazy(() => import("./KitsoGuide"));
+function KitsoMark() {
+  return (
+    <svg aria-hidden="true" className="kitso-mark" viewBox="-52 -52 104 104">
+      <polygon points="0,-16 8.5,-32 0,-50 -8.5,-32" />
+      <polygon points="9.4,-12.9 25.7,-20.9 29.4,-40.5 11.9,-30.9" />
+      <polygon points="15.2,-4.9 33.1,-1.8 47.6,-15.5 27.8,-18" />
+      <polygon points="15.2,4.9 27.8,18 47.6,15.5 33.1,1.8" />
+      <polygon points="9.4,12.9 11.9,30.9 29.4,40.5 25.7,20.9" />
+      <polygon points="0,16 -8.5,32 0,50 8.5,32" />
+      <polygon points="-9.4,12.9 -25.7,20.9 -29.4,40.5 -11.9,30.9" />
+      <polygon points="-15.2,4.9 -33.1,1.8 -47.6,15.5 -27.8,18" />
+      <polygon points="-15.2,-4.9 -27.8,-18 -47.6,-15.5 -33.1,-1.8" />
+      <polygon points="-9.4,-12.9 -11.9,-30.9 -29.4,-40.5 -25.7,-20.9" />
+      <circle r="6.5" />
+    </svg>
+  );
+}
 export function Logo() {
   return (
     <Link className="brand" to="/">
@@ -32,20 +50,18 @@ export default function Layout() {
   const [menu, setMenu] = useState<string | null>(null),
     [mobile, setMobile] = useState(false),
     [announcement, setAnnouncement] = useState(true),
-    [newsletter, setNewsletter] = useState(false);
-  const [kitso, setKitso] = useState(false);
+    [newsletter, setNewsletter] = useState(false),
+    [kitso, setKitso] = useState(false);
   const location = useLocation(),
     navigate = useNavigate();
-  useEffect(() => {
-    if (new URLSearchParams(location.search).get("guide") === "kitso")
-      setKitso(true);
-  }, [location.search]);
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const newsletterButton = useRef<HTMLButtonElement>(null);
+  const kitsoButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     setMenu(null);
     setMobile(false);
+    setKitso(false);
     const hash = location.hash.slice(1);
     if (location.pathname === "/" && hash) {
       if (legacy[hash]) {
@@ -126,12 +142,8 @@ export default function Layout() {
                   id={`nav-${item.label}`}
                   aria-expanded={menu === item.label}
                   aria-controls={`menu-${item.label}`}
-                  onClick={(event) =>
-                    setMenu(
-                      event.detail === 0 && menu === item.label
-                        ? null
-                        : item.label,
-                    )
+                  onClick={() =>
+                    setMenu(menu === item.label ? null : item.label)
                   }
                   onMouseEnter={() => setMenu(item.label)}
                 >
@@ -149,12 +161,6 @@ export default function Layout() {
             >
               <Search size={18} />
             </Link>
-            <button
-              className="sign-in kitso-entry"
-              onClick={() => setKitso(true)}
-            >
-              Ask Kitso
-            </button>
             <Link className="button header-join" to="/join">
               Join SHE.AI
             </Link>
@@ -233,15 +239,6 @@ export default function Layout() {
               ))}
             </details>
           ))}
-          <button
-            className="text-link"
-            onClick={() => {
-              setMobile(false);
-              setKitso(true);
-            }}
-          >
-            Ask Kitso
-          </button>
           <Link className="button" to="/join">
             Join SHE.AI
           </Link>
@@ -292,11 +289,8 @@ export default function Layout() {
             <Link to="/about/institute">The Institute</Link>
             <Link to="/membership">Membership options</Link>
             <Link to="/membership/founding">Founding membership</Link>
-            <Link to="/launch">Launch information</Link>
+            <Link to="/launch">What is launching</Link>
             <Link to="/sign-in">Future member access</Link>
-            <button className="footer-guide" onClick={() => setKitso(true)}>
-              Ask Kitso
-            </button>
           </nav>
           <div className="footer-middle">
             <div>
@@ -311,9 +305,9 @@ export default function Layout() {
             </div>
             <div>
               <Link to="/contact">Talk to SHE.AI </Link>
-              <ContactAction className="footer-contact">
-                WhatsApp · {contact.display}
-              </ContactAction>
+              <WhatsAppLink className="footer-whatsapp">
+                Chat with us on WhatsApp
+              </WhatsAppLink>
               <Link to="/shop">The SHE.AI Shop </Link>
             </div>
           </div>
@@ -344,17 +338,6 @@ export default function Layout() {
           </div>
         </div>
       </footer>
-      {kitso && (
-        <Suspense
-          fallback={
-            <p role="status" className="guide-loading">
-              Opening Kitso…
-            </p>
-          }
-        >
-          <Kitso onDismiss={() => setKitso(false)} />
-        </Suspense>
-      )}
       <dialog
         ref={dialog}
         aria-labelledby="newsletter-title"
@@ -377,25 +360,31 @@ export default function Layout() {
           <br />
           in your inbox.
         </h2>
-        <p>
-          Newsletter subscriptions are not open yet. Ask the team about launch
-          updates through its verified WhatsApp channel, or explore the launch
-          overview.
-        </p>
-        <ContactAction topic="newsletter">
-          Ask about launch updates
-        </ContactAction>
-        <Link
-          className="text-link"
-          to="/launch"
-          onClick={() => setNewsletter(false)}
-        >
-          View launch information
-        </Link>
-        <p className="caption">
-          No email address is collected and no subscription is created here.
-        </p>
+        {newsletter && <InterestForm kind="Newsletter" compact />}
       </dialog>
+      <button
+        ref={kitsoButton}
+        className="kitso-fab"
+        aria-label="AI guide Ask Kitso"
+        aria-haspopup="dialog"
+        aria-expanded={kitso}
+        onClick={() => setKitso(true)}
+      >
+        <KitsoMark />
+        <span>
+          <small>AI guide</small> Ask Kitso
+        </span>
+      </button>
+      {kitso && (
+        <Suspense fallback={null}>
+          <KitsoGuide
+            onClose={() => {
+              setKitso(false);
+              window.setTimeout(() => kitsoButton.current?.focus());
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

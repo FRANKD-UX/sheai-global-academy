@@ -1,6 +1,6 @@
 # SHE.AI client asset and approval checklist
 
-Phase 3 is deployed; Phase 3.1 is a review-branch refinement and has not been deployed. The frontend can be reviewed now. Source-listed information is not a substitute for client sign-off, publication rights or operational readiness. Existing products retain their availability labels and forms remain demonstrations.
+The frontend can be reviewed now. Source-listed information is not a substitute for client sign-off, publication rights or operational readiness. Existing products retain their availability labels and forms remain demonstrations.
 
 | Item | Current status | Required from SHE.AI | Where used | Readiness impact | Current treatment |
 | --- | --- | --- | --- | --- | --- |
@@ -20,23 +20,34 @@ Phase 3 is deployed; Phase 3.1 is a review-branch refinement and has not been de
 | Contact | Source WhatsApp +267 78594449 | Confirm current ownership, monitored contact and any approved public email/address | Footer, contact, enquiries and structured data | Operational sign-off before enquiries are directed to a team | Existing verified source link retained; no invented contact details |
 | Social accounts | No verified accounts supplied | Approved official account URLs | Future footer/social references | Optional; prevents misdirected visitors | No guessed accounts or decorative social icons |
 | Partnerships and sponsors | All opportunities are prospective in source | Written confirmation of any relationship and permission for names/logos | Institutional, sponsorship and Passport areas | Required before partner claims or logo publication | No partner logos, accreditation badges or fake trust indicators |
-| Marketing and sharing copy | Phase 3 uses verified facts with new editorial presentation | Approve wording, conceptual image status and the ten sharing graphics | Public pages and social previews | Client editorial sign-off | Phase 3 sharing artwork is live; Phase 3.1 additions remain in review until separately deployed |
+| Marketing and sharing copy | Phase 3 uses verified facts with new editorial presentation | Approve wording, conceptual image status and the ten sharing graphics | Public pages and social previews | Client editorial sign-off | Intended production URLs configured; assets remain review-branch-only until deployment approval |
 | Legal documents | Privacy/terms/accessibility pages are drafts | Approved legal entity details, privacy/terms, accessibility contact and jurisdiction-specific review | Legal pages and forms | Required for public-service launch | Clearly labelled drafts; no legal certification claimed |
 | Stories and contributor permissions | No approved published contributor profiles supplied | Publication consent, approved text/images and withdrawal process | Her Voices/Her Story | Required before real publication | Theme previews and private page-memory story reflection only |
 | Conceptual brand directions | Two monochrome explorations stored in docs/brand-concepts | Decide whether further development is useful; approve rights/identity before adoption | Client discussion only | Not part of current deployed identity | Neither proposal is imported by the frontend or social artwork |
 | Live services | Frontend-only by instruction | Separate future scope for enquiries, auth, enrolment, payments, evidence and publication | Future integrations | Required for operational services, not this presentation | Honest validation/review states; no transmissions or activation |
 
-## Additional launch dependencies clarified in Phase 3.1
+## Phase 3.1 launch decisions
 
-| Item | Current verified status | Client action | Website location | Launch impact | Temporary treatment |
+These items are separated from frontend engineering so the client can assign
+owners and approve launch sequencing directly.
+
+| Item | Current verified status | Required client action | Intended website location | Launch impact | Temporary treatment |
 | --- | --- | --- | --- | --- | --- |
-| Official domain | Not supplied; GitHub Pages remains the public origin | Confirm owned domain, DNS operator, canonical hostname and publication decision | All metadata/assets/links | External domain migration only; no frontend blocker | Environment-independent build configuration; no invented CNAME |
-| Official contact email and social accounts | WhatsApp +267 78594449 is source-verified; no approved email/social URLs supplied | Supply only approved, monitored destinations | Contact, footer, Kitso and participation | Operational contact/brand approval | Single verified WhatsApp configuration; no guessed destinations |
-| Authorised Book One sample | Public chapter questions supplied; no authorised manuscript/lesson extract | Supply approved extract, objectives/exercises/checks and exact attribution/permissions | Reusable learning preview | Needed for substantive sample learning, not catalogue discovery | Navigable source outlines and honest sample-unavailable message |
-| Workshop delivery | Thirty verified topics; no confirmed facilitators/dates | Approve delivery format, facilitators, schedule and registration terms | Workshops and launch overview | Required before registrations or delivery | Planned topic catalogue and direct enquiry |
-| High Tea information | Book One launch vision; timing/venue unconfirmed | Confirm programme, hosting arrangements, date, venue and participant information | Events, Kitso and launch overview | Required before booking or confirmed promotion | Date-to-be-announced treatment |
-| Conference information | Source vision across ten sectors; no confirmed event details | Confirm date/venue, programme, speakers and permissions | Conference, sharing artwork and enquiries | Required before booking or confirmed promotion | Planned event with explicit uncertainty |
-| Kitso knowledge and tone | Original naming/meaning preserved; curated public-content guide | Approve responses, cultural wording and ongoing content ownership | Optional guide | Editorial approval; future AI is separate scope | No mascot, generated answers or hidden conversation storage |
-| Launch status ownership | Source-based status configuration is centralised | Assign an owner to approve status changes and release announcements | Launch overview, products and Kitso | Required to keep public claims accurate | No invented deadlines or chronological schedule |
+| Official contact email | Not supplied or verified | Supply an actively monitored public email and confirm ownership | Contact, footer, legal pages and enquiry fallbacks | Important before broad public launch | Verified WhatsApp remains the only direct channel |
+| Verified WhatsApp channel | Source number `+267 78594449` is used consistently | Confirm current ownership, response hours and approved prepared messages | Contact, Join, forms, footer and Kitso | Required before directing campaign traffic | Central typed contact configuration |
+| Official social accounts | No verified URLs supplied | Supply approved profile URLs and confirm account ownership | Footer, contact and sharing strategy | Optional for frontend approval; important for public trust | No guessed links or generic social icons |
+| Authorised Book One sample | No manuscript extract supplied | Approve exact excerpt/objectives/reflection content and publication rights | Book One learning preview | Required for a real reading sample | Verified chapter outline only, explicitly not an extract |
+| Workshop details | Thirty verified topics; no dates, facilitators or open registration | Confirm formats, facilitators, dates, capacity, delivery terms and pricing | Workshops, Kitso, launch overview and enquiries | Required before booking language | Discovery catalogue and direct enquiry only |
+| Digital High Tea | Vision supplied; date and venue unconfirmed | Approve programme, hosts, venue/date, attendance terms and photography permissions | Event page, homepage, launch overview and Kitso | Required before invitations/bookings | “Date to be announced” |
+| Global Conference | Vision supplied; date, venue and programme unconfirmed | Approve programme, participants, speakers, venue/date and safeguarding/access arrangements | Conference, launch overview and sharing | Required before applications | Clearly labelled planned gathering |
+| Institutional photography | Existing imagery is conceptual, not documentary | Supply approved workplace/school/institutional imagery with releases | Institutional and partnership pages | Brand/authenticity approval | Conceptual imagery remains labelled |
+| Event photography | No authentic SHE.AI event photography supplied | Supply approved images with participant consent | High Tea, conference and presentation | Not a technical blocker; improves launch authenticity | Typographic event identities |
+| Partnership information | Opportunities are prospective; no confirmed partners | Confirm names, scope and logo/publication permission in writing | Institutions, sponsorship and Passport | Required before any relationship claim | No logos or implied endorsements |
+| Asset usage permissions | Source assets exist; comprehensive rights record not supplied | Confirm ownership/licence, territory, duration and attribution requirements | All photography, covers, social graphics and products | Required for public/commercial launch | Provenance and conceptual labels retained |
+| Safeguarding and consent policies | Principles exist; approved policy not supplied | Approve guardian consent, facilitator checks, image/story consent and escalation process | Girls, schools, stories and events | Required before programme delivery | Adult enquiries only; no child data collected |
+| Approved legal documentation | Privacy, terms and accessibility are drafts | Provide approved legal entity, privacy, terms, cookies/analytics decision and accessibility contact | Legal pages and all data-collection points | Required before live services | Frontend-only notices and no transmission |
+| Official domain | Not supplied | Confirm canonical apex/`www`, DNS owner and migration date | Canonicals, sitemap, structured data and sharing | Required for domain migration, not review | GitHub Pages subdirectory remains active |
 
-These are organisational approvals or content dependencies, not unfinished backend work disguised as frontend functionality. Existing source cover files and contact information have already been supplied; their rights/current ownership need confirmation, not redundant re-upload.
+Client approval should identify the owner and date for each action. A completed
+frontend item must not imply that the corresponding product, programme or legal
+dependency is operational.

@@ -1,145 +1,180 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("Kitso offers optional keyboard-accessible guidance and honest search", async ({
+
+test("Kitso opens, answers verified topics and handles unknown questions", async ({
   page,
 }) => {
   await page.goto("/");
-  const opener = page
-    .locator(".header-actions")
-    .getByRole("button", { name: "Ask Kitso" });
-  await opener.click();
-  const dialog = page.getByRole("dialog", { name: "Kitso", exact: true });
+  await page
+    .getByRole("button", { name: "AI guide Ask Kitso", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "Ask Kitso." });
   await expect(dialog).toBeVisible();
   await dialog
     .getByRole("button", {
-      name: "Are workshops currently available?",
-      exact: true,
+      name: "I am completely new to AI. Where should I begin?",
     })
     .click();
-  await expect(dialog.locator(".kitso-answer")).toContainText("schedules");
-  const answerHeading = await dialog.locator(".kitso-answer h3").boundingBox();
-  const guideHeader = await dialog.locator(".kitso-heading").boundingBox();
-  expect(answerHeading!.y).toBeGreaterThanOrEqual(
-    guideHeader!.y + guideHeader!.height,
-  );
+  await expect(dialog).toContainText("Begin with Digital Awareness");
+  await expect(
+    dialog.getByRole("link", { name: "Create a Future Map" }),
+  ).toBeVisible();
   await dialog
-    .getByLabel("What would you like to explore?")
-    .fill("Digital Confidence");
-  await dialog
-    .getByRole("button", { name: "Find guidance", exact: true })
-    .click();
-  await expect(dialog.locator(".kitso-answer h3")).toHaveText(
-    "Digital Confidence",
-  );
-  await dialog
-    .getByLabel("What would you like to explore?")
+    .getByRole("textbox", { name: "What would you like to know?" })
     .fill("Tell me about the SHE.AI Entrepreneurship Passport");
-  await dialog
-    .getByRole("button", { name: "Find guidance", exact: true })
-    .click();
-  await expect(dialog.locator(".kitso-answer h3")).toHaveText(
+  await dialog.getByRole("button", { name: "Find an answer" }).click();
+  await expect(dialog.locator(".kitso-response h3")).toHaveText(
     "What is the Entrepreneurship Passport?",
   );
   await dialog
-    .getByLabel("What would you like to explore?")
-    .fill("quantum banana warranty");
-  await dialog
-    .getByRole("button", { name: "Find guidance", exact: true })
-    .click();
-  await expect(dialog.locator(".kitso-answer")).toContainText(
-    "do not have a verified answer",
+    .getByRole("textbox", { name: "What would you like to know?" })
+    .fill("What is the price of Book One?");
+  await dialog.getByRole("button", { name: "Find an answer" }).click();
+  await expect(dialog.locator(".kitso-response h3")).toHaveText(
+    "Help me find a book.",
   );
-  const result = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(result.violations).toEqual([]);
-  await page.keyboard.press("Escape");
+  await dialog
+    .getByRole("textbox", { name: "What would you like to know?" })
+    .fill("quantum weather on mars");
+  await dialog.getByRole("button", { name: "Find an answer" }).click();
+  await expect(dialog).toContainText(
+    "I do not have that answer in these rooms yet.",
+  );
+  await expect(dialog).toContainText("will not invent an answer");
+  await dialog.getByRole("button", { name: "Close Ask Kitso" }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(opener).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "AI guide Ask Kitso", exact: true }),
+  ).toBeFocused();
 });
-test("membership carries validated pricing into a concise intentional enquiry", async ({
+
+test("membership selection transfers into the focused Join experience", async ({
   page,
 }) => {
   await page.goto("/membership");
-  await page.getByLabel("Currency", { exact: true }).selectOption("BWP");
-  await page
-    .getByRole("button", { name: "Select founding", exact: true })
-    .click();
-  await expect(page).toHaveURL(/plan=founding&currency=BWP&billing=yearly/);
-  await expect(page.locator(".join-price")).toHaveText("P5,000 BWP / year");
-  await expect(page.locator(".benefits-table")).toHaveCount(0);
-  const href = await page
-    .getByRole("link", { name: "Ask about founding membership", exact: true })
-    .getAttribute("href");
-  expect(decodeURIComponent(href!)).toContain("Founding Membership");
-  await page.reload();
-  await expect(page.locator(".join-price")).toHaveText("P5,000 BWP / year");
-  await page.goto("/join?plan=admin&currency=bad");
-  await expect(page.locator(".join-price")).toHaveText("$30 USD / month");
+  await page.getByLabel("Currency").selectOption("BWP");
+  await page.getByRole("button", { name: /Yearly/ }).click();
+  await page.getByRole("link", { name: "Continue with founding" }).click();
+  await expect(page).toHaveURL(/\/join\?plan=founding&currency=BWP/);
+  await expect(page.locator(".join-selection")).toContainText(
+    "Founding Member",
+  );
+  await expect(page.locator(".join-selection")).toContainText("P5,000");
+  await expect(
+    page.getByText("continue the conversation directly"),
+  ).toBeVisible();
+  const contact = page.getByRole("link", {
+    name: "Ask about Founding Member",
+  });
+  await expect(contact).toHaveAttribute("href", /wa\.me\/26778594449/);
+  await expect(contact).toHaveAttribute("href", /Founding%20Membership/);
 });
-test("launch overview and authorised outline preview are transparent and usable", async ({
+
+test("invalid Join parameters fall back without simulating enrolment", async ({
+  page,
+}) => {
+  await page.goto("/join?plan=invented&currency=XYZ&billing=weekly");
+  await expect(page.locator(".join-selection")).toContainText("SHE.AI Member");
+  await expect(page.locator(".join-selection")).toContainText("$30");
+  await expect(
+    page.getByText("We’ll confirm availability with you"),
+  ).toBeVisible();
+});
+
+test("launch overview presents central statuses without invented dates", async ({
   page,
 }) => {
   await page.goto("/launch");
-  await expect(page.locator("h1")).toContainText("What you can explore.");
-  await expect(page.locator(".launch-overview")).toContainText("In editorial");
-  await expect(page.locator(".launch-overview")).toContainText(
-    "Date and venue unconfirmed",
+  await expect(page.locator(".launch-list > li")).toHaveCount(8);
+  await expect(page.locator(".launch-list")).toContainText("In editorial");
+  await expect(page.locator(".launch-list")).toContainText("In development");
+  await expect(page.locator(".launch-list")).toContainText(
+    "Date to be announced",
   );
+  await expect(page.locator(".launch-list")).not.toContainText(/202[4-9]/);
+});
+
+test("upcoming gatherings use responsive editorial imagery", async ({
+  page,
+}) => {
+  await page.goto("/events");
+  const images = page.locator(".event-list .event-image img");
+  await expect(images).toHaveCount(2);
+  await expect(images.nth(0)).toHaveAttribute("src", /digital-high-tea\.webp/);
+  await expect(images.nth(1)).toHaveAttribute("src", /global-conference\.webp/);
+  await expect
+    .poll(() =>
+      images.evaluateAll((items) =>
+        items.every(
+          (item) => item instanceof HTMLImageElement && item.naturalWidth > 0,
+        ),
+      ),
+    )
+    .toBe(true);
+});
+
+test("Book One and contact journeys retain accurate assets and actions", async ({
+  page,
+}) => {
   await page.goto("/learn/books/the-future-belongs-to-her");
-  await page.getByLabel("Choose a chapter outline").selectOption("1");
-  await expect(page.locator(".learning-preview article h3")).toHaveText(
-    "Intelligence Reframed",
+  await expect(page.locator(".book-detail img")).toHaveAttribute(
+    "src",
+    /book-one-original\.jpg/,
   );
   await expect(page.locator(".learning-preview")).toContainText(
-    "No authorised manuscript extract",
+    "A public chapter outline",
   );
-  expect(await page.locator(".detail-cover img").getAttribute("src")).toContain(
-    "book-one-original.jpg",
+  await page.goto("/contact?interest=Workshop%20hosting");
+  await expect(page.getByText("Prepared message:")).toContainText(
+    "SHE.AI workshops",
   );
+  await expect(
+    page.getByRole("link", { name: "Continue on WhatsApp" }),
+  ).toHaveAttribute("href", /wa\.me\/26778594449/);
 });
-test("contact and newsletter never pretend to deliver information", async ({
-  page,
-}) => {
-  await page.goto("/contact?interest=passport");
-  await expect(page.locator(".contact-action")).toContainText(
-    "Entrepreneurship Passport",
-  );
-  const href = await page.locator(".contact-action a").getAttribute("href");
-  expect(decodeURIComponent(href!)).toContain("Passport");
-  await expect(page.getByLabel("Your name", { exact: true })).not.toBeVisible();
-  await page.goto("/");
-  await page.getByRole("button", { name: /A little intelligence/ }).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("No email address is collected");
-  await expect(dialog.locator("input")).toHaveCount(0);
-});
-test("new experiences remain readable and accessible across mobile and tablet", async ({
-  page,
-}) => {
-  test.setTimeout(150000);
-  for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/join?plan=founding", "/launch", "/contact"]) {
-      await page.goto(path);
-      await page.locator("h1").waitFor();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth + 1,
-        ),
-      ).toBe(true);
+
+for (const route of ["/launch", "/join?plan=founding", "/"]) {
+  test(`Phase 3.1 accessibility ${route}`, async ({ page }) => {
+    await page.goto(route);
+    if (route === "/") {
+      await page.getByRole("button", { name: "Ask Kitso" }).click();
     }
-  }
-  for (const path of ["/join", "/launch", "/contact"]) {
-    await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(
-      results.violations.map((v) => ({
-        id: v.id,
-        nodes: v.nodes.map((n) => n.target),
+      results.violations.map((violation) => ({
+        id: violation.id,
+        nodes: violation.nodes.map((node) => node.target),
       })),
     ).toEqual([]);
-  }
-});
+  });
+}
+
+for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
+  test(`Phase 3.1 customer journeys remain responsive at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({
+      width,
+      height: width >= 768 ? 1000 : 844,
+    });
+    for (const route of [
+      "/",
+      "/membership",
+      "/join?plan=founding",
+      "/launch",
+      "/contact",
+      "/learn/books/the-future-belongs-to-her",
+    ]) {
+      await page.goto(route);
+      await expect(page.locator("h1")).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+        `${route} at ${width}px`,
+      ).toBe(true);
+    }
+  });
+}

@@ -1,4 +1,3 @@
-import { LaunchPreview } from "../components/Availability";
 import { Ecosystem } from "../components/Ecosystem";
 import { PassportArtwork } from "../components/PassportArtwork";
 import { curriculumStyle } from "../data/curriculum";
@@ -15,6 +14,7 @@ import {
   cover,
 } from "../data/content";
 import { TextLink, ButtonLink, Closing, Reveal } from "../components/UI";
+import { availability } from "../data/availability";
 export function JourneyFinder() {
   const [selected, setSelected] = useState(0);
   return (
@@ -86,8 +86,6 @@ export function JourneyFinder() {
         >
           <img
             src={asset("/images/community.webp")}
-            srcSet={`${asset("/images/community-780.webp")} 780w, ${asset("/images/community-1080.webp")} 1080w, ${asset("/images/community.webp")} 1536w`}
-            sizes="(max-width: 650px) 100vw, 60vw"
             alt="Conceptual editorial scene of African women learning together"
             loading="lazy"
             width="720"
@@ -244,7 +242,7 @@ export default function Home() {
         <img
           className="hero-image"
           src={asset("/images/hero.webp")}
-          srcSet={`${asset("/images/hero-780.webp")} 780w, ${asset("/images/hero-1080.webp")} 1080w, ${asset("/images/hero.webp")} 1536w`}
+          srcSet={`${asset("/images/hero-768.webp")} 768w, ${asset("/images/hero.webp")} 1536w`}
           sizes="100vw"
           alt="Conceptual portrait of an African woman looking confidently towards the future"
           width="1536"
@@ -324,6 +322,25 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <section className="home-launch">
+        <div className="wrap home-launch-grid">
+          <div>
+            <p className="eyebrow">WHAT IS HERE · WHAT COMES NEXT</p>
+            <h2>
+              Explore today.
+              <br />
+              <em>See what is taking shape.</em>
+            </h2>
+          </div>
+          <div>
+            <p>
+              {availability.discovery.description} Book One is in editorial; the
+              Passport and workshop ecosystem remain in development.
+            </p>
+            <TextLink to="/launch">View the launch overview</TextLink>
+          </div>
+        </div>
+      </section>
       <section className="publishing dark section">
         <div className="wrap publishing-grid">
           <div>
@@ -376,7 +393,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <LaunchPreview />
       <JourneyFinder />
       <Curriculum />
       <Ecosystem compact />

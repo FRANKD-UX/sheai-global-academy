@@ -18,8 +18,10 @@
     "deploy:pages": "node scripts/deploy-pages.mjs",
     "assert:production-html": "node scripts/assert-production-html.mjs",
     "assets:brand": "node scripts/brand-assets.mjs",
-    "assert:deployment": "node scripts/verify-deployment.mjs",
-    "build:preview": "INDEXING_MODE=preview npm run build && INDEXING_MODE=preview npm run prerender"
+    "visual:phase31": "node scripts/phase31-visual-qa.mjs",
+    "performance:phase31": "node scripts/phase31-performance.mjs",
+    "visual:phase31": "node scripts/phase31-visual-qa.mjs",
+    "performance:phase31": "node scripts/phase31-performance.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

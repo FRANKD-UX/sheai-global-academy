@@ -197,36 +197,18 @@ test("Future Map gives transparent recommendations and allows revision", async (
     .check();
   await page.getByRole("button", { name: "Continue" }).click();
 });
-test("membership selection and honest form validation", async ({ page }) => {
+test("membership selection continues to an honest participation summary", async ({
+  page,
+}) => {
   await page.goto("/membership");
-  await page.getByRole("button", { name: "Select founding" }).click();
-  await expect(page).toHaveURL(/join\?plan=founding/);
-  await expect(page.locator(".join-identity h2")).toHaveText(
-    "Founding membership.",
+  await page.getByRole("link", { name: "Continue with founding" }).click();
+  await expect(page).toHaveURL(/\/join\?plan=founding/);
+  await expect(page.locator(".join-selection")).toContainText(
+    "Founding Member",
   );
-  await expect(
-    page.getByRole("link", {
-      name: "Ask about founding membership",
-      exact: true,
-    }),
-  ).toHaveAttribute("href", /wa.me\/26778594449\?text=/);
-  await page.goto("/contact?interest=founding");
-  await page
-    .getByText("Preview the future enquiry form", { exact: true })
-    .click();
-  await page.getByRole("button", { name: "Review my interest" }).click();
-  await expect(page.getByText("Please enter your name.")).toBeVisible();
-  await page.getByLabel("Your name", { exact: true }).fill("Test Reader");
-  await page
-    .getByLabel("Email address", { exact: true })
-    .fill("reader@example.com");
-  await page
-    .getByRole("checkbox", { name: /I understand this form is a preview/ })
-    .check();
-  await page.getByRole("button", { name: "Review my interest" }).click();
-  await expect(page.getByRole("status")).toContainText("Nothing has been sent");
+  await expect(page.locator("body")).not.toContainText(/payment details/i);
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
-    "reader@example.com",
+    "membership",
   );
 });
 test("newsletter modal traps focus and closes with Escape", async ({

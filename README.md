@@ -33,7 +33,10 @@ The Playwright configuration uses `/usr/bin/google-chrome` in this workspace. El
 - Thirty planned Book One workshop topics with search, level/category/status filters and detail pages.
 - Book, pathway and workshop interests saved as identifiers in localStorage.
 - A six-question Future Map with transparent local recommendation rules.
+- Ask Kitso, a deterministic guided Academy assistant with verified responses.
+- A central launch-readiness overview with consistent product statuses.
 - Membership selection, monthly/yearly comparison and verified USD/BWP/ZAR prices.
+- A focused Join experience that carries a validated membership selection into an intentional contact action.
 - Institutional, community, founder, girls, events and sponsorship experiences.
 - Consent-aware private story reflection and validated interest forms.
 - Native accessible newsletter dialog, mobile navigation, mega menus, search, accordions and curriculum/audience explorers.
@@ -50,6 +53,13 @@ Book One is in editorial; the remaining titles are forthcoming. The 3,000-worksh
 ## Deployment
 
 `npm run build` produces `dist/`. Netlify can use the included `netlify.toml` and `_redirects`. No environment variables or credentials are required. For a different canonical domain, set `SITE_URL` when building and update organisation/OG metadata in `index.html` before public launch.
+
+Phase 3 is published at the documented GitHub Pages URL. Phase 3.1 customer
+experience and launch-readiness refinements are currently implemented in source
+for review and have not been published. Deployment requires separate approval.
+Use `INDEXING_MODE=preview` for a noindex review build or the default
+`INDEXING_MODE=public` for an approved public build. See
+[`docs/CUSTOM-DOMAIN-READINESS.md`](docs/CUSTOM-DOMAIN-READINESS.md).
 
 For search engines that do not execute JavaScript, run:
 

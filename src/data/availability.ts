@@ -1,135 +1,152 @@
 export type AvailabilityState =
   | "available"
   | "editorial"
-  | "forthcoming"
+  | "coming-soon"
   | "planned"
   | "development"
-  | "unconfirmed-date";
-export interface Offering {
+  | "date-tba";
+
+export interface AvailabilityItem {
+  id:
+    | "discovery"
+    | "book-one"
+    | "books"
+    | "workshops"
+    | "membership"
+    | "passport"
+    | "high-tea"
+    | "conference"
+    | "girls"
+    | "ventures"
+    | "institutions";
   title: string;
   state: AvailabilityState;
-  status: string;
+  label: string;
   description: string;
-  to: string;
-  source: string;
+  path: string;
+  action: string;
 }
+
 export const availability = {
   discovery: {
-    title: "Explore the Academy",
+    id: "discovery",
+    title: "Academy discovery experience",
     state: "available",
-    status: "Available to explore",
+    label: "Available now",
     description:
-      "Browse the curriculum, books and public product previews. Save learning interests and use the Future Map without an account.",
-    to: "/learn",
-    source: "Current frontend capabilities",
+      "Explore the curriculum, catalogue, Future Map, Passport vision and institutional opportunities without an account.",
+    path: "/learn",
+    action: "Explore the Academy",
   },
   bookOne: {
-    title: "Book One",
+    id: "book-one",
+    title: "Book One · The Future Belongs to Her",
     state: "editorial",
-    status: "In editorial",
+    label: "In editorial",
     description:
-      "The Future Belongs to Her is in editorial. Its intended launch is the Digital High Tea; no publication date or book price is confirmed.",
-    to: "/learn/books/the-future-belongs-to-her",
-    source: "Original Book One and roadmap",
+      "The verified title, cover and chapter outline are available to explore. Publication date, price and authorised extract are not yet confirmed.",
+    path: "/learn/books/the-future-belongs-to-her",
+    action: "Discover Book One",
   },
   books: {
+    id: "books",
     title: "The Hundred Books",
-    state: "forthcoming",
-    status: "Forthcoming collection",
+    state: "coming-soon",
+    label: "Forthcoming",
     description:
-      "One hundred verified titles across ten levels. Book One is in editorial; remaining titles are forthcoming, rather than available to purchase.",
-    to: "/learn/books",
-    source: "Original library",
-  },
-  curriculum: {
-    title: "Ten learning levels",
-    state: "development",
-    status: "Curriculum in development",
-    description:
-      "Explore the verified framework from Digital Awareness to AI Mastery and Influence. Programme access depends on future launches.",
-    to: "/learn/pathways",
-    source: "Original curriculum and roadmap",
+      "The complete verified catalogue is available for discovery. Titles beyond Book One are forthcoming.",
+    path: "/learn/books",
+    action: "Enter the collection",
   },
   workshops: {
-    title: "Academy workshops",
+    id: "workshops",
+    title: "Chapter-based workshops",
     state: "planned",
-    status: "Planned · schedules unconfirmed",
+    label: "Planned",
     description:
-      "Explore thirty Book One workshop topics within the planned 3,000-workshop ecosystem. Dates, facilitators and open-session availability are unconfirmed.",
-    to: "/learn/workshops",
-    source: "Original workshops",
+      "Thirty Book One topics can be explored now. Schedules, facilitators and open registration are not confirmed.",
+    path: "/learn/workshops",
+    action: "Explore workshop topics",
   },
   membership: {
-    title: "Membership",
+    id: "membership",
+    title: "SHE.AI membership",
     state: "planned",
-    status: "Confirm rollout and terms",
+    label: "Confirm availability",
     description:
-      "Published membership options and intended benefits can be compared. Ask the team to confirm availability and delivery before joining; there is no live enrolment here.",
-    to: "/membership",
-    source: "Original membership",
+      "Published prices and intended benefits are available for comparison. Live enrolment, payment and activation are not connected.",
+    path: "/membership",
+    action: "Compare membership",
   },
   passport: {
+    id: "passport",
     title: "Entrepreneurship Passport",
     state: "development",
-    status: "In development",
+    label: "In development",
     description:
-      "A proposed record of learning, practical work and contribution. The product does not currently issue or verify credentials.",
-    to: "/passport",
-    source: "Original Passport roadmap",
+      "The ten editions, evidence framework, four houses and roadmap can be explored. No record or credential is issued.",
+    path: "/passport",
+    action: "Explore the Passport",
   },
-  tea: {
-    title: "Digital High Tea",
-    state: "unconfirmed-date",
-    status: "Date to be announced",
+  highTea: {
+    id: "high-tea",
+    title: "The Digital High Tea",
+    state: "date-tba",
+    label: "Date to be announced",
     description:
-      "The intended Book One launch gathering. Hosting and participation enquiries are welcome; date and venue remain unconfirmed.",
-    to: "/events/high-tea",
-    source: "Original High Tea",
+      "The Book One gathering and hosting vision is public. Date, venue and booking are not yet confirmed.",
+    path: "/events/high-tea",
+    action: "Discover the High Tea",
   },
   conference: {
-    title: "Global Conference",
-    state: "unconfirmed-date",
-    status: "Date and venue unconfirmed",
+    id: "conference",
+    title: "The Global Conference",
+    state: "planned",
+    label: "Planned",
     description:
-      "A planned gathering across ten sectors. No confirmed booking, speaker schedule or venue is offered here.",
-    to: "/events/conference",
-    source: "Original conference",
+      "The one-hundred-women, ten-sector conference vision is public. Date, venue and programme remain unconfirmed.",
+    path: "/events/conference",
+    action: "Explore the conference vision",
   },
   girls: {
+    id: "girls",
     title: "SHE.AI Girls",
     state: "planned",
-    status: "Learning vision · adult enquiries",
+    label: "Learning vision",
     description:
-      "Seeing, Understanding and Shaping introduce the next generation to AI. Parents and educators can enquire; programme delivery is not confirmed.",
-    to: "/community/girls",
-    source: "Original Girls",
+      "The age-aware framework and safeguarding principles are available. Programme delivery requires approved arrangements.",
+    path: "/community/girls",
+    action: "Discover SHE.AI Girls",
   },
   ventures: {
+    id: "ventures",
     title: "SHE.AI Ventures",
     state: "development",
-    status: "In development",
+    label: "In development",
     description:
-      "One of the four intended entrepreneurial houses. Incubation, funding and market access are future ambitions, not guaranteed services.",
-    to: "/community/ventures",
-    source: "Original houses",
+      "The venture pathway is part of the Passport vision. No live venture register, marketplace or funding service is connected.",
+    path: "/community/ventures",
+    action: "Explore Ventures",
   },
   institutions: {
-    title: "Institutional participation",
-    state: "planned",
-    status: "Partnership conversations invited",
-    description:
-      "Discuss education, workforce development or sponsorship. No existing partnership or delivery agreement is implied.",
-    to: "/institutions",
-    source: "Original institution and sponsorship",
-  },
-  kitso: {
-    title: "Kitso",
+    id: "institutions",
+    title: "Institutional conversations",
     state: "available",
-    status: "Guided discovery available",
+    label: "Enquiries invited",
     description:
-      "Explore verified topics and search the public collection. A future AI-powered guide is planned; current answers are curated, not generated.",
-    to: "/search?guide=kitso",
-    source: "Original Kitso identity; current guided frontend",
+      "Organisations can review programme formats and intentionally contact the Academy through its verified channel.",
+    path: "/institutions",
+    action: "Explore institutional options",
   },
-} as const satisfies Record<string, Offering>;
-export type OfferingId = keyof typeof availability;
+} satisfies Record<string, AvailabilityItem>;
+
+export const launchAvailability: AvailabilityItem[] = [
+  availability.discovery,
+  availability.bookOne,
+  availability.highTea,
+  availability.workshops,
+  availability.membership,
+  availability.passport,
+  availability.girls,
+  availability.institutions,
+];

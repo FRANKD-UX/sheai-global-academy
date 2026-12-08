@@ -2,6 +2,7 @@ import { curriculumTheme } from "./curriculum";
 import { asset } from "../lib/assets";
 import source from "./library.json";
 import applied from "./applied-chapters.json";
+import { availability } from "./availability";
 export interface Book {
   n: number;
   w: string;
@@ -54,7 +55,7 @@ export const workshops = books[0].ch
     description,
     level: 1,
     category: themes[Math.floor(i / 5)],
-    status: "Planned",
+    status: availability.workshops.label,
     chapter: i + 1,
   }));
 export const navigation = [
@@ -66,6 +67,7 @@ export const navigation = [
       ["Our founder", "/about/founder"],
       ["The Institute", "/about/institute"],
       ["Mission and impact", "/impact"],
+      ["What is launching", "/launch"],
     ],
   },
   {

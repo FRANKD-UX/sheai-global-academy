@@ -11,8 +11,6 @@ import "./styles/actions.css";
 import "./styles/phase2.css";
 import "./styles/phase3.css";
 import "./styles/phase31.css";
-const Join = lazy(() => import("./pages/Join"));
-const Launch = lazy(() => import("./pages/Launch"));
 const Passport = lazy(() => import("./pages/Passport"));
 const Editorial = lazy(() => import("./pages/Editorial"));
 const Catalogue = lazy(() => import("./pages/Catalogue"));
@@ -27,6 +25,8 @@ const WorkshopDetail = lazy(() =>
 );
 const FutureMap = lazy(() => import("./pages/FutureMap"));
 const Membership = lazy(() => import("./pages/Membership"));
+const Join = lazy(() => import("./pages/Join"));
+const Launch = lazy(() => import("./pages/Launch"));
 const HerVoices = lazy(() => import("./pages/Community"));
 const VoiceDetail = lazy(() =>
   import("./pages/Community").then((m) => ({ default: m.VoiceDetail })),
@@ -77,11 +77,6 @@ function Metadata() {
       element.content = value;
     };
     for (const [name, value] of Object.entries({
-      robots:
-        import.meta.env.VITE_INDEXING_MODE === "preview" ||
-        ["/join", "/search", "/sign-in", "/page-not-found"].includes(pathname)
-          ? "noindex, nofollow"
-          : "index, follow",
       description: metadata.description,
       "twitter:card": "summary_large_image",
       "twitter:title": document.title,
@@ -124,7 +119,7 @@ function App() {
         <Metadata />
         <Suspense
           fallback={
-            <div className="wrap section" role="status">
+            <div className="wrap section route-loading" role="status">
               Loading the Academy…
             </div>
           }

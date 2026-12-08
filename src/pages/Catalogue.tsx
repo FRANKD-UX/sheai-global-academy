@@ -1,5 +1,3 @@
-import { availability } from "../data/availability";
-import LearningPreview, { bookPreview } from "../components/LearningPreview";
 import { BookCollections, FeaturedBook } from "../components/BookCollections";
 import { curriculumStyle } from "../data/curriculum";
 import { useState } from "react";
@@ -26,6 +24,7 @@ import {
 import { InterestForm } from "../components/Forms";
 import { useSaved } from "../hooks/useSaved";
 import NotFound from "./NotFound";
+import { LearningPreview } from "../components/LearningPreview";
 export default function Catalogue({
   kind,
 }: {
@@ -56,7 +55,7 @@ export default function Catalogue({
       ? "An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter outlines and ten-level curriculum. Book One is in editorial; all other titles are forthcoming."
       : kind === "pathways"
         ? "Ten connected levels, from Digital Awareness to AI Mastery and Influence. Explore the curriculum at your own starting point."
-        : availability.workshops.description;
+        : "A planned ecosystem of 3,000 chapter-based workshops. Discover Book One’s thirty workshop topics; schedules and facilitators will be announced.";
   const data =
     kind === "books"
       ? books.map((b) => ({
@@ -367,7 +366,6 @@ export function BookDetail() {
           <TextLink to={levelPath(l)}>Explore {l.t}</TextLink>
         </div>
       </section>
-      {b.n === 1 && <LearningPreview content={bookPreview(b)} />}
       <section className="chapter-section section">
         <div className="wrap two-col">
           <div>
@@ -400,6 +398,22 @@ export function BookDetail() {
           </div>
         </div>
       </section>
+      <LearningPreview
+        content={{
+          eyebrow: `BOOK ${b.w.toUpperCase()} · LEARNING PREVIEW`,
+          title:
+            b.n === 1
+              ? "A verified outline, ready to explore."
+              : "A preview awaiting authorised content.",
+          introduction:
+            b.n === 1
+              ? "The public chapter questions show the learning direction without reproducing or inventing manuscript text."
+              : "This verified title and chapter outline establish the intended direction. No authorised manuscript extract or lesson is available.",
+          objectives: b.ch.slice(0, 3).map(([title]) => title),
+          reflection: b.n === 1 ? b.ch[0]?.[1] : undefined,
+          availability: b.n === 1 ? "outline" : "unavailable",
+        }}
+      />
       <section id="release-interest" className="wrap section two-col">
         <div>
           <p className="eyebrow">FOLLOW THE COLLECTION</p>
@@ -413,10 +427,7 @@ export function BookDetail() {
             through this preview.
           </p>
         </div>
-        <InterestForm
-          kind={`Book ${b.w} release interest`}
-          context={{ bookNumber: b.n }}
-        />
+        <InterestForm kind={`Book ${b.w} release interest`} />
       </section>
       <section className="wrap section">
         <div className="section-heading">
@@ -593,10 +604,7 @@ export function WorkshopDetail() {
             ))}
           </div>
         </div>
-        <InterestForm
-          kind={`Workshop interest: ${w.title}`}
-          context={{ workshopId: w.id }}
-        />
+        <InterestForm kind={`Workshop interest: ${w.title}`} />
       </section>
     </>
   );

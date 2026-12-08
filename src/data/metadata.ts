@@ -127,9 +127,9 @@ const utilityDescriptions: Record<string, string> = {
   "/membership/founding":
     "Explore founding membership at US$370 annually, including intended founding recognition and launch privileges. Availability, delivery and terms must be confirmed with SHE.AI.",
   "/join":
-    "Review your selected SHE.AI membership and published price, then contact the Academy intentionally on WhatsApp. No payment, account or membership activation is offered.",
+    "Review a selected SHE.AI membership option, verified price and intended benefits before intentionally contacting the Academy. No checkout, payment or activation is available.",
   "/launch":
-    "See what you can explore at SHE.AI now and what remains in editorial, planned or in development. No publication, workshop or event dates are confirmed.",
+    "See what visitors can explore now and what remains in editorial, planned, in development or awaiting a confirmed date across the SHE.AI ecosystem.",
   "/contact":
     "Contact SHE.AI through its verified Botswana WhatsApp number or explore an institutional, educational or membership enquiry. Preview forms do not send information.",
   "/search":

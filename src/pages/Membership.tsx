@@ -1,26 +1,31 @@
 import { BrandWeave } from "../components/BrandWeave";
 import { useState } from "react";
-import { Link, useSearchParams, useNavigate } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Check } from "lucide-react";
 import { faq, memberBenefits } from "../data/content";
-import { TextLink, FAQ, PageIntro } from "../components/UI";
-import { prices, membershipSelection, joinPath } from "../data/membership";
-import { ButtonLink } from "../components/UI";
-import { AvailabilityLine } from "../components/Availability";
+import { TextLink, FAQ, PageIntro, ButtonLink } from "../components/UI";
+import {
+  isMembershipPlan,
+  membershipPrices,
+  type MembershipCurrency,
+} from "../data/membership";
 export default function Membership({
   founding = false,
 }: {
   founding?: boolean;
 }) {
   const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const selection = membershipSelection(params);
-  const [plan, setPlan] = useState(founding ? "founding" : selection.plan);
-  const [annual, setAnnual] = useState(selection.annual);
-  const [currency, setCurrency] = useState<"USD" | "BWP" | "ZAR">(
-    selection.currency,
+  const requestedPlan = params.get("plan");
+  const [plan, setPlan] = useState(
+    founding
+      ? "founding"
+      : isMembershipPlan(requestedPlan)
+        ? requestedPlan
+        : "member",
   );
-  const price = prices[currency];
+  const [annual, setAnnual] = useState(false);
+  const [currency, setCurrency] = useState<MembershipCurrency>("USD");
+  const price = membershipPrices[currency];
   return (
     <>
       <PageIntro
@@ -77,8 +82,8 @@ export default function Membership({
             signed first edition and launch privileges.
           </p>
           <p className="caption">
-            Conceptual membership identity artwork. Benefits depend on launches;
-            no membership is activated or paid for here.
+            A preview of the membership identity. We’ll confirm each benefit
+            with you as programmes open.
           </p>
           <TextLink to="/membership#benefits">
             Compare intended benefits
@@ -137,15 +142,11 @@ export default function Membership({
               {currency} / {annual ? "year" : "month"}
             </small>
           </div>
-          <button
-            className="button"
-            onClick={() => {
-              setPlan("member");
-              navigate(joinPath("member", currency, annual));
-            }}
+          <ButtonLink
+            to={`/join?plan=member&currency=${currency}&billing=${annual ? "annual" : "monthly"}`}
           >
-            Select membership
-          </button>
+            Continue with membership
+          </ButtonLink>
         </div>
         <div className={`plan-row ${plan === "founding" ? "selected" : ""}`}>
           <label className="plan-name">
@@ -170,15 +171,12 @@ export default function Membership({
             {price.founding.toLocaleString("en-US")}
             <small>{currency} / year</small>
           </div>
-          <button
-            className="button secondary"
-            onClick={() => {
-              setPlan("founding");
-              navigate(joinPath("founding", currency, annual));
-            }}
+          <ButtonLink
+            secondary
+            to={`/join?plan=founding&currency=${currency}&billing=annual`}
           >
-            Select founding
-          </button>
+            Continue with founding
+          </ButtonLink>
         </div>
         <div className="sponsored-row">
           <div>
@@ -188,26 +186,18 @@ export default function Membership({
               funded as partner places open.
             </p>
           </div>
-          <button
-            className="text-link"
-            onClick={() => {
-              setPlan("sponsored");
-              navigate(joinPath("sponsored", currency, annual));
-            }}
-          >
+          <Link className="text-link" to="/join?plan=sponsored">
             Explore sponsored membership
-          </button>
+          </Link>
         </div>
         <p className="form-notice">
-          Published prices from the existing academy. Benefits depend on future
-          launches. No payment or activation is available here; confirm prices,
-          terms and availability with SHE.AI.
+          These are the Academy’s published prices. We’ll confirm current
+          availability, terms and the programmes open to you before you join.
         </p>
       </section>
       <section id="benefits" className="benefits-section section">
         <div className="wrap two-col">
           <div>
-            <p className="eyebrow">THE VALUE OF BELONGING</p>
             <h2>
               A network.
               <br />A library.
@@ -215,10 +205,9 @@ export default function Membership({
               <em>A shared ambition.</em>
             </h2>
             <p>
-              Membership connects the Academy’s vision. Book One is in
-              editorial, and the Passport, Capital and Markets are in
-              development. These are intended benefits, not a promise of
-              immediate delivery.
+              Membership is designed to connect the Academy’s books,
+              conversations and enterprise pathways. We’ll introduce each
+              benefit as its programme opens.
             </p>
           </div>
           <div>
@@ -265,26 +254,31 @@ export default function Membership({
           </div>
         </div>
       </section>
-      <section id="membership-interest" className="wrap section two-col">
-        <div>
-          <h2>
-            Ask about your <em>selected membership.</em>
-          </h2>
-          <AvailabilityLine offering="membership" />
-        </div>
-        <div>
-          <p>
-            Compare the published options above, then prepare a focused enquiry.
-            There is no payment or live enrolment on this website.
-          </p>
-          <ButtonLink to={joinPath(plan, currency, annual)}>
-            Continue with your selection
-          </ButtonLink>
+      <section className="membership-next section">
+        <div className="wrap two-col">
+          <div>
+            <h2>
+              Compare here.
+              <br />
+              <em>Continue when ready.</em>
+            </h2>
+          </div>
+          <div>
+            <p>
+              Choose the option that feels right. We’ll carry it into a short
+              summary, then you can speak directly with the team before making
+              any commitment.
+            </p>
+            <ButtonLink
+              to={`/join?plan=${plan}&currency=${currency}&billing=${annual ? "annual" : "monthly"}`}
+            >
+              Continue with this selection
+            </ButtonLink>
+          </div>
         </div>
       </section>
       <section className="wrap section two-col">
         <div>
-          <p className="eyebrow">BEFORE YOUR NEXT STEP</p>
           <h2>
             Your questions,
             <br />

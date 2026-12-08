@@ -2,6 +2,7 @@ import { availability } from "../data/availability";
 import { Link, useParams } from "react-router-dom";
 import { TextLink, ButtonLink, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
+import { asset } from "../lib/assets";
 import NotFound from "./NotFound";
 export default function Events() {
   return (
@@ -13,17 +14,16 @@ export default function Events() {
       />
       <section className="wrap section event-list">
         <article>
-          <div className="tea-art">
-            <span>SHE.AI</span>
-            <span>
-              Every book
-              <br />
-              opens at
-              <br />
-              <em>a table.</em>
-            </span>
-            <span>THE DIGITAL HIGH TEA</span>
-          </div>
+          <figure className="event-image">
+            <img
+              src={asset("/images/events/digital-high-tea.webp")}
+              alt="Four women sharing tea and conversation around an elegant table"
+              width="1200"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>Digital High Tea · Concept image</figcaption>
+          </figure>
           <div>
             <p className="eyebrow">BOOK ONE LAUNCH · UPCOMING</p>
             <h2>
@@ -42,16 +42,16 @@ export default function Events() {
           </div>
         </article>
         <article>
-          <div className="conference-number">
-            100
-            <span>
-              WOMEN.
-              <br />
-              TEN SECTORS.
-              <br />
-              ONE QUESTION.
-            </span>
-          </div>
+          <figure className="event-image">
+            <img
+              src={asset("/images/events/global-conference.webp")}
+              alt="A diverse group of women in conversation at a contemporary conference venue"
+              width="1200"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>Global conference · Concept image</figcaption>
+          </figure>
           <div>
             <p className="eyebrow">THE GLOBAL CONFERENCE · PLANNED</p>
             <h2>
@@ -119,8 +119,8 @@ export function EventDetail({ type }: { type?: "tea" | "conference" }) {
           </div>
           <span className="status-line">
             {tea
-              ? `${availability.tea.status} · In the room and online`
-              : `${availability.conference.status} · Programme remains a draft`}
+              ? `${availability.highTea.label} · In the room and online`
+              : `${availability.conference.label} · Date and venue remain unconfirmed`}
           </span>
         </div>
       </section>
