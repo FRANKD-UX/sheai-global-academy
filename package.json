@@ -16,7 +16,8 @@
     "verify:pages": "node scripts/verify-pages.mjs",
     "build:pages": "BASE_PATH=/sheai-global-academy/ SITE_URL=https://frankd-ux.github.io/sheai-global-academy npm run build && BASE_PATH=/sheai-global-academy/ SITE_URL=https://frankd-ux.github.io/sheai-global-academy npm run prerender",
     "deploy:pages": "node scripts/deploy-pages.mjs",
-    "assert:production-html": "node scripts/assert-production-html.mjs"
+    "assert:production-html": "node scripts/assert-production-html.mjs",
+    "assets:brand": "node scripts/brand-assets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

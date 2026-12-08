@@ -1,0 +1,39 @@
+{
+  "origin": "http://127.0.0.1:4191/sheai-global-academy",
+  "method": "Chrome CDP lab: fresh context, cache disabled, 390×844, CPU 4× slowdown, 1.6Mbps down/750Kbps up/150ms latency; metrics collected through network idle plus 3 seconds. Observed CLS and long-task blocking are lab-window values, not field Core Web Vitals or a Lighthouse score.",
+  "runs": [
+    {
+      "run": 1,
+      "lcp": 3260,
+      "cls": 0.00024964855608330033,
+      "longTaskBlocking": 174,
+      "fcp": 1588,
+      "ttfb": 159,
+      "domContentLoaded": 2860.4000000059605,
+      "transferredBytes": 552889,
+      "requests": 12
+    },
+    {
+      "run": 2,
+      "lcp": 3132,
+      "cls": 0.003261415508811313,
+      "longTaskBlocking": 151,
+      "fcp": 1312,
+      "ttfb": 156.19999998807907,
+      "domContentLoaded": 2843,
+      "transferredBytes": 552889,
+      "requests": 12
+    },
+    {
+      "run": 3,
+      "lcp": 3272,
+      "cls": 0.00024964855608330033,
+      "longTaskBlocking": 195,
+      "fcp": 1372,
+      "ttfb": 155.90000000596046,
+      "domContentLoaded": 2914.5999999940395,
+      "transferredBytes": 552889,
+      "requests": 12
+    }
+  ]
+}

@@ -50,3 +50,9 @@ The automated suite covers public rendering, catalogue details, navigation, filt
 ## Phase 2 components
 
 `Passport.tsx` is a dedicated lazy product route. `PassportArtwork` adapts the original weave and face palettes in native markup. `BookCollections` drives existing catalogue state rather than duplicating filtering. `Ecosystem` supplies compact and detailed instances with local selection only. Typed curriculum themes and contrast variants live in `data/curriculum.ts`; source facts for evidence, houses and roadmap live in `data/passport.ts`. No service layer or backend was introduced. Run `node scripts/phase2-visual-qa.mjs` with an optional `QA_ORIGIN` for repeatable full-page captures.
+
+## Phase 3 metadata and review tooling
+
+`src/data/metadata.ts` is the typed source for ten sharing identities and route-specific metadata. The existing route effect updates canonical, description, Open Graph and Twitter fields; prerendering preserves them in every static HTML document. `scripts/sharing-html.mjs` audits all 182 routes plus 404 for canonical/OG/Twitter consistency and local 1200×630 sharing asset dimensions/size. It runs after the unchanged production HTML URL guard. The route inventory and GitHub Pages base remain unchanged.
+
+`npm run assets:brand` regenerates committed social/favicon assets using local typography and existing imagery. It is a design-time command, not a runtime dependency or normal build requirement. `scripts/phase3-visual-qa.mjs` captures desktop/mobile evidence; `scripts/phase3-performance.mjs` records a three-run throttled CDP lab measurement. Neither is shipped in the browser bundle.

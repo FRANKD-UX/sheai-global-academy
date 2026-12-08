@@ -6,6 +6,7 @@ const siteUrl = (
 ).replace(/\/$/, "");
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
+  define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl) },
   plugins: [
     react(),
     tailwindcss(),
@@ -15,8 +16,8 @@ export default defineConfig({
         return html
           .replaceAll("https://sheaiglobalacademy.netlify.app/", `${siteUrl}/`)
           .replace(
-            'content="/images/hero.webp"',
-            `content="${siteUrl}/images/hero.webp"`,
+            'content="/images/social/home.jpg"',
+            `content="${siteUrl}/images/social/home.jpg"`,
           );
       },
     },

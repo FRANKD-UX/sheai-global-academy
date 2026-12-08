@@ -220,7 +220,9 @@ export function MembershipPreview() {
         <div className="price">
           $370<small>USD / year</small>
         </div>
-        <TextLink to="/membership/founding">Become a founder</TextLink>
+        <TextLink to="/membership/founding">
+          Explore founding membership
+        </TextLink>
       </div>
       <p className="caption">
         Published membership prices. Benefits open with programme launches. Live
@@ -253,8 +255,9 @@ export default function Home() {
             to <em>her.</em>
           </h1>
           <p>
-            An African-born, globally minded academy empowering women and girls
-            to learn, lead and shape the age of intelligence.
+            An African-born AI education and leadership academy for women and
+            girls. Explore ten learning levels, practical knowledge and a global
+            community.
           </p>
           <ButtonLink to="/learn/pathways">
             Explore your learning journey
@@ -377,13 +380,23 @@ export default function Home() {
           Learn. <em>Lead.</em> Build.
         </h2>
         <div className="pillars-layout">
-          <img
-            src={asset("/images/community.webp")}
-            alt="Conceptual scene of women sharing knowledge around a table"
-            loading="lazy"
-            width="720"
-            height="480"
-          />
+          <div className="pillar-editorial-note">
+            <p className="eyebrow">THE ACADEMY’S PURPOSE</p>
+            <p className="pillar-statement">
+              Knowledge.
+              <br />
+              Judgement.
+              <br />
+              <em>Practical capability.</em>
+            </p>
+            <p>
+              The Academy connects learning with professional decisions,
+              enterprise and contribution.
+            </p>
+            <TextLink to="/about/institute">
+              Explore the educational framework
+            </TextLink>
+          </div>
           <div>
             {[
               [
@@ -489,11 +502,11 @@ export default function Home() {
             <br />
             <em>To what we build.</em>
           </h2>
+          <h3 className="founder-name">Pretty Segwai Themba</h3>
           <p>
-            Pretty Segwai Themba is the architect of SHE.AI and its hundred-book
-            curriculum. Written from Sikwane, Botswana, her work brings an
-            international perspective to a deeply grounded question: where is
-            the woman?
+            The architect of SHE.AI and its hundred-book curriculum. Writing
+            from Sikwane, Botswana, she brings an international perspective to a
+            deeply grounded question: where is the woman?
           </p>
           <TextLink to="/about/founder">
             Meet the woman behind the vision

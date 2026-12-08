@@ -86,3 +86,14 @@ Branch-based publishing is used because the connected OAuth app does not have th
 ## Production HTML guard
 
 Prerendering normalizes browser-generated preload URLs to the configured deployment base and audits every generated HTML file before completing. The Pages publisher repeats the audit before uploading. Run `npm run assert:production-html` to check an existing Pages build. The check rejects local development URLs, incorrect asset base paths and missing asset files. See [the URL audit](docs/PRERENDER-URL-AUDIT.md).
+
+## Phase 3 review build
+
+The `phase-3/client-presentation` branch preserves the live deployment for review. It includes targeted mobile, founder, footer and catalogue refinements, ten branded social graphics and expanded favicon assets. All public products retain their availability labels and frontend-only interactions.
+
+- [Refinement report](docs/PHASE-3-FINAL-POLISH.md)
+- [Client asset and approval checklist](docs/CLIENT-ASSET-CHECKLIST.md)
+- [Client presentation guide](docs/CLIENT-PRESENTATION-GUIDE.md)
+- [Before and after evidence](docs/screenshots/phase-3/)
+
+Run `npm run assets:brand` only when intentionally regenerating artwork. `npm run build:pages` retains the production URL assertions and adds sharing metadata/asset assertions across 183 HTML files. Do not run `deploy:pages` during client review.

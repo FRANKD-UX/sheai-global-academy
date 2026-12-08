@@ -15,7 +15,7 @@ export default function Editorial() {
     ["/partnerships", "/sponsorship"].includes(pathname);
   return (
     <div
-      className={`editorial-page ${p.theme || ""} ${institutional ? "institutional-page commercial-page" : pathname.includes("/community") ? "campaign-page" : "institutional-story"} ${pathname === "/community/girls" ? "girls-campaign" : pathname === "/community/ventures" ? "ventures-campaign" : ""}`}
+      className={`editorial-page ${p.theme || ""} ${institutional ? "institutional-page commercial-page" : pathname.includes("/community") ? "campaign-page" : "institutional-story"} ${p.image === "founder" ? "founder-page" : ""} ${pathname === "/community/girls" ? "girls-campaign" : pathname === "/community/ventures" ? "ventures-campaign" : ""}`}
     >
       <PageIntro
         eyebrow={p.eyebrow}
@@ -25,7 +25,11 @@ export default function Editorial() {
       >
         {p.form && (
           <a className="button" href="#participation-enquiry">
-            {institutional ? "Discuss a programme" : "Explore participation"}
+            {p.image === "founder"
+              ? "Invite the founder"
+              : institutional
+                ? "Discuss a programme"
+                : "Explore participation"}
           </a>
         )}
         {p.image === "founder" ? (
@@ -36,28 +40,62 @@ export default function Editorial() {
           </span>
         ) : null}
       </PageIntro>
-      {p.image && (
-        <figure
-          className={`editorial-image wrap ${p.image === "founder" ? "founder-image" : ""}`}
+      {p.image === "founder" ? (
+        <section
+          className="founder-philosophy wrap"
+          aria-labelledby="founder-philosophy-title"
         >
-          <img
-            src={asset(
-              `/images/${p.image === "founder" ? "book-one-original.jpg" : "community.webp"}`,
-            )}
-            alt={
-              p.image === "founder"
-                ? "Book One by Pretty Segwai Themba"
-                : "Conceptual editorial scene of African women in conversation"
-            }
-            width="1536"
-            height="1024"
-          />
-          <figcaption>
-            {p.image === "founder"
-              ? "The opening book by Pretty Segwai Themba · The Future Belongs to Her"
-              : "Conceptual campaign imagery · An expression of the SHE.AI learning vision"}
-          </figcaption>
-        </figure>
+          <figure>
+            <img
+              src={asset("/images/book-one-original.jpg")}
+              alt="The Future Belongs to Her, Book One by Pretty Segwai Themba"
+              width="640"
+              height="960"
+            />
+            <figcaption>
+              Book One by Pretty Segwai Themba · In editorial
+            </figcaption>
+          </figure>
+          <div>
+            <p className="eyebrow">THE PHILOSOPHY BEHIND THE ACADEMY</p>
+            <h2 id="founder-philosophy-title">
+              Her knowledge
+              <br />
+              <em>comes first.</em>
+            </h2>
+            <p>
+              SHE.AI begins from the intelligence women already hold in
+              households, villages, professional practice and informal
+              economies. The curriculum connects that knowledge with the
+              technologies, institutions and markets reshaping their lives.
+            </p>
+            <blockquote>
+              “Unfamiliarity with a technology does not cancel existing
+              intelligence.”
+            </blockquote>
+            <p className="caption">
+              A founding principle of the SHE.AI educational framework
+            </p>
+            <TextLink to="/about/institute">
+              Explore the Institute and its standards
+            </TextLink>
+          </div>
+        </section>
+      ) : (
+        p.image && (
+          <figure className="editorial-image wrap">
+            <img
+              src={asset("/images/community.webp")}
+              alt="Conceptual editorial scene of African women in conversation"
+              width="1536"
+              height="1024"
+            />
+            <figcaption>
+              Conceptual campaign imagery · An expression of the SHE.AI learning
+              vision
+            </figcaption>
+          </figure>
+        )
       )}
       {p.quote && (
         <section className="wrap editorial-quote section">

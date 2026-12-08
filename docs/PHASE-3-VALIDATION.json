@@ -1,0 +1,201 @@
+{
+  "phase": 3,
+  "branch": "phase-3/client-presentation",
+  "baseline": "1c6bdea8a80444774cfc996927712f263a9082f3",
+  "liveGhPagesUnchanged": "e9f1979dc6b09cbd3da8eec7601877e49facc629",
+  "dependencyInstall": "218 packages, 0 reported vulnerabilities",
+  "lint": "passed",
+  "typecheck": "passed",
+  "vitest": {
+    "passed": 13
+  },
+  "productionPipelineTests": {
+    "passed": 5
+  },
+  "playwright": {
+    "passed": 40,
+    "failed": 0
+  },
+  "build": {
+    "routes": 182,
+    "custom404": 1,
+    "urlAudit": "183 HTML files passed",
+    "sharingAudit": "183 HTML files; 10 assets 1200x630 passed"
+  },
+  "productionHttp": {
+    "origin": "http://127.0.0.1:4191/sheai-global-academy",
+    "routes": 182,
+    "custom404": 1,
+    "result": "passed",
+    "sharingAndFaviconAssets": 15
+  },
+  "visual": {
+    "origin": "http://127.0.0.1:4176/sheai-global-academy",
+    "report": [
+      {
+        "name": "home",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "home",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "passport",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "passport",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "pathways",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "pathways",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "books",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "books",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "book-one",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "book-one",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "workshops",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "workshops",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "membership",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "membership",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "founder",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "founder",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "girls",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "girls",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "high-tea",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "high-tea",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "conference",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "conference",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "voices",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "voices",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "partnerships",
+        "device": "desktop",
+        "overflow": false,
+        "brokenImages": []
+      },
+      {
+        "name": "partnerships",
+        "device": "mobile",
+        "overflow": false,
+        "brokenImages": []
+      }
+    ],
+    "errors": [],
+    "failedRequests": []
+  },
+  "performance": {
+    "baseline": "screenshots/phase-3/performance-baseline.json",
+    "final": "screenshots/phase-3/performance-final.json",
+    "fieldScoreClaimed": false
+  },
+  "liveDeploymentPerformed": false
+}

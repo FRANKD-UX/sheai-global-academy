@@ -65,3 +65,11 @@ Decorative diagonal arrows and decorative forward arrows are removed from the ex
 ## Phase 2 curriculum and product identity
 
 The exact source curriculum swatches and Passport faces are documented in [Phase 2 refinement](PHASE-2-DESIGN-REFINEMENT.md#verified-ten-level-identity). `src/data/curriculum-themes.json` is the canonical theme configuration; `curriculum.ts` derives accessible foreground and selection tokens. Product, campaign, catalogue, commercial and institutional compositions share typography, navigation and the source-verified button system. `src/styles/phase2.css` contains the refinement layer; `src/lib/motion.ts` centralises restrained reveal timing.
+
+## Phase 3 presentation refinements
+
+The Cormorant/Manrope pairing, institution palette, ten curriculum themes and source-rounded action tokens remain unchanged. `src/styles/phase3.css` contains conservative reading-width, smallest-screen hero wrapping, form/catalogue legibility, founder composition and footer target adjustments. Mobile retains the source button geometry with a compact visible membership action.
+
+The established wordmark remains a development treatment pending the client’s master-logo package. The favicon uses the existing gold S, outlined from Cormorant for consistent browser rendering. Two unapproved alternatives are isolated in `docs/brand-concepts/`; neither is part of the public identity.
+
+Ten editorial sharing graphics share the master typography and source weave. Book and Passport artwork retain product-specific identity; event and membership graphics state development/availability limits. They are new creative proposals using existing assets, not evidence of launched products. See `PHASE-3-FINAL-POLISH.md` and `CLIENT-ASSET-CHECKLIST.md`.

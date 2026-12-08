@@ -5,10 +5,11 @@ import { MotionConfig } from "motion/react";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import { pages } from "./data/pages";
-import { books, levels, workshops, slugify } from "./data/content";
+import { pageMetadata } from "./data/metadata";
 import "./styles.css";
 import "./styles/actions.css";
 import "./styles/phase2.css";
+import "./styles/phase3.css";
 const Passport = lazy(() => import("./pages/Passport"));
 const Editorial = lazy(() => import("./pages/Editorial"));
 const Catalogue = lazy(() => import("./pages/Catalogue"));
@@ -54,34 +55,55 @@ function Metadata() {
   const { pathname: rawPathname } = useLocation();
   const pathname = rawPathname.replace(/\/+$/, "") || "/";
   useEffect(() => {
-    const slug = pathname.split("/").pop();
-    const item =
-      books.find((x) => slugify(x.t) === slug) ||
-      levels.find((x) => slugify(x.t) === slug);
-    const workshop = workshops.find((w) => w.id === slug);
-    const title =
-      pathname === "/"
-        ? "The future belongs to her."
-        : pages[pathname]?.title ||
-          item?.t ||
-          workshop?.title ||
-          (slug
-            ? slug.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())
-            : "SHE.AI");
-    document.title = `${title} | SHE.AI Global Women’s AI Academy`;
-    const description =
-      pages[pathname]?.description ||
-      (item && "s" in item ? item.s : workshop?.description) ||
-      `Explore ${title.toLowerCase()} at SHE.AI, an African-born academy for women shaping the age of intelligence.`;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", description);
-    document
-      .querySelector('meta[property="og:title"]')
-      ?.setAttribute("content", document.title);
-    document
-      .querySelector('meta[property="og:description"]')
-      ?.setAttribute("content", description);
+    const metadata = pageMetadata(pathname);
+    const siteUrl = (
+      import.meta.env.VITE_SITE_URL ||
+      "https://frankd-ux.github.io/sheai-global-academy"
+    ).replace(/\/$/, "");
+    const canonical = siteUrl + (pathname === "/" ? "/" : pathname);
+    document.title = `${metadata.title} | SHE.AI Global Women’s AI Academy`;
+    const setMeta = (selector: string, attribute: string, value: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(
+        `meta[${selector}="${attribute}"]`,
+      );
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(selector, attribute);
+        document.head.append(element);
+      }
+      element.content = value;
+    };
+    for (const [name, value] of Object.entries({
+      description: metadata.description,
+      "twitter:card": "summary_large_image",
+      "twitter:title": document.title,
+      "twitter:description": metadata.description,
+      "twitter:image": siteUrl + metadata.image,
+      "twitter:image:alt": metadata.imageAlt,
+    }))
+      setMeta("name", name, value);
+    for (const [name, value] of Object.entries({
+      "og:title": document.title,
+      "og:description": metadata.description,
+      "og:type": "website",
+      "og:url": canonical,
+      "og:image": siteUrl + metadata.image,
+      "og:image:alt": metadata.imageAlt,
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:site_name": "SHE.AI Global Women’s AI Academy",
+      "og:locale": "en_GB",
+    }))
+      setMeta("property", name, value);
+    let link = document.head.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.append(link);
+    }
+    link.href = canonical;
   }, [pathname]);
   return null;
 }
