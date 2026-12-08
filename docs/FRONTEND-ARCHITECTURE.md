@@ -45,3 +45,8 @@ Future content management can replace structured local data behind the existing 
 ## QA
 
 The automated suite covers public rendering, catalogue details, navigation, filtering, saved preferences, Future Map, membership forms, search, dialogs, privacy, legacy routing, seven responsive widths and representative axe scans. Visual QA is documented separately with desktop and mobile screenshots.
+
+
+## Phase 2 components
+
+`Passport.tsx` is a dedicated lazy product route. `PassportArtwork` adapts the original weave and face palettes in native markup. `BookCollections` drives existing catalogue state rather than duplicating filtering. `Ecosystem` supplies compact and detailed instances with local selection only. Typed curriculum themes and contrast variants live in `data/curriculum.ts`; source facts for evidence, houses and roadmap live in `data/passport.ts`. No service layer or backend was introduced. Run `node scripts/phase2-visual-qa.mjs` with an optional `QA_ORIGIN` for repeatable full-page captures.

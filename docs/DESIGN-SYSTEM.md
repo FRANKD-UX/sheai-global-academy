@@ -60,3 +60,8 @@ The original Workshops buttons were inspected in the browser, including computed
 `src/styles/actions.css` owns the shared tokens and states; `ButtonLink`, `ActionButton`, `TextLink` and `IconButton` provide reusable semantics. Filters, tabs and selection controls retain their existing visual role. Default, hover, active, focus-visible, disabled, busy and selected states are supported. No fake asynchronous work is introduced.
 
 Decorative diagonal arrows and decorative forward arrows are removed from the executable frontend. Functional search, dropdown, accordion, close, save, back and scroll-to-top icons remain. The original source archive and previous screenshots remain unchanged as historical evidence. See `BUTTON-REFINEMENT.md` and `source/original-button-styles.json`.
+
+
+## Phase 2 curriculum and product identity
+
+The exact source curriculum swatches and Passport faces are documented in [Phase 2 refinement](PHASE-2-DESIGN-REFINEMENT.md#verified-ten-level-identity). `src/data/curriculum-themes.json` is the canonical theme configuration; `curriculum.ts` derives accessible foreground and selection tokens. Product, campaign, catalogue, commercial and institutional compositions share typography, navigation and the source-verified button system. `src/styles/phase2.css` contains the refinement layer; `src/lib/motion.ts` centralises restrained reveal timing.

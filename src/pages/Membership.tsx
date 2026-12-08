@@ -1,3 +1,4 @@
+import { BrandWeave } from "../components/BrandWeave";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Check } from "lucide-react";
@@ -37,21 +38,70 @@ export default function Membership({
           founding
             ? "Be part of the beginning."
             : join
-              ? "Make room for your future."
-              : "Your ambition belongs here."
+              ? "Explore SHE.AI membership."
+              : "Learning, community and participation."
         }
         description={
           founding
             ? "The founding vision brings together one hundred places for Book One: a commitment to the institution’s first chapter. Availability must be confirmed directly with the team."
             : "Every book first. A seat at the table. A network to build with. Explore the membership vision and choose the way you would like to take part."
         }
-      />
-      <section className="wrap section membership-main">
+      >
+        <div className="membership-intro-summary">
+          <span>
+            {founding ? "US$370 / year" : "US$30 / month · US$300 / year"}
+          </span>
+          <a className="text-link" href="#membership-options">
+            Compare prices and benefits
+          </a>
+          <small>Published prices · Confirm availability with SHE.AI</small>
+        </div>
+      </PageIntro>
+      <section
+        className="membership-identity wrap"
+        aria-label="Membership identity concept"
+      >
+        <div
+          className={`membership-identity-art ${plan === "founding" ? "founding" : ""}`}
+        >
+          <BrandWeave className="identity-weave" />
+          <span className="identity-brand">SHE.AI</span>
+          <strong>
+            {plan === "founding"
+              ? "Founding Member"
+              : plan === "sponsored"
+                ? "A place to participate."
+                : "A learning community."}
+          </strong>
+          <small>BOOKS · CONVERSATION · PRACTICE · ENTERPRISE</small>
+        </div>
+        <div className="membership-identity-copy">
+          <p className="eyebrow">PARTICIPATION WITH PURPOSE</p>
+          <h2>
+            {plan === "founding"
+              ? "Support the institution’s beginning."
+              : "Choose how you take part."}
+          </h2>
+          <p>
+            Standard membership connects the planned books, Digital High Teas
+            and member programmes. Founding membership adds recognition, a
+            signed first edition and launch privileges.
+          </p>
+          <p className="caption">
+            Conceptual membership identity artwork. Benefits depend on launches;
+            no membership is activated or paid for here.
+          </p>
+          <TextLink to="/membership#benefits">
+            Compare intended benefits
+          </TextLink>
+        </div>
+      </section>
+      <section id="membership-options" className="wrap section membership-main">
         <div className="section-heading">
           <h2>
-            Choose your
+            Compare your
             <br />
-            <em>next chapter.</em>
+            <em>membership options.</em>
           </h2>
           <div className="membership-controls">
             <div>

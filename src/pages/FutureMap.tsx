@@ -1,3 +1,4 @@
+import { curriculumStyle } from "../data/curriculum";
 import { useState } from "react";
 import { ArrowLeft, RotateCcw } from "lucide-react";
 import { books, bookPath, levels, levelPath } from "../data/content";
@@ -83,7 +84,7 @@ export default function FutureMap() {
     <>
       <PageIntro
         eyebrow="YOUR PERSONAL FUTURE MAP™"
-        title="The next chapter begins with you."
+        title="Find the right learning level for you."
         description="Reflect on your knowledge, ambitions and available time. Discover a direction through the SHE.AI curriculum—without creating an account."
       />
       <section className="wrap section map-layout">
@@ -166,7 +167,7 @@ export default function FutureMap() {
             </>
           ) : (
             result && (
-              <div className="map-result">
+              <div className="map-result" style={curriculumStyle(result.level)}>
                 <span className="eyebrow">YOUR RECOMMENDED STARTING POINT</span>
                 <h2>{levels[result.level - 1].t}</h2>
                 <p className="lead">{levels[result.level - 1].arc}.</p>

@@ -35,3 +35,8 @@ The current site uses local discovery and rules-based Future Map logic. A future
 ## Production operations
 
 Approve legal drafts, deployment domain, asset rights and accessibility review. Add monitoring, release procedures, privacy-aware analytics if appropriate, backup/export procedures and actual service-level commitments only once the underlying operations exist.
+
+
+## Phase 2 product boundaries
+
+Passport edition selection and ecosystem selection are presentation state only. They create no holder, credential, evidence, finance or institution records. Any future Passport adapter must obtain verified evidence and consent from a trusted service; never infer achievement from a selected colour, saved book or frontend question response. Collection selection reuses local filters. Membership identity art follows local selection and is not an activation record.

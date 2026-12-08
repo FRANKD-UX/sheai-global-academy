@@ -52,6 +52,7 @@ try {
     "/institutions/",
     "/community/her-voices/",
     "/learn/future-map/",
+    "/passport/",
   ]) {
     await page.goto(origin + route, {
       waitUntil: "networkidle",
@@ -122,9 +123,28 @@ try {
     ),
     true,
   );
+  await page.goto(origin + "/passport/");
+  await page.getByRole("tab", { name: /AI Innovation/ }).click();
+  assert.match(await page.getByRole("tabpanel").innerText(), /AI Innovation/);
+  await page
+    .locator(".ecosystem")
+    .getByRole("button", { name: /The four houses/ })
+    .click();
+  assert.match(
+    await page.locator(".ecosystem-detail").innerText(),
+    /SHE.AI Capital/,
+  );
+  await page
+    .getByRole("tabpanel")
+    .getByRole("link", { name: "Explore this learning level" })
+    .click();
+  assert.match(
+    page.url(),
+    /\/sheai-global-academy\/learn\/pathways\/ai-innovation/,
+  );
   assert.deepEqual(errors, []);
   console.log(
-    `Verified ${routes.length} static routes, images, direct links, reload, catalogue filtering and mobile navigation at ${origin}/`,
+    `Verified ${routes.length} static routes, images, direct links, reload, catalogue filtering, mobile navigation, Passport editions and ecosystem controls at ${origin}/`,
   );
 } finally {
   await browser.close();

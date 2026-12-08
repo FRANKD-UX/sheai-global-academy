@@ -1,0 +1,112 @@
+[
+  {
+    "level": 1,
+    "name": "Digital Awareness",
+    "primary": "#6C33FF",
+    "face": "#6A2EFB",
+    "foreground": "#FFFFFF",
+    "light": "#EFE9EF",
+    "dark": "#3D1B92",
+    "border": "#BCA1FD",
+    "ink": "#6A2EFB"
+  },
+  {
+    "level": 2,
+    "name": "Digital Literacy",
+    "primary": "#2850FB",
+    "face": "#2245F0",
+    "foreground": "#FFFFFF",
+    "light": "#EBEAEE",
+    "dark": "#14288B",
+    "border": "#9CABF8",
+    "ink": "#2245F0"
+  },
+  {
+    "level": 3,
+    "name": "AI Fundamentals",
+    "primary": "#13AFB5",
+    "face": "#008287",
+    "foreground": "#FFFFFF",
+    "light": "#E9EEE8",
+    "dark": "#004B4E",
+    "border": "#8CC7C9",
+    "ink": "#008287"
+  },
+  {
+    "level": 4,
+    "name": "AI Tools Mastery",
+    "primary": "#D05320",
+    "face": "#C44E1E",
+    "foreground": "#FFFFFF",
+    "light": "#F5EBE2",
+    "dark": "#722D11",
+    "border": "#E4AF9A",
+    "ink": "#C44E1E"
+  },
+  {
+    "level": 5,
+    "name": "AI for Business",
+    "primary": "#33A550",
+    "face": "#26863F",
+    "foreground": "#FFFFFF",
+    "light": "#EBEEE4",
+    "dark": "#164E25",
+    "border": "#9DC9A9",
+    "ink": "#26863F"
+  },
+  {
+    "level": 6,
+    "name": "AI Leadership",
+    "primary": "#BA3043",
+    "face": "#AE2239",
+    "foreground": "#FFFFFF",
+    "light": "#F4E8E3",
+    "dark": "#651421",
+    "border": "#DB9CA6",
+    "ink": "#AE2239"
+  },
+  {
+    "level": 7,
+    "name": "AI Entrepreneurship",
+    "primary": "#0396C2",
+    "face": "#037EA3",
+    "foreground": "#FFFFFF",
+    "light": "#E9EEEA",
+    "dark": "#02495F",
+    "border": "#8EC5D6",
+    "ink": "#037EA3"
+  },
+  {
+    "level": 8,
+    "name": "AI Strategy",
+    "primary": "#8F3EBB",
+    "face": "#711A9A",
+    "foreground": "#FFFFFF",
+    "light": "#F0E8E9",
+    "dark": "#420F59",
+    "border": "#BF98D2",
+    "ink": "#711A9A"
+  },
+  {
+    "level": 9,
+    "name": "AI Innovation",
+    "primary": "#F2B100",
+    "face": "#F2B100",
+    "foreground": "#17123A",
+    "light": "#F1EDE2",
+    "dark": "#8C6700",
+    "border": "#F9DC8C",
+    "ink": "#8A6A1F"
+  },
+  {
+    "level": 10,
+    "name": "AI Mastery and Influence",
+    "primary": "#F3E6C4",
+    "face": "#0E0B24",
+    "foreground": "#FFFFFF",
+    "light": "#EAE7E3",
+    "dark": "#080615",
+    "border": "#93919C",
+    "ink": "#17123A"
+  }
+]

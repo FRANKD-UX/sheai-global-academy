@@ -1,3 +1,6 @@
+import { Ecosystem } from "../components/Ecosystem";
+import { PassportArtwork } from "../components/PassportArtwork";
+import { curriculumStyle } from "../data/curriculum";
 import { asset } from "../lib/assets";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -19,7 +22,7 @@ export function JourneyFinder() {
         <div>
           <p className="eyebrow">A PLACE FOR EVERY STARTING POINT</p>
           <h2>
-            Begin where <em>you are.</em>
+            Find your <em>learning pathway.</em>
           </h2>
         </div>
         <p>
@@ -109,13 +112,12 @@ export function Curriculum() {
           <p className="eyebrow">THE LEARNING JOURNEY</p>
           <h2>
             Ten levels.
-            <br />A world of
             <br />
-            <em>possibility.</em>
+            <em>Build your AI knowledge.</em>
           </h2>
           <p>
-            From finding your place to shaping what comes next. A curriculum
-            designed to grow with you.
+            Explore the progression from Digital Awareness to AI Mastery and
+            Influence, with ten planned books at each level.
           </p>
           <TextLink to="/learn/pathways">
             Explore all learning pathways
@@ -129,6 +131,8 @@ export function Curriculum() {
             {levels.map((x, i) => (
               <button
                 key={x.n}
+                style={curriculumStyle(x.n)}
+                aria-label={`Level ${String(x.n).padStart(2, "0")}: ${x.t}`}
                 aria-pressed={active === i}
                 onClick={() => setActive(i)}
                 className={active === i ? "active" : ""}
@@ -137,7 +141,7 @@ export function Curriculum() {
               </button>
             ))}
           </div>
-          <div className="level-feature">
+          <div className="level-feature" style={curriculumStyle(l.n)}>
             <p className="eyebrow">
               LEVEL {l.w.toUpperCase()} · PLANNED PATHWAY
             </p>
@@ -167,20 +171,8 @@ export function Curriculum() {
 }
 export function PassportVisual() {
   return (
-    <div
-      className="passport-visual"
-      aria-label="Conceptual Entrepreneurship Passport, in development"
-    >
-      <div className="passport-cover">
-        <span className="passport-brand">SHE.AI</span>
-        <div className="passport-emblem" aria-hidden="true">
-          ✳
-        </div>
-        <span>GLOBAL ENTREPRENEURSHIP</span>
-        <strong>Passport</strong>
-        <span className="passport-bottom">LEARNED. BUILT. GIVEN BACK.</span>
-      </div>
-      <span className="caption">CONCEPT PREVIEW · IN DEVELOPMENT</span>
+    <div className="homepage-passport-art">
+      <PassportArtwork level={10} stacked />
     </div>
   );
 }
@@ -277,7 +269,7 @@ export default function Home() {
       </section>
       <section id="a-new-era" className="intro-section wrap section">
         <Reveal>
-          <p className="eyebrow">SHE.AI GLOBAL WOMEN’S AI ACADEMY</p>
+          <p className="eyebrow">DUMELA · SHE.AI GLOBAL WOMEN’S AI ACADEMY</p>
           <div className="institution-statement">
             <h2>
               She already has
@@ -317,7 +309,8 @@ export default function Home() {
           </div>
           <p>
             One connected vision.
-            <br />A lifetime of possibility.
+            <br />
+            Learning, practice and contribution.
             <br />
             <Link to="/passport">Discover the Passport </Link>
           </p>
@@ -377,6 +370,7 @@ export default function Home() {
       </section>
       <JourneyFinder />
       <Curriculum />
+      <Ecosystem compact />
       <section className="pillars section wrap">
         <p className="eyebrow">KNOWLEDGE THAT MOVES WITH YOU</p>
         <h2 className="pillar-title">
@@ -430,9 +424,9 @@ export default function Home() {
             <h2>
               Her learning.
               <br />
-              Her work.
+              Her achievements.
               <br />
-              <em>Her record.</em>
+              <em>One record.</em>
             </h2>
             <p>
               A vision for a record that travels with her: what she has learned,

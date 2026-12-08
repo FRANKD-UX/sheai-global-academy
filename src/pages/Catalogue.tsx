@@ -1,3 +1,5 @@
+import { BookCollections, FeaturedBook } from "../components/BookCollections";
+import { curriculumStyle } from "../data/curriculum";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Bookmark, Check } from "lucide-react";
@@ -43,10 +45,10 @@ export default function Catalogue({
   };
   const title =
     kind === "books"
-      ? "One hundred books. A world of her own."
+      ? "The Hundred Books."
       : kind === "pathways"
-        ? "Intelligence is a journey."
-        : "From the page into practice.";
+        ? "Find your AI learning pathway."
+        : "Apply your learning through workshops.";
   const description =
     kind === "books"
       ? "An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter outlines and ten-level curriculum. Book One is in editorial; all other titles are forthcoming."
@@ -111,24 +113,44 @@ export default function Catalogue({
         dark={kind === "books"}
       >
         {kind === "books" ? (
-          <div className="catalogue-intro-books">
-            {books.slice(0, 3).map((b) => (
-              <img
-                key={b.n}
-                src={cover(b)}
-                alt={b.t}
-                width="200"
-                height="300"
-              />
-            ))}
+          <div className="catalogue-intro-publishing">
+            <a className="button secondary" href="#catalogue">
+              Search all 100 books
+            </a>
+            <div className="catalogue-intro-books">
+              {books.slice(0, 3).map((b) => (
+                <img
+                  key={b.n}
+                  src={cover(b)}
+                  alt={b.t}
+                  width="200"
+                  height="300"
+                />
+              ))}
+            </div>
+          </div>
+        ) : kind === "workshops" ? (
+          <div className="button-row">
+            <ButtonLink to="/institutions/corporate">
+              Bring it to your organisation
+            </ButtonLink>
+            <ButtonLink secondary to="/contact?interest=Open%20workshop">
+              Join an open workshop
+            </ButtonLink>
           </div>
         ) : (
           <TextLink to="/learn/future-map">
-            Let your Future Map guide you
+            Find a level with your Future Map
           </TextLink>
         )}
       </PageIntro>
-      <section className="wrap section catalogue">
+      {kind === "books" && (
+        <>
+          <BookCollections value={level} onSelect={setLevel} />
+          <FeaturedBook />
+        </>
+      )}
+      <section id="catalogue" className="wrap section catalogue">
         <div className="filters">
           <div className="search-field">
             <label htmlFor="catalogue-search">Search {kind}</label>
@@ -223,7 +245,7 @@ export default function Catalogue({
             className={kind === "pathways" ? "pathway-list" : "workshop-list"}
           >
             {filtered.map((x) => (
-              <article key={x.id}>
+              <article key={x.id} style={curriculumStyle(x.level)}>
                 <span className="row-number">
                   {kind === "pathways"
                     ? String(x.level).padStart(2, "0")
@@ -295,8 +317,11 @@ export function BookDetail() {
           { label: b.t },
         ]}
       />
-      <section className="book-detail wrap section">
-        <div className="detail-cover">
+      <section
+        className="book-detail wrap section"
+        style={curriculumStyle(b.l)}
+      >
+        <div className="detail-cover curriculum-cover-stage">
           <img
             src={cover(b)}
             alt={`Cover of ${b.t}`}
@@ -345,9 +370,9 @@ export function BookDetail() {
           <div>
             <p className="eyebrow">INSIDE THE BOOK</p>
             <h2>
-              Questions that
+              Explore the
               <br />
-              <em>open possibilities.</em>
+              <em>chapter questions.</em>
             </h2>
             <p>
               Explore these twenty chapter outlines. The collection’s
@@ -376,9 +401,9 @@ export function BookDetail() {
         <div>
           <p className="eyebrow">FOLLOW THE COLLECTION</p>
           <h2>
-            Be part of
+            Explore
             <br />
-            <em>the next chapter.</em>
+            <em>release information.</em>
           </h2>
           <p>
             No purchase, publication date or live reservation is available
@@ -433,7 +458,10 @@ export function PathwayDetail() {
           <Bookmark size={17} />
         </button>
       </PageIntro>
-      <section className="wrap section two-col">
+      <section
+        className="wrap section two-col pathway-summary"
+        style={curriculumStyle(l.n)}
+      >
         <div>
           <p className="eyebrow">YOUR DIRECTION</p>
           <h2>{l.sub}.</h2>
@@ -531,9 +559,9 @@ export function WorkshopDetail() {
         <div>
           <p className="eyebrow">A QUESTION BECOMES A CONVERSATION</p>
           <h2>
-            Bring the learning
+            A chapter-based
             <br />
-            <em>into your world.</em>
+            <em>practical workshop.</em>
           </h2>
           <p>
             Each chapter of The Future Belongs to Her is designed to become a

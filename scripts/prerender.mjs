@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import { routes } from "./routes.mjs";
 if (!fs.existsSync("dist/index.html"))
   throw new Error("Run npm run build before prerendering.");
-const port = 4174;
+const port = Number(process.env.PRERENDER_PORT || 4174);
 const basePath = (process.env.BASE_PATH || "/").replace(/\/?$/, "/");
 const origin = (
   process.env.SITE_URL || "https://sheaiglobalacademy.netlify.app"
@@ -17,6 +17,7 @@ const server = spawn(
     "preview",
     "--port",
     String(port),
+    "--strictPort",
     "--host",
     "127.0.0.1",
   ],

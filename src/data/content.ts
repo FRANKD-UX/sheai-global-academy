@@ -1,3 +1,4 @@
+import { curriculumTheme } from "./curriculum";
 import { asset } from "../lib/assets";
 import source from "./library.json";
 import applied from "./applied-chapters.json";
@@ -20,7 +21,10 @@ export interface Level {
   c: string;
 }
 export const books: Book[] = source.books;
-export const levels: Level[] = source.levels;
+export const levels: Level[] = source.levels.map((level) => ({
+  ...level,
+  c: curriculumTheme(level.n).primary,
+}));
 export const slugify = (s: string) =>
   s
     .toLowerCase()

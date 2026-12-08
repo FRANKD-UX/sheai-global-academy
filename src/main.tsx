@@ -8,6 +8,8 @@ import { pages } from "./data/pages";
 import { books, levels, workshops, slugify } from "./data/content";
 import "./styles.css";
 import "./styles/actions.css";
+import "./styles/phase2.css";
+const Passport = lazy(() => import("./pages/Passport"));
 const Editorial = lazy(() => import("./pages/Editorial"));
 const Catalogue = lazy(() => import("./pages/Catalogue"));
 const BookDetail = lazy(() =>
@@ -93,16 +95,19 @@ function App() {
         <Suspense
           fallback={
             <div className="wrap section" role="status">
-              Opening your next chapter…
+              Loading the Academy…
             </div>
           }
         >
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<Home />} />
-              {Object.keys(pages).map((path) => (
-                <Route path={path} element={<Editorial />} key={path} />
-              ))}
+              <Route path="/passport" element={<Passport />} />
+              {Object.keys(pages)
+                .filter((path) => path !== "/passport")
+                .map((path) => (
+                  <Route path={path} element={<Editorial />} key={path} />
+                ))}
               <Route
                 path="/learn/pathways"
                 element={<Catalogue kind="pathways" />}

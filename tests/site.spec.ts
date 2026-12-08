@@ -108,7 +108,9 @@ test("desktop navigation, keyboard, audience tabs and curriculum", async ({
     page.getByRole("tab", { name: "Growing my career" }),
   ).toBeFocused();
   await expect(page.getByRole("tabpanel")).toContainText("Bring confidence");
-  await page.getByRole("button", { name: "07", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Level 07: AI Entrepreneurship", exact: true })
+    .click();
   await expect(page.locator(".level-feature")).toContainText(
     "AI Entrepreneurship",
   );

@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { pages } from "../data/pages";
 import { TextLink, Closing, PageIntro, Reveal } from "../components/UI";
 import { InterestForm, StoryForm } from "../components/Forms";
-import { PassportVisual } from "./Home";
+import { Ecosystem } from "../components/Ecosystem";
 import NotFound from "./NotFound";
 export default function Editorial() {
   const { pathname: rawPathname } = useLocation();
@@ -15,7 +15,7 @@ export default function Editorial() {
     ["/partnerships", "/sponsorship"].includes(pathname);
   return (
     <div
-      className={`editorial-page ${p.theme || ""} ${institutional ? "institutional-page" : ""}`}
+      className={`editorial-page ${p.theme || ""} ${institutional ? "institutional-page commercial-page" : pathname.includes("/community") ? "campaign-page" : "institutional-story"} ${pathname === "/community/girls" ? "girls-campaign" : pathname === "/community/ventures" ? "ventures-campaign" : ""}`}
     >
       <PageIntro
         eyebrow={p.eyebrow}
@@ -23,6 +23,11 @@ export default function Editorial() {
         description={p.description}
         dark={p.theme === "dark"}
       >
+        {p.form && (
+          <a className="button" href="#participation-enquiry">
+            {institutional ? "Discuss a programme" : "Explore participation"}
+          </a>
+        )}
         {p.image === "founder" ? (
           <span className="intro-signature">
             From Sikwane,
@@ -61,14 +66,28 @@ export default function Editorial() {
           <p>THE PRINCIPLE THAT BEGINS THE JOURNEY</p>
         </section>
       )}
-      {pathname === "/passport" && (
-        <section className="passport-detail-art">
-          <PassportVisual />
+      {pathname === "/community/girls" && (
+        <section
+          className="girls-learning-band wrap"
+          aria-label="Three age-aware learning stages"
+        >
+          {p.sections.slice(0, 3).map((s, i) => (
+            <article id={`chapter-${i}`} key={s.title}>
+              <span className="eyebrow">
+                {["SEEING", "UNDERSTANDING", "SHAPING"][i]}
+              </span>
+              <h2>
+                {["10–12", "13–15", "16–18"][i]}
+                <small>YEARS</small>
+              </h2>
+              <p>{s.text}</p>
+            </article>
+          ))}
         </section>
       )}
       <div className="editorial-body wrap section">
         <aside>
-          <span className="eyebrow">EXPLORE THIS CHAPTER</span>
+          <span className="eyebrow">ON THIS PAGE</span>
           {p.sections.map((s, i) => (
             <a href={`#chapter-${i}`} key={s.title}>
               {String(i + 1).padStart(2, "0")} <span>{s.title}</span>
@@ -83,24 +102,26 @@ export default function Editorial() {
           </div>
         </aside>
         <div>
-          {p.sections.map((s, i) => (
-            <Reveal className="editorial-chapter" key={s.title}>
-              <section id={`chapter-${i}`}>
-                <p className="eyebrow">
-                  {String(i + 1).padStart(2, "0")} / {p.eyebrow}
-                </p>
-                <h2>{s.title}</h2>
-                <p>{s.text}</p>
-                {s.items && (
-                  <ul className="plain-list">
-                    {s.items.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            </Reveal>
-          ))}
+          {p.sections.map((s, i) =>
+            pathname === "/community/girls" && i < 3 ? null : (
+              <Reveal className="editorial-chapter" key={s.title}>
+                <section id={`chapter-${i}`}>
+                  <p className="eyebrow">
+                    {String(i + 1).padStart(2, "0")} / {p.eyebrow}
+                  </p>
+                  <h2>{s.title}</h2>
+                  <p>{s.text}</p>
+                  {s.items && (
+                    <ul className="plain-list">
+                      {s.items.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              </Reveal>
+            ),
+          )}
         </div>
       </div>
       {pathname === "/community/her-story" && (
@@ -123,15 +144,16 @@ export default function Editorial() {
           </div>
         </section>
       )}
+      {pathname === "/about/institute" && <Ecosystem />}
       {p.form && (
-        <section className="enquiry-section section">
+        <section id="participation-enquiry" className="enquiry-section section">
           <div className="wrap two-col">
             <div>
               <p className="eyebrow">LET’S BEGIN A CONVERSATION</p>
               <h2>
                 {institutional
-                  ? "Your people. Our shared possibility."
-                  : "Every next chapter begins somewhere."}
+                  ? "Discuss a programme for your organisation."
+                  : "Explore participation with SHE.AI."}
               </h2>
               <p>
                 Explore your interest below or reach the team through the

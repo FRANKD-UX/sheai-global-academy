@@ -1,3 +1,5 @@
+import { curriculumStyle } from "../data/curriculum";
+import { motionTokens } from "../lib/motion";
 import { Link } from "react-router-dom";
 import { Bookmark, Check } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -97,7 +99,7 @@ export function Reveal({
       initial={reduce ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55 }}
+      transition={motionTokens.reveal}
     >
       {children}
     </motion.div>
@@ -156,7 +158,7 @@ export function BookCard({
   toggle?: (id: string) => void;
 }) {
   return (
-    <article className="book-card">
+    <article className="book-card" style={curriculumStyle(book.l)}>
       <Link className="cover-stage" to={bookPath(book)}>
         <img
           src={cover(book)}
@@ -220,7 +222,7 @@ export function Closing() {
   return (
     <section className="closing">
       <div className="wrap">
-        <p className="eyebrow">YOUR NEXT CHAPTER</p>
+        <p className="eyebrow">LEARN WITH SHE.AI</p>
         <h2>
           Your future is
           <br />

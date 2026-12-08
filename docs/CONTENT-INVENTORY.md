@@ -215,3 +215,8 @@ All titles and editorial subtitles below are supplied by the source; none are in
 | 98 | 10 | Intergenerational Futures | Beyond One Lifetime | Forthcoming | Girls RISE |
 | 99 | 10 | The Architecture of Impact | Systems That Last | Forthcoming | Global Strategy |
 | 100 | 10 | She Shapes the Future | Legacy, Influence and Continuity | Forthcoming | Level Ten Certification |
+
+
+## Phase 2 source verification
+
+The live original embedded curriculum was compared with the archived library: all ten names, collection swatches and original product faces match. Fresh Workshops computed-style inspection is in `source/phase-2-original-buttons.json`; twenty-one room visits are listed in `source/phase-2-browser-discovery.json`. The Passport now preserves all five evidence categories, four entrepreneurial houses and five roadmap stages; see [the provenance report](PHASE-2-DESIGN-REFINEMENT.md). Conceptual spines, membership identity treatments and product artwork remain distinct from issued products.

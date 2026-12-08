@@ -27,7 +27,9 @@ The Playwright configuration uses `/usr/bin/google-chrome` in this workspace. El
 
 - A complete editorial homepage and all requested public route families.
 - 100 verified book titles, original cover assets and individual book pages.
-- Ten named curriculum pathways with individual pages.
+- Ten named curriculum pathways with original curriculum colours and individual pages.
+- Interactive ten-edition Entrepreneurship Passport, evidence framework, entrepreneurial houses and development roadmap.
+- Collection-first publishing, conceptual series spines, featured Book One and an accessible SHE.AI ecosystem explorer.
 - Thirty planned Book One workshop topics with search, level/category/status filters and detail pages.
 - Book, pathway and workshop interests saved as identifiers in localStorage.
 - A six-question Future Map with transparent local recommendation rules.
@@ -64,7 +66,7 @@ Root-hosted builds default to the original Academy domain. The GitHub Pages buil
 
 Before public launch, approve the legal drafts, publication rights, campaign assets, membership prices and delivery terms, event logistics, safeguarding process and contact details. The source does not contain an actual founder photograph or verified social accounts. The author feature uses the verified Book One cover. Generated campaign photographs are conceptual and never identified as members or event participants.
 
-See [content inventory](docs/CONTENT-INVENTORY.md), [design system](docs/DESIGN-SYSTEM.md), [architecture](docs/FRONTEND-ARCHITECTURE.md), [backend integration](docs/FUTURE-BACKEND-INTEGRATION.md) and [visual QA](docs/VISUAL-QA.md).
+See [content inventory](docs/CONTENT-INVENTORY.md), [design system](docs/DESIGN-SYSTEM.md), [architecture](docs/FRONTEND-ARCHITECTURE.md), [backend integration](docs/FUTURE-BACKEND-INTEGRATION.md) [visual QA](docs/VISUAL-QA.md) and [Phase 2 refinement report](docs/PHASE-2-DESIGN-REFINEMENT.md).
 
 ## GitHub Pages
 

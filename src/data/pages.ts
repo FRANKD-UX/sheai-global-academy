@@ -29,7 +29,7 @@ export const pages: Record<string, EditorialPage> = {
         text: "SHE.AI begins from what women already know. It connects the intelligence held in households, villages, professional practice and informal economies with the institutions, markets and technologies now reshaping them.",
       },
       {
-        title: "An institution, not a moment.",
+        title: "The Institute behind the Academy.",
         text: "The Academy is housed within the Global Women’s Leadership Intelligence Institute. Its planned hundred-book curriculum moves from access to technology towards the capability to shape and govern it.",
         items: [
           "Ten learning levels, each with its own arc",
@@ -203,7 +203,7 @@ export const pages: Record<string, EditorialPage> = {
   },
   "/passport": {
     eyebrow: "THE SHE.AI GLOBAL ENTREPRENEURSHIP PASSPORT",
-    title: "A record that travels with her.",
+    title: "The SHE.AI Global Entrepreneurship Passport.",
     description:
       "What she has learned. What she has built. What she has given back. A connected vision for capability that can be recognised.",
     theme: "dark",
@@ -224,7 +224,7 @@ export const pages: Record<string, EditorialPage> = {
       },
       {
         title: "Built in stages.",
-        text: "The development roadmap begins with foundations and standards, followed by first records, then a card and app. All remain a development vision; no live record, financial service or verified credential is offered here.",
+        text: "The five-stage roadmap moves through Foundations, First records, The card and the app, The houses open and Across borders. Foundations are in progress; the later stages are planned ambitions. No live record, financial service or verified credential is offered here.",
       },
       {
         title: "Shape what comes next.",
@@ -254,7 +254,7 @@ export const pages: Record<string, EditorialPage> = {
         text: "SHE.AI Girls invites girls to learn with trusted adults beside them. Seeing, understanding and shaping are approached at the age she is.",
       },
       {
-        title: "From story to possibility.",
+        title: "Stories, learning and enterprise.",
         text: "Her Story offers an approach grounded in choice, consent and dignity. SHE.AI Ventures envisions a place for the ideas, stalls, practices and companies women build.",
       },
     ],
@@ -337,7 +337,7 @@ export const pages: Record<string, EditorialPage> = {
         text: "Four stages guide the venture journey: Idea, Starting, Operating and Growing. Relevant learning and mentoring should follow the stage of the work.",
       },
       {
-        title: "Capability opens possibilities.",
+        title: "Learning linked to enterprise.",
         text: "The ambition includes workshops, future venture clinics and early information as SHE.AI Capital, Markets and Commons open. Funding, buyer access and investment are not currently offered through this site.",
       },
       {
@@ -354,7 +354,7 @@ export const pages: Record<string, EditorialPage> = {
   },
   "/institutions": {
     eyebrow: "FOR INSTITUTIONS",
-    title: "Develop her capability. Shape your collective future.",
+    title: "AI learning for your organisation.",
     description:
       "Bring SHE.AI to your people through a conversation about AI literacy, women’s leadership and responsible participation.",
     theme: "dark",
@@ -395,7 +395,7 @@ export const pages: Record<string, EditorialPage> = {
   },
   "/institutions/corporate": {
     eyebrow: "CORPORATE SOLUTIONS",
-    title: "The future of work needs her judgement.",
+    title: "Develop AI capability across your workforce.",
     description:
       "AI literacy and responsible leadership, connected to the real decisions women make inside your organisation.",
     theme: "dark",
@@ -421,7 +421,7 @@ export const pages: Record<string, EditorialPage> = {
   },
   "/institutions/education": {
     eyebrow: "SCHOOLS AND UNIVERSITIES",
-    title: "Teach for the futures she will shape.",
+    title: "AI education for schools and universities.",
     description:
       "A conversation about confidence, judgement and participation—from schools to university leadership programmes.",
     theme: "lavender",
@@ -451,7 +451,7 @@ export const pages: Record<string, EditorialPage> = {
   },
   "/partnerships": {
     eyebrow: "PARTNERSHIPS",
-    title: "Build the conditions for her participation.",
+    title: "Partner on learning, enterprise and participation.",
     description:
       "A shared vision for women’s learning, leadership, enterprise and contribution across institutions and borders.",
     theme: "warm",
@@ -478,7 +478,7 @@ export const pages: Record<string, EditorialPage> = {
   },
   "/sponsorship": {
     eyebrow: "SPONSORSHIP",
-    title: "Make room for more women at the table.",
+    title: "Support women’s learning through sponsorship.",
     description:
       "Stand behind the books, gatherings, sponsored seats and public good that the Academy is building.",
     theme: "dark",
