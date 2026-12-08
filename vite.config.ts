@@ -1,8 +1,26 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+const siteUrl = (
+  process.env.SITE_URL || "https://sheaiglobalacademy.netlify.app"
+).replace(/\/$/, "");
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  base: process.env.BASE_PATH || "/",
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "deployment-metadata",
+      transformIndexHtml(html) {
+        return html
+          .replaceAll("https://sheaiglobalacademy.netlify.app/", `${siteUrl}/`)
+          .replace(
+            'content="/images/hero.webp"',
+            `content="${siteUrl}/images/hero.webp"`,
+          );
+      },
+    },
+  ],
   build: {
     rolldownOptions: {
       output: {

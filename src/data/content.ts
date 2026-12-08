@@ -1,3 +1,4 @@
+import { asset } from "../lib/assets";
 import source from "./library.json";
 import applied from "./applied-chapters.json";
 export interface Book {
@@ -29,8 +30,8 @@ export const bookPath = (b: Book) => `/learn/books/${slugify(b.t)}`;
 export const levelPath = (l: Level) => `/learn/pathways/${slugify(l.t)}`;
 export const cover = (b: Book) =>
   b.n === 1
-    ? "/images/book-one-original.jpg"
-    : `/images/covers/${String(b.n).padStart(3, "0")}.jpg`;
+    ? asset("/images/book-one-original.jpg")
+    : asset(`/images/covers/${String(b.n).padStart(3, "0")}.jpg`);
 export const author = "Pretty Segwai Themba";
 export const themes = [
   "Recognition",

@@ -1,3 +1,4 @@
+import { asset } from "../lib/assets";
 import { Link, useParams } from "react-router-dom";
 import { themes, books, bookPath } from "../data/content";
 import { ArrowLink, PageIntro } from "../components/UI";
@@ -44,7 +45,7 @@ export default function HerVoices() {
           <em>VOICES.</em>
         </span>
         <img
-          src="/images/community.webp"
+          src={asset("/images/community.webp")}
           alt="Conceptual imagery celebrating women's knowledge and conversation"
           width="1536"
           height="1024"

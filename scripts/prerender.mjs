@@ -6,6 +6,7 @@ import { routes } from "./routes.mjs";
 if (!fs.existsSync("dist/index.html"))
   throw new Error("Run npm run build before prerendering.");
 const port = 4174;
+const basePath = (process.env.BASE_PATH || "/").replace(/\/?$/, "/");
 const origin = (
   process.env.SITE_URL || "https://sheaiglobalacademy.netlify.app"
 ).replace(/\/$/, "");
@@ -25,7 +26,7 @@ let browser;
 try {
   for (let i = 0; i < 60; i++) {
     try {
-      await fetch(`http://127.0.0.1:${port}`);
+      await fetch(`http://127.0.0.1:${port}${basePath}`);
       break;
     } catch {
       await new Promise((r) => setTimeout(r, 150));
@@ -46,9 +47,12 @@ try {
     reducedMotion: "reduce",
   });
   for (const route of routes) {
-    await page.goto(`http://127.0.0.1:${port}${route}`, {
-      waitUntil: "networkidle",
-    });
+    await page.goto(
+      `http://127.0.0.1:${port}${basePath}${route.replace(/^\//, "")}`,
+      {
+        waitUntil: "networkidle",
+      },
+    );
     await page.locator("h1").waitFor();
     await page.evaluate((url) => {
       let link = document.querySelector("link[rel=canonical]");
@@ -71,7 +75,15 @@ try {
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.writeFileSync(destination, html);
   }
-  console.log(`Prerendered ${routes.length} routes into dist/.`);
+  await page.goto(`http://127.0.0.1:${port}${basePath}page-not-found`, {
+    waitUntil: "networkidle",
+  });
+  await page.locator("h1").waitFor();
+  fs.writeFileSync("dist/404.html", await page.content());
+  fs.writeFileSync("dist/.nojekyll", "");
+  console.log(
+    `Prerendered ${routes.length} routes and a custom 404 into dist/.`,
+  );
 } finally {
   await browser?.close();
   server.kill();

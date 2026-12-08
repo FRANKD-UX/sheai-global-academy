@@ -48,7 +48,8 @@ const Legal = lazy(() =>
 );
 const NotFound = lazy(() => import("./pages/NotFound"));
 function Metadata() {
-  const { pathname } = useLocation();
+  const { pathname: rawPathname } = useLocation();
+  const pathname = rawPathname.replace(/\/+$/, "") || "/";
   useEffect(() => {
     const slug = pathname.split("/").pop();
     const item =
@@ -84,7 +85,9 @@ function Metadata() {
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      <BrowserRouter
+        basename={import.meta.env.BASE_URL.replace(/\/$/, "") || "/"}
+      >
         <Metadata />
         <Suspense
           fallback={

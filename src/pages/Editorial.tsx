@@ -1,3 +1,4 @@
+import { asset } from "../lib/assets";
 import { useLocation } from "react-router-dom";
 import { pages } from "../data/pages";
 import { ArrowLink, Closing, PageIntro, Reveal } from "../components/UI";
@@ -5,7 +6,8 @@ import { InterestForm, StoryForm } from "../components/Forms";
 import { PassportVisual } from "./Home";
 import NotFound from "./NotFound";
 export default function Editorial() {
-  const { pathname } = useLocation();
+  const { pathname: rawPathname } = useLocation();
+  const pathname = rawPathname.replace(/\/+$/, "") || "/";
   const p = pages[pathname];
   if (!p) return <NotFound />;
   const institutional =
@@ -34,7 +36,9 @@ export default function Editorial() {
           className={`editorial-image wrap ${p.image === "founder" ? "founder-image" : ""}`}
         >
           <img
-            src={`/images/${p.image === "founder" ? "book-one-original.jpg" : "community.webp"}`}
+            src={asset(
+              `/images/${p.image === "founder" ? "book-one-original.jpg" : "community.webp"}`,
+            )}
             alt={
               p.image === "founder"
                 ? "Book One by Pretty Segwai Themba"

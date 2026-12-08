@@ -1,3 +1,4 @@
+import { asset } from "../lib/assets";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
@@ -81,7 +82,7 @@ export function JourneyFinder() {
           aria-labelledby={`audience-tab-${selected}`}
         >
           <img
-            src="/images/community.webp"
+            src={asset("/images/community.webp")}
             alt="Conceptual editorial scene of African women learning together"
             loading="lazy"
             width="720"
@@ -247,7 +248,7 @@ export default function Home() {
       <section className="hero">
         <img
           className="hero-image"
-          src="/images/hero.webp"
+          src={asset("/images/hero.webp")}
           alt="Conceptual portrait of an African woman looking confidently towards the future"
           width="1536"
           height="1024"
@@ -387,7 +388,7 @@ export default function Home() {
         </h2>
         <div className="pillars-layout">
           <img
-            src="/images/community.webp"
+            src={asset("/images/community.webp")}
             alt="Conceptual scene of women sharing knowledge around a table"
             loading="lazy"
             width="720"
@@ -484,7 +485,7 @@ export default function Home() {
       </section>
       <section className="section wrap founder-preview">
         <img
-          src="/images/book-one-original.jpg"
+          src={asset("/images/book-one-original.jpg")}
           alt="The Future Belongs to Her, written by Pretty Segwai Themba"
           loading="lazy"
           width="640"

@@ -58,10 +58,24 @@ npm run prerender
 
 This optional Playwright step writes crawlable initial HTML for every content route into `dist/`, including page titles, descriptions and canonical URLs. It needs a local Chromium installation. Client React then creates the interactive page tree. The normal static SPA build remains deployable without this step. Netlify serves generated files before its SPA fallback. Vercel can deploy the Vite output with an SPA fallback rewrite if prerendering is not used.
 
-The original academy URL is the default sitemap origin because it is the only verified public deployment address. No new site was published as part of the build.
+Root-hosted builds default to the original Academy domain. The GitHub Pages build uses the verified project URL documented below.
 
 ## Organisational review
 
 Before public launch, approve the legal drafts, publication rights, campaign assets, membership prices and delivery terms, event logistics, safeguarding process and contact details. The source does not contain an actual founder photograph or verified social accounts. The author feature uses the verified Book One cover. Generated campaign photographs are conceptual and never identified as members or event participants.
 
 See [content inventory](docs/CONTENT-INVENTORY.md), [design system](docs/DESIGN-SYSTEM.md), [architecture](docs/FRONTEND-ARCHITECTURE.md), [backend integration](docs/FUTURE-BACKEND-INTEGRATION.md) and [visual QA](docs/VISUAL-QA.md).
+
+## GitHub Pages
+
+The public site is hosted at **https://frankd-ux.github.io/sheai-global-academy/** from the `gh-pages` branch. The source remains on `main`.
+
+```sh
+npm run build:pages
+npm run deploy:pages
+npm run verify:pages
+```
+
+Deployment requires Git and an authenticated GitHub CLI. The deploy script publishes the generated `dist/` to `gh-pages`, preserving branch history. Asset resolution and React Router share Vite’s `/sheai-global-academy/` base path. All 182 content routes are prerendered for direct navigation and refresh. The generated `404.html` handles unknown paths and `.nojekyll` preserves the static files.
+
+Branch-based publishing is used because the connected OAuth app does not have the `workflow` scope. An optional Actions example is saved at `docs/github-pages-workflow.yml`; it is not active. If enabling that workflow later, switch Pages to GitHub Actions and install the example under `.github/workflows/` using an account with workflow permission.
