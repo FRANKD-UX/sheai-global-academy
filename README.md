@@ -81,3 +81,8 @@ npm run verify:pages
 Deployment requires Git and an authenticated GitHub CLI. The deploy script publishes the generated `dist/` to `gh-pages`, preserving branch history. Asset resolution and React Router share Vite’s `/sheai-global-academy/` base path. All 182 content routes are prerendered for direct navigation and refresh. The generated `404.html` handles unknown paths and `.nojekyll` preserves the static files.
 
 Branch-based publishing is used because the connected OAuth app does not have the `workflow` scope. An optional Actions example is saved at `docs/github-pages-workflow.yml`; it is not active. If enabling that workflow later, switch Pages to GitHub Actions and install the example under `.github/workflows/` using an account with workflow permission.
+
+
+## Production HTML guard
+
+Prerendering normalizes browser-generated preload URLs to the configured deployment base and audits every generated HTML file before completing. The Pages publisher repeats the audit before uploading. Run `npm run assert:production-html` to check an existing Pages build. The check rejects local development URLs, incorrect asset base paths and missing asset files. See [the URL audit](docs/PRERENDER-URL-AUDIT.md).

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { routes } from "./routes.mjs";
+import { assertProductionHtml } from "./production-html.mjs";
 const origin = (
   process.env.PAGES_ORIGIN || "https://frankd-ux.github.io/sheai-global-academy"
 ).replace(/\/$/, "");
@@ -30,6 +31,11 @@ try {
         });
         assert.equal(response.status(), 200, route + " must serve static HTML");
         const html = await response.text();
+        assertProductionHtml(html, {
+          basePath: "/sheai-global-academy/",
+          siteUrl: "https://frankd-ux.github.io/sheai-global-academy",
+          label: route,
+        });
         assert.doesNotMatch(
           html,
           /\u2197|lucide-(?:arrow-up-right|move-up-right|external-link)/,
@@ -43,6 +49,13 @@ try {
       }),
     );
   }
+  const notFound = await page.request.get(origin + "/404.html");
+  assert.equal(notFound.status(), 200);
+  assertProductionHtml(await notFound.text(), {
+    basePath: "/sheai-global-academy/",
+    siteUrl: "https://frankd-ux.github.io/sheai-global-academy",
+    label: "404.html",
+  });
   for (const route of [
     "/",
     "/about/",
@@ -144,7 +157,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    `Verified ${routes.length} static routes, images, direct links, reload, catalogue filtering, mobile navigation, Passport editions and ecosystem controls at ${origin}/`,
+    `Verified ${routes.length} static routes plus 404 HTML URL assertions, images, direct links, reload, catalogue filtering, mobile navigation, Passport editions and ecosystem controls at ${origin}/`,
   );
 } finally {
   await browser.close();

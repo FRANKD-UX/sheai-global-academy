@@ -3,6 +3,11 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 import { routes } from "./routes.mjs";
+import {
+  normalizeSnapshotAssets,
+  assertProductionHtml,
+  auditProductionHtml,
+} from "./production-html.mjs";
 if (!fs.existsSync("dist/index.html"))
   throw new Error("Run npm run build before prerendering.");
 const port = Number(process.env.PRERENDER_PORT || 4174);
@@ -23,6 +28,8 @@ const server = spawn(
   ],
   { stdio: "ignore" },
 );
+const previewOrigin = `http://127.0.0.1:${port}`;
+const snapshots = new Map();
 let browser;
 try {
   for (let i = 0; i < 60; i++) {
@@ -47,7 +54,11 @@ try {
     viewport: { width: 1440, height: 1000 },
     reducedMotion: "reduce",
   });
-  for (const route of routes) {
+  for (const route of [...routes, "/page-not-found"]) {
+    if (server.exitCode !== null)
+      throw new Error(
+        `Preview server exited (${server.exitCode}); refusing to capture another server.`,
+      );
     await page.goto(
       `http://127.0.0.1:${port}${basePath}${route.replace(/^\//, "")}`,
       {
@@ -68,19 +79,42 @@ try {
         .forEach((x) => x.remove());
     }, origin + route);
     // Browser snapshots provide crawlable initial HTML. React creates the interactive client tree on load.
-    const html = await page.content();
+    const html = normalizeSnapshotAssets(
+      await page.content(),
+      previewOrigin,
+      basePath,
+    );
+    assertProductionHtml(html, {
+      basePath,
+      siteUrl: origin,
+      label: route,
+      assetRoot: "dist",
+    });
     const destination = path.join(
       "dist",
-      route === "/" ? "index.html" : `${route.slice(1)}/index.html`,
+      route === "/page-not-found"
+        ? "404.html"
+        : route === "/"
+          ? "index.html"
+          : `${route.slice(1)}/index.html`,
     );
+    snapshots.set(destination, html);
+  }
+  // Keep Vite's original entry HTML unchanged throughout capture. Otherwise later
+  // fallback requests inherit the modulepreloads of earlier rendered routes.
+  for (const [destination, html] of snapshots) {
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     fs.writeFileSync(destination, html);
   }
-  await page.goto(`http://127.0.0.1:${port}${basePath}page-not-found`, {
-    waitUntil: "networkidle",
+  const audited = auditProductionHtml({
+    directory: "dist",
+    basePath,
+    siteUrl: origin,
+    routes,
   });
-  await page.locator("h1").waitFor();
-  fs.writeFileSync("dist/404.html", await page.content());
+  console.log(
+    `Audited ${audited} production HTML files: no environment-specific asset references.`,
+  );
   fs.writeFileSync("dist/.nojekyll", "");
   console.log(
     `Prerendered ${routes.length} routes and a custom 404 into dist/.`,
