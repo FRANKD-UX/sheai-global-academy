@@ -16,7 +16,8 @@
   "browser": {
     "passed": 45,
     "failed": 0,
-    "duration": "9.3m"
+    "duration": "10.6m",
+    "scope": "Final source including the Kitso product-name matching correction"
   },
   "static": {
     "contentRoutes": 183,
@@ -24,7 +25,8 @@
     "auditedHtml": 184,
     "urlGuard": "passed",
     "sharingGuard": "passed",
-    "deploymentGuard": "passed"
+    "deploymentGuard": "passed",
+    "finalHttpVerification": "passed: all 183 own-canonical routes plus 404, images, direct links, reload and production interactions under the Pages base path"
   },
   "customDomain": {
     "configured": false,
@@ -429,5 +431,12 @@
       "/privacy"
     ],
     "consoleAndPageErrors": []
+  },
+  "performanceScope": "Final visual and asset optimisation build; subsequent optional Kitso keyword correction does not change initial rendering",
+  "productionGuideSmoke": {
+    "result": "passed",
+    "query": "Tell me about the SHE.AI Entrepreneurship Passport",
+    "consoleErrors": [],
+    "screenshot": "screenshots/phase-3.1/final/kitso-passport-search.jpg"
   }
 }
