@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-npm run build
+SITE_URL="${SITE_URL:-https://sheaiglobalacademy.netlify.app}" \
+  BASE_PATH=/ INDEXING_MODE=preview npm run build
 [[ -d "dist" ]] || {
   echo "Expected build output at dist" >&2
   exit 1

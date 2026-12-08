@@ -73,3 +73,9 @@ The Cormorant/Manrope pairing, institution palette, ten curriculum themes and so
 The established wordmark remains a development treatment pending the client’s master-logo package. The favicon uses the existing gold S, outlined from Cormorant for consistent browser rendering. Two unapproved alternatives are isolated in `docs/brand-concepts/`; neither is part of the public identity.
 
 Ten editorial sharing graphics share the master typography and source weave. Book and Passport artwork retain product-specific identity; event and membership graphics state development/availability limits. They are new creative proposals using existing assets, not evidence of launched products. See `PHASE-3-FINAL-POLISH.md` and `CLIENT-ASSET-CHECKLIST.md`.
+
+## Phase 3.1 guided discovery and participation
+
+The accepted master identity remains intact. Kitso uses the source weave with a typographic name inside an intentionally opened, square-edged ivory dialog; it has no avatar, floating bubble, typing animation or generated response. Native dialog semantics, persistent close control, focus return and selected-question feedback make it an optional guide. Responses and availability come from typed source-based configuration, with a clear unknown-answer state.
+
+Membership comparison remains editorial. Join is a smaller two-column participation composition with a non-issued selection summary and a real contact alternative, not checkout. The launch overview uses open grouped editorial rows with integrated status text rather than dashboard badges or a fabricated chronological timeline. The authorised preview framework shares the publication typography and reading measure; its public content is source chapter questions only. Existing original-rounded action tokens are reused throughout; no diagonal arrows are introduced.

@@ -60,13 +60,13 @@ export const membershipPlans = {
 export function isMembershipPlan(
   value: string | null,
 ): value is MembershipPlanId {
-  return !!value && value in membershipPlans;
+  return !!value && Object.hasOwn(membershipPlans, value);
 }
 
 export function isMembershipCurrency(
   value: string | null,
 ): value is MembershipCurrency {
-  return !!value && value in membershipPrices;
+  return !!value && Object.hasOwn(membershipPrices, value);
 }
 
 export function membershipPrice(

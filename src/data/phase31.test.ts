@@ -10,6 +10,7 @@ import {
   membershipPlans,
   membershipPrice,
   isMembershipPlan,
+  isMembershipCurrency,
 } from "./membership";
 import { books, cover } from "./content";
 import { findKitsoResponse, kitsoTopics } from "../services/kitso";
@@ -52,6 +53,9 @@ describe("Phase 3.1 customer experience models", () => {
     expect(membershipPrice("founding", "BWP", "annual")?.amount).toBe(5000);
     expect(membershipPrice("sponsored", "USD", "monthly")).toBeNull();
     expect(isMembershipPlan("invented")).toBe(false);
+    expect(isMembershipCurrency("constructor")).toBe(false);
+    expect(isMembershipPlan("constructor")).toBe(false);
+    expect(isMembershipPlan("__proto__")).toBe(false);
   });
 
   it("matches Kitso deterministically and handles unknown questions honestly", () => {
@@ -63,6 +67,14 @@ describe("Phase 3.1 customer experience models", () => {
       "membership",
     );
     expect(findKitsoResponse("quantum weather on mars")).toBeNull();
+    expect(
+      findKitsoResponse("Tell me about the SHE.AI Entrepreneurship Passport")
+        ?.id,
+    ).toBe("passport");
+    expect(findKitsoResponse("Digital Confidence")?.question).toBe(
+      "Digital Confidence",
+    );
+    expect(findKitsoResponse("AI Leadership")?.question).toBe("AI Leadership");
   });
 
   it("keeps Book One associated with its official cover", () => {

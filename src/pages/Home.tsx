@@ -242,7 +242,7 @@ export default function Home() {
         <img
           className="hero-image"
           src={asset("/images/hero.webp")}
-          srcSet={`${asset("/images/hero-768.webp")} 768w, ${asset("/images/hero.webp")} 1536w`}
+          srcSet={`${asset("/images/hero-780.webp")} 780w, ${asset("/images/hero-1080.webp")} 1080w, ${asset("/images/hero.webp")} 1536w`}
           sizes="100vw"
           alt="Conceptual portrait of an African woman looking confidently towards the future"
           width="1536"

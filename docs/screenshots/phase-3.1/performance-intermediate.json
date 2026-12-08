@@ -1,0 +1,1734 @@
+{
+  "origin": "http://127.0.0.1:4415/sheai-global-academy",
+  "method": "Chrome CDP lab: fresh context, cache disabled, 390×844, CPU 4× slowdown, 1.6Mbps down/750Kbps up/150ms latency; metrics collected through network idle plus 3 seconds. Observed CLS and long-task blocking are lab-window values, not field Core Web Vitals or a Lighthouse score.",
+  "runs": [
+    {
+      "route": "/",
+      "run": 1,
+      "lcp": 2548,
+      "cls": 0.0003671560352677129,
+      "longTaskBlocking": 126,
+      "lcpElement": {
+        "tag": "IMG",
+        "class": "hero-image",
+        "text": "",
+        "url": "http://127.0.0.1:4415/sheai-global-academy/images/hero-780.webp"
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 194.40000000596046,
+          "end": 1116.300000011921
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 200.90000000596046,
+          "end": 898.6000000238419
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 202.30000001192093,
+          "end": 1048.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 208.30000001192093,
+          "end": 396.40000000596046
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 209.60000002384186,
+          "end": 2226.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 211.40000000596046,
+          "end": 1708.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 213,
+          "end": 2090.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 213.10000002384186,
+          "end": 1160.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/images/hero-780.webp",
+          "type": "img",
+          "bytes": 43738,
+          "start": 213.30000001192093,
+          "end": 2136.100000023842
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1202.800000011921,
+          "end": 2083
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2553.9000000059605,
+          "end": 2713.5
+        }
+      ],
+      "fcp": 1436,
+      "ttfb": 156.10000002384186,
+      "domContentLoaded": 2310.100000023842,
+      "transferredBytes": 379196,
+      "requests": 12
+    },
+    {
+      "route": "/",
+      "run": 2,
+      "lcp": 2552,
+      "cls": 0.0003671560352677129,
+      "longTaskBlocking": 134,
+      "lcpElement": {
+        "tag": "IMG",
+        "class": "hero-image",
+        "text": "",
+        "url": "http://127.0.0.1:4415/sheai-global-academy/images/hero-780.webp"
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 182.5,
+          "end": 1103.199999988079
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 191,
+          "end": 900.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 194.7999999821186,
+          "end": 1036
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 196.19999998807907,
+          "end": 375.7999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 198.2999999821186,
+          "end": 2212.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 199.2999999821186,
+          "end": 1695.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 199.40000000596046,
+          "end": 2086
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 202,
+          "end": 1141.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/images/hero-780.webp",
+          "type": "img",
+          "bytes": 43738,
+          "start": 202.90000000596046,
+          "end": 2122.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1190,
+          "end": 2070.2999999821186
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2559.2999999821186,
+          "end": 2715.5
+        }
+      ],
+      "fcp": 1432,
+      "ttfb": 151.69999998807907,
+      "domContentLoaded": 2309.7999999821186,
+      "transferredBytes": 379196,
+      "requests": 12
+    },
+    {
+      "route": "/",
+      "run": 3,
+      "lcp": 2536,
+      "cls": 0.003306771765171751,
+      "longTaskBlocking": 106,
+      "lcpElement": {
+        "tag": "IMG",
+        "class": "hero-image",
+        "text": "",
+        "url": "http://127.0.0.1:4415/sheai-global-academy/images/hero-780.webp"
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 195.5,
+          "end": 1138.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 198.5,
+          "end": 928.2999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 198.59999999403954,
+          "end": 1042.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 198.7999999821186,
+          "end": 382.09999999403954
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 198.7999999821186,
+          "end": 2234
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 198.90000000596046,
+          "end": 1873.7999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 198.90000000596046,
+          "end": 2137.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 199,
+          "end": 959.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/images/hero-780.webp",
+          "type": "img",
+          "bytes": 43738,
+          "start": 201.5,
+          "end": 2121.5
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1102.699999988079,
+          "end": 2038.5
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2545.199999988079,
+          "end": 2699.2999999821186
+        }
+      ],
+      "fcp": 1496,
+      "ttfb": 154.90000000596046,
+      "domContentLoaded": 2315.5999999940395,
+      "transferredBytes": 379196,
+      "requests": 12
+    },
+    {
+      "route": "/passport",
+      "run": 1,
+      "lcp": 1448,
+      "cls": 0.002313554621965347,
+      "longTaskBlocking": 60,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "",
+        "text": "Learning.Practice.Evidence.",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 181,
+          "end": 1111.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 181.30000001192093,
+          "end": 893.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 181.30000001192093,
+          "end": 1014.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 181.40000000596046,
+          "end": 361.80000001192093
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 184.90000000596046,
+          "end": 2146.800000011921
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 185,
+          "end": 1823.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 185.90000000596046,
+          "end": 2026.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 186,
+          "end": 968.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/Passport-DwvbThfm.js",
+          "type": "other",
+          "bytes": 3581,
+          "start": 186.09999999403954,
+          "end": 1216.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 186.09999999403954,
+          "end": 1238.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 186.2000000178814,
+          "end": 1831.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1214.5,
+          "end": 2049.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2330.4000000059605,
+          "end": 2483.800000011921
+        }
+      ],
+      "fcp": 1448,
+      "ttfb": 153.90000000596046,
+      "domContentLoaded": 2224.5999999940395,
+      "transferredBytes": 364552,
+      "requests": 14
+    },
+    {
+      "route": "/passport",
+      "run": 2,
+      "lcp": 1284,
+      "cls": 0.002313554621965347,
+      "longTaskBlocking": 65,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "",
+        "text": "Learning.Practice.Evidence.",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 176.2999999821186,
+          "end": 1103.199999988079
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 176.69999998807907,
+          "end": 908
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 176.69999998807907,
+          "end": 1020.7999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 176.90000000596046,
+          "end": 361.09999999403954
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 176.90000000596046,
+          "end": 2146.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 177,
+          "end": 1832.199999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 177.09999999403954,
+          "end": 2040.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 177.19999998807907,
+          "end": 931
+        },
+        {
+          "name": "/sheai-global-academy/assets/Passport-DwvbThfm.js",
+          "type": "other",
+          "bytes": 3581,
+          "start": 177.2999999821186,
+          "end": 1170.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 180.2999999821186,
+          "end": 1231.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 180.5,
+          "end": 1823.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1109.5,
+          "end": 2026.199999988079
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2336.5,
+          "end": 2491.4000000059605
+        }
+      ],
+      "fcp": 1284,
+      "ttfb": 153,
+      "domContentLoaded": 2230.2999999821186,
+      "transferredBytes": 364552,
+      "requests": 14
+    },
+    {
+      "route": "/passport",
+      "run": 3,
+      "lcp": 1360,
+      "cls": 0.002313554621965347,
+      "longTaskBlocking": 64,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "",
+        "text": "Learning.Practice.Evidence.",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 187.5,
+          "end": 1124.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 188.40000000596046,
+          "end": 899.6999999880791
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 189.69999998807907,
+          "end": 1027.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 189.90000000596046,
+          "end": 360.09999999403954
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 190,
+          "end": 2152.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 190.09999999403954,
+          "end": 1814.300000011921
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 192.19999998807907,
+          "end": 2031.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 192.69999998807907,
+          "end": 982
+        },
+        {
+          "name": "/sheai-global-academy/assets/Passport-DwvbThfm.js",
+          "type": "other",
+          "bytes": 3581,
+          "start": 193.09999999403954,
+          "end": 1229.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 193.59999999403954,
+          "end": 1252.300000011921
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 193.69999998807907,
+          "end": 1844.199999988079
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1168.4000000059605,
+          "end": 2054.800000011921
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2344.199999988079,
+          "end": 2497.300000011921
+        }
+      ],
+      "fcp": 1360,
+      "ttfb": 155.30000001192093,
+      "domContentLoaded": 2249.800000011921,
+      "transferredBytes": 364552,
+      "requests": 14
+    },
+    {
+      "route": "/learn/books",
+      "run": 1,
+      "lcp": 1372,
+      "cls": 0.11776203119708634,
+      "longTaskBlocking": 60,
+      "lcpElement": {
+        "tag": "P",
+        "class": "lead",
+        "text": "An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter out",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 181.09999999403954,
+          "end": 1112.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 181.40000000596046,
+          "end": 894.8000000119209
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 181.5,
+          "end": 1007.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 181.7000000178814,
+          "end": 355.59999999403954
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 184.90000000596046,
+          "end": 2492.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 185,
+          "end": 1862.800000011921
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 185,
+          "end": 2199.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 185.2000000178814,
+          "end": 955.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 186.80000001192093,
+          "end": 1232.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/Catalogue-DMdt4s1L.js",
+          "type": "other",
+          "bytes": 5829,
+          "start": 186.80000001192093,
+          "end": 1277.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 187.90000000596046,
+          "end": 1892.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/NotFound-BCuoRmHU.js",
+          "type": "other",
+          "bytes": 642,
+          "start": 188,
+          "end": 1466.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/images/book-one-original.jpg",
+          "type": "img",
+          "bytes": 62366,
+          "start": 188.90000000596046,
+          "end": 2590.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/images/covers/002.jpg",
+          "type": "img",
+          "bytes": 9019,
+          "start": 189.5,
+          "end": 2297.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/images/covers/003.jpg",
+          "type": "img",
+          "bytes": 9206,
+          "start": 189.59999999403954,
+          "end": 2319.800000011921
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1153.5999999940395,
+          "end": 2245
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2730.0999999940395,
+          "end": 2882.7000000178814
+        }
+      ],
+      "fcp": 1372,
+      "ttfb": 152.40000000596046,
+      "domContentLoaded": 2576.5999999940395,
+      "transferredBytes": 453369,
+      "requests": 18
+    },
+    {
+      "route": "/learn/books",
+      "run": 2,
+      "lcp": 1316,
+      "cls": 0,
+      "longTaskBlocking": 60,
+      "lcpElement": {
+        "tag": "P",
+        "class": "lead",
+        "text": "An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter out",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 173.80000001192093,
+          "end": 1085.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 175.40000000596046,
+          "end": 890.8000000119209
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 175.5,
+          "end": 1010.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 175.59999999403954,
+          "end": 350.59999999403954
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 175.69999998807907,
+          "end": 1842.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 175.69999998807907,
+          "end": 2457.800000011921
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 177.40000000596046,
+          "end": 996.6999999880791
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 177.40000000596046,
+          "end": 2195.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 177.59999999403954,
+          "end": 1235.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/Catalogue-DMdt4s1L.js",
+          "type": "other",
+          "bytes": 5829,
+          "start": 177.59999999403954,
+          "end": 1325.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/NotFound-BCuoRmHU.js",
+          "type": "other",
+          "bytes": 642,
+          "start": 177.69999998807907,
+          "end": 1520.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 177.69999998807907,
+          "end": 1858.5
+        },
+        {
+          "name": "/sheai-global-academy/images/book-one-original.jpg",
+          "type": "img",
+          "bytes": 62366,
+          "start": 177.80000001192093,
+          "end": 2577.5
+        },
+        {
+          "name": "/sheai-global-academy/images/covers/002.jpg",
+          "type": "img",
+          "bytes": 9019,
+          "start": 177.90000000596046,
+          "end": 2277.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/images/covers/003.jpg",
+          "type": "img",
+          "bytes": 9206,
+          "start": 178,
+          "end": 2302
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1159.4000000059605,
+          "end": 2240.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2689.800000011921,
+          "end": 2848.0999999940395
+        }
+      ],
+      "fcp": 1316,
+      "ttfb": 151.5,
+      "domContentLoaded": 2545.800000011921,
+      "transferredBytes": 453369,
+      "requests": 18
+    },
+    {
+      "route": "/learn/books",
+      "run": 3,
+      "lcp": 1392,
+      "cls": 0.11776203119708634,
+      "longTaskBlocking": 64,
+      "lcpElement": {
+        "tag": "P",
+        "class": "lead",
+        "text": "An ambitious publishing collection by Pretty Segwai Themba. Explore the verified titles, chapter out",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 176.89999997615814,
+          "end": 1088.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 178.09999999403954,
+          "end": 892.8999999761581
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 179.59999999403954,
+          "end": 1005.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 180.09999999403954,
+          "end": 369.19999998807907
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 180.7999999821186,
+          "end": 2483.899999976158
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 181,
+          "end": 1890.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 181.59999999403954,
+          "end": 2205.2999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 183.2999999821186,
+          "end": 969.3999999761581
+        },
+        {
+          "name": "/sheai-global-academy/assets/Catalogue-DMdt4s1L.js",
+          "type": "other",
+          "bytes": 5829,
+          "start": 183.59999999403954,
+          "end": 1290.2999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 184.5,
+          "end": 1222.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 185.69999998807907,
+          "end": 1867.7999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/NotFound-BCuoRmHU.js",
+          "type": "other",
+          "bytes": 642,
+          "start": 185.7999999821186,
+          "end": 1479.199999988079
+        },
+        {
+          "name": "/sheai-global-academy/images/book-one-original.jpg",
+          "type": "img",
+          "bytes": 62366,
+          "start": 186.5,
+          "end": 2595.5
+        },
+        {
+          "name": "/sheai-global-academy/images/covers/002.jpg",
+          "type": "img",
+          "bytes": 9019,
+          "start": 186.59999999403954,
+          "end": 2295.899999976158
+        },
+        {
+          "name": "/sheai-global-academy/images/covers/003.jpg",
+          "type": "img",
+          "bytes": 9206,
+          "start": 186.7999999821186,
+          "end": 2318
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1175.0999999940395,
+          "end": 2243
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2720.5,
+          "end": 2880.5999999940395
+        }
+      ],
+      "fcp": 1392,
+      "ttfb": 154.5,
+      "domContentLoaded": 2589.699999988079,
+      "transferredBytes": 453369,
+      "requests": 18
+    },
+    {
+      "route": "/membership",
+      "run": 1,
+      "lcp": 1264,
+      "cls": 0.05295216287120915,
+      "longTaskBlocking": 154,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "",
+        "text": "Learning, community and participation.",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 183.09999999403954,
+          "end": 1107.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 183.40000000596046,
+          "end": 904.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 183.5,
+          "end": 365.40000000596046
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 183.5,
+          "end": 1017.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 185.5,
+          "end": 2022.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 186,
+          "end": 1714.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 186,
+          "end": 1917.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 186.5,
+          "end": 965.3000000119209
+        },
+        {
+          "name": "/sheai-global-academy/assets/Membership-BSNJH2IP.js",
+          "type": "other",
+          "bytes": 2661,
+          "start": 187.2000000178814,
+          "end": 1212.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/membership-B7knPYtf.js",
+          "type": "other",
+          "bytes": 877,
+          "start": 187.30000001192093,
+          "end": 1205.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1126.5,
+          "end": 1879.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2317.5999999940395,
+          "end": 2473.0999999940395
+        }
+      ],
+      "fcp": 1264,
+      "ttfb": 155,
+      "domContentLoaded": 2122.300000011921,
+      "transferredBytes": 336237,
+      "requests": 13
+    },
+    {
+      "route": "/membership",
+      "run": 2,
+      "lcp": 1324,
+      "cls": 0.05295216287120915,
+      "longTaskBlocking": 228,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "",
+        "text": "Learning, community and participation.",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 228.80000001192093,
+          "end": 1144.5
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 241.30000001192093,
+          "end": 942.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 247.2000000178814,
+          "end": 1078
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 252.7000000178814,
+          "end": 432
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 253.90000000596046,
+          "end": 2074.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 254.10000002384186,
+          "end": 1775
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 254.90000000596046,
+          "end": 1961.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 255.10000002384186,
+          "end": 1031.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/Membership-BSNJH2IP.js",
+          "type": "other",
+          "bytes": 2661,
+          "start": 256.5,
+          "end": 1279.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/membership-B7knPYtf.js",
+          "type": "other",
+          "bytes": 877,
+          "start": 256.60000002384186,
+          "end": 1265.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1200.300000011921,
+          "end": 1954.5
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2400.100000023842,
+          "end": 2555.300000011921
+        }
+      ],
+      "fcp": 1324,
+      "ttfb": 157.30000001192093,
+      "domContentLoaded": 2196,
+      "transferredBytes": 336237,
+      "requests": 13
+    },
+    {
+      "route": "/membership",
+      "run": 3,
+      "lcp": 1220,
+      "cls": 0.05295216287120915,
+      "longTaskBlocking": 198,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "",
+        "text": "Learning, community and participation.",
+        "url": ""
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 179,
+          "end": 1092.7999999821186
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 179.2999999821186,
+          "end": 897.2999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 179.5,
+          "end": 1025
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 179.59999999403954,
+          "end": 372.2999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 179.7999999821186,
+          "end": 1730.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 179.7999999821186,
+          "end": 2016.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 182.90000000596046,
+          "end": 1910.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 183.7999999821186,
+          "end": 950.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/Membership-BSNJH2IP.js",
+          "type": "other",
+          "bytes": 2661,
+          "start": 184.59999999403954,
+          "end": 1190.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/membership-B7knPYtf.js",
+          "type": "other",
+          "bytes": 877,
+          "start": 185.40000000596046,
+          "end": 1205.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1094.7999999821186,
+          "end": 1865.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2338.5,
+          "end": 2497.0999999940395
+        }
+      ],
+      "fcp": 1220,
+      "ttfb": 153.09999999403954,
+      "domContentLoaded": 2134.0999999940395,
+      "transferredBytes": 336237,
+      "requests": 13
+    },
+    {
+      "route": "/institutions",
+      "run": 1,
+      "lcp": 3052,
+      "cls": 0.0001618994447628863,
+      "longTaskBlocking": 134,
+      "lcpElement": {
+        "tag": "IMG",
+        "class": "",
+        "text": "",
+        "url": "http://127.0.0.1:4415/sheai-global-academy/images/community-780.webp"
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 177.59999999403954,
+          "end": 1110.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 182.40000000596046,
+          "end": 908.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 182.90000000596046,
+          "end": 1020.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 183,
+          "end": 361.09999999403954
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 183.2000000178814,
+          "end": 1867.5
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 183.2000000178814,
+          "end": 2363
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 183.30000001192093,
+          "end": 946
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 183.30000001192093,
+          "end": 2167.800000011921
+        },
+        {
+          "name": "/sheai-global-academy/assets/Editorial-CMhr9_KF.js",
+          "type": "other",
+          "bytes": 2188,
+          "start": 183.40000000596046,
+          "end": 1163.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 183.5,
+          "end": 1223.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 183.5,
+          "end": 1973.0999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/NotFound-BCuoRmHU.js",
+          "type": "other",
+          "bytes": 642,
+          "start": 183.7000000178814,
+          "end": 1418.5
+        },
+        {
+          "name": "/sheai-global-academy/images/community-780.webp",
+          "type": "img",
+          "bytes": 78744,
+          "start": 183.80000001192093,
+          "end": 2543.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1092.4000000059605,
+          "end": 2101
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2719.0999999940395,
+          "end": 2880.800000011921
+        }
+      ],
+      "fcp": 1192,
+      "ttfb": 153.5,
+      "domContentLoaded": 2580.5,
+      "transferredBytes": 439616,
+      "requests": 16
+    },
+    {
+      "route": "/institutions",
+      "run": 2,
+      "lcp": 2956,
+      "cls": 0,
+      "longTaskBlocking": 78,
+      "lcpElement": {
+        "tag": "IMG",
+        "class": "",
+        "text": "",
+        "url": "http://127.0.0.1:4415/sheai-global-academy/images/community-780.webp"
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 187.2999999821186,
+          "end": 1144.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 187.7999999821186,
+          "end": 904.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 188.19999998807907,
+          "end": 1032.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 188.40000000596046,
+          "end": 358
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 188.59999999403954,
+          "end": 2345.199999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 192.59999999403954,
+          "end": 1677.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 194,
+          "end": 2119.2999999821186
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 195.5,
+          "end": 1137
+        },
+        {
+          "name": "/sheai-global-academy/assets/Editorial-CMhr9_KF.js",
+          "type": "other",
+          "bytes": 2188,
+          "start": 197.59999999403954,
+          "end": 1242
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 198.90000000596046,
+          "end": 1354.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 199,
+          "end": 1894.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/assets/NotFound-BCuoRmHU.js",
+          "type": "other",
+          "bytes": 642,
+          "start": 199.90000000596046,
+          "end": 1549.4000000059605
+        },
+        {
+          "name": "/sheai-global-academy/images/community-780.webp",
+          "type": "img",
+          "bytes": 78744,
+          "start": 200.7999999821186,
+          "end": 2547
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1192,
+          "end": 2149.699999988079
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2606.0999999940395,
+          "end": 2766.5999999940395
+        }
+      ],
+      "fcp": 1280,
+      "ttfb": 157.69999998807907,
+      "domContentLoaded": 2452.2999999821186,
+      "transferredBytes": 439616,
+      "requests": 16
+    },
+    {
+      "route": "/institutions",
+      "run": 3,
+      "lcp": 2992,
+      "cls": 0.0001618994447628863,
+      "longTaskBlocking": 118,
+      "lcpElement": {
+        "tag": "IMG",
+        "class": "",
+        "text": "",
+        "url": "http://127.0.0.1:4415/sheai-global-academy/images/community-780.webp"
+      },
+      "resources": [
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-normal-latin.woff2",
+          "type": "link",
+          "bytes": 31088,
+          "start": 194.30000001192093,
+          "end": 1131.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/fonts/manrope-normal-latin.woff2",
+          "type": "link",
+          "bytes": 19408,
+          "start": 196.5,
+          "end": 906.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-Bd_EY2w3.js",
+          "type": "script",
+          "bytes": 23826,
+          "start": 197.09999999403954,
+          "end": 1034.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/rolldown-runtime-BLXQ4ufn.js",
+          "type": "other",
+          "bytes": 779,
+          "start": 197.7000000178814,
+          "end": 367.09999999403954
+        },
+        {
+          "name": "/sheai-global-academy/assets/react-vendor-DCBiIzPE.js",
+          "type": "other",
+          "bytes": 93024,
+          "start": 197.80000001192093,
+          "end": 2368.9000000059605
+        },
+        {
+          "name": "/sheai-global-academy/assets/motion-vendor-Csg5T0ak.js",
+          "type": "other",
+          "bytes": 52587,
+          "start": 198.7000000178814,
+          "end": 1882
+        },
+        {
+          "name": "/sheai-global-academy/assets/content-Br3IF9Wa.js",
+          "type": "other",
+          "bytes": 47435,
+          "start": 199.40000000596046,
+          "end": 2152.2000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/index-B9HZ_74l.css",
+          "type": "link",
+          "bytes": 20781,
+          "start": 199.5,
+          "end": 989.3000000119209
+        },
+        {
+          "name": "/sheai-global-academy/assets/Editorial-CMhr9_KF.js",
+          "type": "other",
+          "bytes": 2188,
+          "start": 199.59999999403954,
+          "end": 1199.300000011921
+        },
+        {
+          "name": "/sheai-global-academy/assets/Forms-Clk1LzNM.js",
+          "type": "other",
+          "bytes": 1931,
+          "start": 199.59999999403954,
+          "end": 1253.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/assets/forms-vendor-DdR1awwc.js",
+          "type": "other",
+          "bytes": 23539,
+          "start": 199.7000000178814,
+          "end": 1919.7000000178814
+        },
+        {
+          "name": "/sheai-global-academy/assets/NotFound-BCuoRmHU.js",
+          "type": "other",
+          "bytes": 642,
+          "start": 199.80000001192093,
+          "end": 1447.5
+        },
+        {
+          "name": "/sheai-global-academy/images/community-780.webp",
+          "type": "img",
+          "bytes": 78744,
+          "start": 199.90000000596046,
+          "end": 2557
+        },
+        {
+          "name": "/sheai-global-academy/fonts/cormorant-garamond-italic-latin.woff2",
+          "type": "css",
+          "bytes": 32380,
+          "start": 1165.5999999940395,
+          "end": 2166.5999999940395
+        },
+        {
+          "name": "/sheai-global-academy/favicon.svg",
+          "type": "other",
+          "bytes": 1023,
+          "start": 2668.0999999940395,
+          "end": 2826.7000000178814
+        }
+      ],
+      "fcp": 1268,
+      "ttfb": 157.59999999403954,
+      "domContentLoaded": 2468.2000000178814,
+      "transferredBytes": 439616,
+      "requests": 16
+    }
+  ]
+}

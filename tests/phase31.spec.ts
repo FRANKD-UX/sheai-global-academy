@@ -5,7 +5,9 @@ test("Kitso opens, answers verified topics and handles unknown questions", async
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Ask Kitso", exact: true }).click();
+  await page
+    .getByRole("button", { name: "AI guide Ask Kitso", exact: true })
+    .click();
   const dialog = page.getByRole("dialog", { name: "Ask Kitso" });
   await expect(dialog).toBeVisible();
   await dialog
@@ -28,7 +30,7 @@ test("Kitso opens, answers verified topics and handles unknown questions", async
   await dialog.getByRole("button", { name: "Close Ask Kitso" }).click();
   await expect(dialog).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Ask Kitso", exact: true }),
+    page.getByRole("button", { name: "AI guide Ask Kitso", exact: true }),
   ).toBeFocused();
 });
 

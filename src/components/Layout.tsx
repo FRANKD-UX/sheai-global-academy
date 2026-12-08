@@ -142,8 +142,12 @@ export default function Layout() {
                   id={`nav-${item.label}`}
                   aria-expanded={menu === item.label}
                   aria-controls={`menu-${item.label}`}
-                  onClick={() =>
-                    setMenu(menu === item.label ? null : item.label)
+                  onClick={(event) =>
+                    setMenu(
+                      event.detail === 0 && menu === item.label
+                        ? null
+                        : item.label,
+                    )
                   }
                   onMouseEnter={() => setMenu(item.label)}
                 >
@@ -365,15 +369,14 @@ export default function Layout() {
       <button
         ref={kitsoButton}
         className="kitso-fab"
-        aria-label="Ask Kitso"
+        aria-label="AI guide Ask Kitso"
         aria-haspopup="dialog"
         aria-expanded={kitso}
         onClick={() => setKitso(true)}
       >
         <KitsoMark />
         <span>
-          <small>AI guide</small>
-          Ask Kitso
+          <small>AI guide</small> Ask Kitso
         </span>
       </button>
       {kitso && (

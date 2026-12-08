@@ -197,5 +197,12 @@
     "final": "screenshots/phase-3/performance-final.json",
     "fieldScoreClaimed": false
   },
-  "liveDeploymentPerformed": false
+  "liveDeploymentPerformed": false,
+  "recordScope": "Historical Phase 3 review validation; original deployment flag refers to that run only.",
+  "publicationUpdate": {
+    "main": "c998dff6f46fc9a6050d17f92139c68f824c23c7",
+    "ghPages": "12391f5139cadf8484d9c72c4b70ea9502532d55",
+    "status": "built and independently verified after merge",
+    "phase31": "Separate review branch, not deployed"
+  }
 }

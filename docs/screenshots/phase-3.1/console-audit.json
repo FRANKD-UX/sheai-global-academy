@@ -1,0 +1,26 @@
+{
+  "routes": [
+    "/",
+    "/about",
+    "/about/founder",
+    "/about/institute",
+    "/learn/pathways",
+    "/learn/books",
+    "/learn/books/the-future-belongs-to-her",
+    "/learn/workshops",
+    "/learn/future-map",
+    "/passport",
+    "/membership",
+    "/join?plan=founding",
+    "/launch",
+    "/contact",
+    "/community/girls",
+    "/events/high-tea",
+    "/events/conference",
+    "/community/her-voices",
+    "/partnerships",
+    "/sign-in",
+    "/privacy"
+  ],
+  "consoleAndPageErrors": []
+}

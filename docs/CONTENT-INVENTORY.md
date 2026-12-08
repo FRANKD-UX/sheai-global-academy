@@ -220,3 +220,11 @@ All titles and editorial subtitles below are supplied by the source; none are in
 ## Phase 2 source verification
 
 The live original embedded curriculum was compared with the archived library: all ten names, collection swatches and original product faces match. Fresh Workshops computed-style inspection is in `source/phase-2-original-buttons.json`; twenty-one room visits are listed in `source/phase-2-browser-discovery.json`. The Passport now preserves all five evidence categories, four entrepreneurial houses and five roadmap stages; see [the provenance report](PHASE-2-DESIGN-REFINEMENT.md). Conceptual spines, membership identity treatments and product artwork remain distinct from issued products.
+
+## Phase 3.1 verified additions and boundaries
+
+The original Kitso configuration confirms “Kitso means knowledge in Setswana” and “Your SHE.AI guide”. Its identity and navigation purpose are restored with curated source-based responses, not the original site's live endpoint or any new API. Verified topic responses link to existing content and explain planned availability. Unknown questions produce no fabricated answer.
+
+The original Book One cover is already dominant in the homepage foreground. Digital Confidence is deliberately secondary collection artwork. This composition is preserved; all 100 title/number/cover associations are regression-checked. Book One's public chapter questions are reused in a navigable preview, not represented as an authorised manuscript extract. No extract or official exercise has been supplied.
+
+WhatsApp +267 78594449 remains the only verified direct contact. No public email/social account or official custom domain has been supplied. Central topic templates prepare a non-sensitive enquiry; book/workshop contexts are selected only from verified local records. Membership retains all existing USD/BWP/ZAR prices and planned benefits. Availability configuration separates public discovery, editorial publishing, planned learning/membership, development products and unconfirmed events without inventing dates.

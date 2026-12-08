@@ -1,3 +1,4 @@
+import { books, bookPath, levels, levelPath } from "../data/content";
 import { availability } from "../data/availability";
 
 export interface KitsoLink {
@@ -169,8 +170,32 @@ const normalise = (value: string) =>
     .trim();
 
 export function findKitsoResponse(query: string): KitsoTopic | null {
-  const value = normalise(query);
+  const value = normalise(query).slice(0, 400);
   if (!value) return null;
+  const exact = kitsoTopics.find(
+    (topic) => normalise(topic.question) === value,
+  );
+  if (exact) return exact;
+  const book = books.find((item) => value.includes(normalise(item.t)));
+  if (book)
+    return {
+      id: `book-${book.n}`,
+      question: book.t,
+      keywords: [],
+      answer: `${book.s}. By Pretty Segwai Themba. Level ${book.l}: ${levels[book.l - 1].t}. ${book.st}; no manuscript or live purchase is available here.`,
+      links: [{ label: "Explore this book", to: bookPath(book) }],
+    };
+  if (/\bpassport\b/.test(value))
+    return kitsoTopics.find((topic) => topic.id === "passport")!;
+  const level = levels.find((item) => value.includes(normalise(item.t)));
+  if (level)
+    return {
+      id: `level-${level.n}`,
+      question: level.t,
+      keywords: [],
+      answer: `${level.sub}. ${level.arc}. ${availability.discovery.description}`,
+      links: [{ label: "Explore this learning level", to: levelPath(level) }],
+    };
   let best: { topic: KitsoTopic; score: number } | null = null;
   for (const topic of kitsoTopics) {
     const phrases = [topic.question, ...topic.keywords].map(normalise);

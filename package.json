@@ -8,7 +8,7 @@
     "build": "node scripts/seo.mjs && tsc -b && vite build",
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run && node --test scripts/production-html.test.mjs",
+    "test": "vitest run && node --test scripts/production-html.test.mjs scripts/deployment.test.mjs",
     "test:e2e": "playwright test",
     "preview": "vite preview --host 0.0.0.0",
     "prerender": "node scripts/prerender.mjs",
@@ -18,6 +18,8 @@
     "deploy:pages": "node scripts/deploy-pages.mjs",
     "assert:production-html": "node scripts/assert-production-html.mjs",
     "assets:brand": "node scripts/brand-assets.mjs",
+    "assert:deployment": "node scripts/verify-deployment.mjs",
+    "build:preview": "INDEXING_MODE=preview npm run build && INDEXING_MODE=preview npm run prerender",
     "visual:phase31": "node scripts/phase31-visual-qa.mjs",
     "performance:phase31": "node scripts/phase31-performance.mjs"
   },

@@ -1,11 +1,11 @@
+import { deployment } from "../deployment.config.mjs";
+const { basePath, siteUrl } = deployment();
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { routes } from "./routes.mjs";
 import { assertProductionHtml } from "./production-html.mjs";
-const origin = (
-  process.env.PAGES_ORIGIN || "https://frankd-ux.github.io/sheai-global-academy"
-).replace(/\/$/, "");
+const origin = (process.env.PAGES_ORIGIN || siteUrl).replace(/\/$/, "");
 const browser = await chromium.launch({
   headless: true,
   executablePath:
@@ -26,14 +26,21 @@ try {
   for (let i = 0; i < routes.length; i += 8) {
     await Promise.all(
       routes.slice(i, i + 8).map(async (route) => {
-        const response = await page.request.get(origin + route, {
-          timeout: 60000,
-        });
+        const response = await page.request.get(
+          origin + (route.endsWith("/") ? route : route + "/"),
+          {
+            timeout: 60000,
+          },
+        );
         assert.equal(response.status(), 200, route + " must serve static HTML");
         const html = await response.text();
+        assert.ok(
+          html.includes(`rel="canonical" href="${siteUrl}${route}"`),
+          `${route} must serve its own prerendered HTML, not the homepage fallback`,
+        );
         assertProductionHtml(html, {
-          basePath: "/sheai-global-academy/",
-          siteUrl: "https://frankd-ux.github.io/sheai-global-academy",
+          basePath,
+          siteUrl,
           label: route,
         });
         assert.doesNotMatch(
@@ -52,8 +59,8 @@ try {
   const notFound = await page.request.get(origin + "/404.html");
   assert.equal(notFound.status(), 200);
   assertProductionHtml(await notFound.text(), {
-    basePath: "/sheai-global-academy/",
-    siteUrl: "https://frankd-ux.github.io/sheai-global-academy",
+    basePath,
+    siteUrl,
     label: "404.html",
   });
   for (const route of [
@@ -67,7 +74,7 @@ try {
     "/learn/future-map/",
     "/passport/",
   ]) {
-    await page.goto(origin + route, {
+    await page.goto(origin + (route.endsWith("/") ? route : route + "/"), {
       waitUntil: "networkidle",
       timeout: 60000,
     });
@@ -117,10 +124,7 @@ try {
   await page
     .getByRole("link", { name: "Digital Confidence", exact: true })
     .click();
-  assert.match(
-    page.url(),
-    /\/sheai-global-academy\/learn\/books\/digital-confidence/,
-  );
+  assert.match(page.url(), /\/learn\/books\/digital-confidence/);
   await page.reload();
   assert.equal(await page.locator("h1").innerText(), "Digital Confidence");
   await page.setViewportSize({ width: 390, height: 844 });
@@ -129,7 +133,7 @@ try {
   const nav = page.getByRole("navigation", { name: "Mobile navigation" });
   await nav.getByText("Learn", { exact: true }).click();
   await nav.getByRole("link", { name: "The Hundred Books" }).click();
-  assert.match(page.url(), /\/sheai-global-academy\/learn\/books/);
+  assert.match(page.url(), /\/learn\/books/);
   assert.equal(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -151,13 +155,40 @@ try {
     .getByRole("tabpanel")
     .getByRole("link", { name: "Explore this learning level" })
     .click();
+  assert.match(page.url(), /\/learn\/pathways\/ai-innovation/);
+  await page.goto(origin + "/join/?plan=founding&currency=BWP");
+  assert.match(await page.locator(".join-price").innerText(), /P5,000 BWP/);
   assert.match(
-    page.url(),
-    /\/sheai-global-academy\/learn\/pathways\/ai-innovation/,
+    await page.locator(".join-next .button").getAttribute("href"),
+    /wa.me\/26778594449/,
   );
+  await page.goto(origin + "/launch/");
+  assert.match(
+    await page.locator(".launch-overview").innerText(),
+    /In editorial/,
+  );
+  await page.goto(origin + "/");
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await page
+    .getByRole("navigation", { name: "Mobile navigation" })
+    .getByRole("button", { name: "Ask Kitso", exact: true })
+    .click();
+  const guide = page.getByRole("dialog", { name: "Kitso", exact: true });
+  await guide
+    .getByRole("button", {
+      name: "What is the Entrepreneurship Passport?",
+      exact: true,
+    })
+    .click();
+  assert.match(
+    await guide.locator(".kitso-answer").innerText(),
+    /does not currently issue|no credential is issued/,
+  );
+  await page.keyboard.press("Escape");
+  assert.equal(await guide.count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    `Verified ${routes.length} static routes plus 404 HTML URL assertions, images, direct links, reload, catalogue filtering, mobile navigation, Passport editions and ecosystem controls at ${origin}/`,
+    `Verified ${routes.length} static routes plus 404 HTML URL assertions, images, direct links, reload, catalogue filtering, mobile navigation, Passport editions, ecosystem controls, Join, launch and Kitso at ${origin}/`,
   );
 } finally {
   await browser.close();

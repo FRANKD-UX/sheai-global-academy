@@ -47,3 +47,7 @@ The organisation should approve publication rights for original covers, brand ar
 `public/images/social/*.jpg` contains ten purpose-designed 1200×630 sharing graphics, generated with the local fonts and Chrome by `npm run assets:brand`. These are editorial artboards, not page screenshots. Home/Her Voices reuse the existing conceptual campaign photographs and explicitly label that status. Books uses source covers 001, 021 and 081; Passport is a labelled conceptual record presentation. The original ten-part weave is retained; no new organisational symbol has been promoted as approved.
 
 The established favicon S was outlined from the existing Cormorant font, retaining aubergine/gold. PNG 32/192/512 and Apple 180 assets are local. No founder photograph, new campaign photograph, official cover or member/event identity was fabricated during Phase 3. Master artwork, rights and identity approvals remain in `CLIENT-ASSET-CHECKLIST.md`.
+
+## Phase 3.1 responsive derivatives
+
+Hero and community 780/1080-wide WebP assets derive mechanically from the existing conceptual photographs; no subject, pose, crop, background or identity was generated or replaced. Original desktop files are retained. See `ASSET-OPTIMIZATION.md` for sizes, encoding and regeneration. The Book One/Book Two foreground/background composition was audited and intentionally preserved. No official cover or social graphic was replaced.
