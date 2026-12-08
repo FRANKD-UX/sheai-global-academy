@@ -11,9 +11,26 @@ import {
   levelPath,
 } from "../data/content";
 import { InterestForm } from "./Forms";
-import { contact, whatsappUrl } from "../data/contact";
+import { WhatsAppLink } from "./ContactActions";
 
 const KitsoGuide = lazy(() => import("./KitsoGuide"));
+function KitsoMark() {
+  return (
+    <svg aria-hidden="true" className="kitso-mark" viewBox="-52 -52 104 104">
+      <polygon points="0,-16 8.5,-32 0,-50 -8.5,-32" />
+      <polygon points="9.4,-12.9 25.7,-20.9 29.4,-40.5 11.9,-30.9" />
+      <polygon points="15.2,-4.9 33.1,-1.8 47.6,-15.5 27.8,-18" />
+      <polygon points="15.2,4.9 27.8,18 47.6,15.5 33.1,1.8" />
+      <polygon points="9.4,12.9 11.9,30.9 29.4,40.5 25.7,20.9" />
+      <polygon points="0,16 -8.5,32 0,50 8.5,32" />
+      <polygon points="-9.4,12.9 -25.7,20.9 -29.4,40.5 -11.9,30.9" />
+      <polygon points="-15.2,4.9 -33.1,1.8 -47.6,15.5 -27.8,18" />
+      <polygon points="-15.2,-4.9 -27.8,-18 -47.6,-15.5 -33.1,-1.8" />
+      <polygon points="-9.4,-12.9 -11.9,-30.9 -29.4,-40.5 -25.7,-20.9" />
+      <circle r="6.5" />
+    </svg>
+  );
+}
 export function Logo() {
   return (
     <Link className="brand" to="/">
@@ -144,13 +161,6 @@ export default function Layout() {
             >
               <Search size={18} />
             </Link>
-            <button
-              ref={kitsoButton}
-              className="kitso-trigger"
-              onClick={() => setKitso(true)}
-            >
-              Ask Kitso
-            </button>
             <Link className="button header-join" to="/join">
               Join SHE.AI
             </Link>
@@ -229,15 +239,6 @@ export default function Layout() {
               ))}
             </details>
           ))}
-          <button
-            className="mobile-kitso"
-            onClick={() => {
-              setMobile(false);
-              setKitso(true);
-            }}
-          >
-            Ask Kitso
-          </button>
           <Link className="button" to="/join">
             Join SHE.AI
           </Link>
@@ -304,9 +305,9 @@ export default function Layout() {
             </div>
             <div>
               <Link to="/contact">Talk to SHE.AI </Link>
-              <a href={whatsappUrl()} target="_blank" rel="noreferrer">
-                WhatsApp · {contact.whatsappDisplay}
-              </a>
+              <WhatsAppLink className="footer-whatsapp">
+                Chat with us on WhatsApp
+              </WhatsAppLink>
               <Link to="/shop">The SHE.AI Shop </Link>
             </div>
           </div>
@@ -361,6 +362,20 @@ export default function Layout() {
         </h2>
         {newsletter && <InterestForm kind="Newsletter" compact />}
       </dialog>
+      <button
+        ref={kitsoButton}
+        className="kitso-fab"
+        aria-label="Ask Kitso"
+        aria-haspopup="dialog"
+        aria-expanded={kitso}
+        onClick={() => setKitso(true)}
+      >
+        <KitsoMark />
+        <span>
+          <small>AI guide</small>
+          Ask Kitso
+        </span>
+      </button>
       {kitso && (
         <Suspense fallback={null}>
           <KitsoGuide

@@ -82,8 +82,8 @@ export default function Membership({
             signed first edition and launch privileges.
           </p>
           <p className="caption">
-            Conceptual membership identity artwork. Benefits depend on launches;
-            no membership is activated or paid for here.
+            A preview of the membership identity. We’ll confirm each benefit
+            with you as programmes open.
           </p>
           <TextLink to="/membership#benefits">
             Compare intended benefits
@@ -191,15 +191,13 @@ export default function Membership({
           </Link>
         </div>
         <p className="form-notice">
-          Published prices from the existing academy. Benefits depend on future
-          launches. No payment or activation is available here; confirm prices,
-          terms and availability with SHE.AI.
+          These are the Academy’s published prices. We’ll confirm current
+          availability, terms and the programmes open to you before you join.
         </p>
       </section>
       <section id="benefits" className="benefits-section section">
         <div className="wrap two-col">
           <div>
-            <p className="eyebrow">THE VALUE OF BELONGING</p>
             <h2>
               A network.
               <br />A library.
@@ -207,10 +205,9 @@ export default function Membership({
               <em>A shared ambition.</em>
             </h2>
             <p>
-              Membership connects the Academy’s vision. Book One is in
-              editorial, and the Passport, Capital and Markets are in
-              development. These are intended benefits, not a promise of
-              immediate delivery.
+              Membership is designed to connect the Academy’s books,
+              conversations and enterprise pathways. We’ll introduce each
+              benefit as its programme opens.
             </p>
           </div>
           <div>
@@ -260,7 +257,6 @@ export default function Membership({
       <section className="membership-next section">
         <div className="wrap two-col">
           <div>
-            <p className="eyebrow">A DISTINCT NEXT STEP</p>
             <h2>
               Compare here.
               <br />
@@ -269,9 +265,9 @@ export default function Membership({
           </div>
           <div>
             <p>
-              Membership is the decision-making experience. Join SHE.AI carries
-              your selected option into a concise participation summary and a
-              verified contact action—never a simulated checkout.
+              Choose the option that feels right. We’ll carry it into a short
+              summary, then you can speak directly with the team before making
+              any commitment.
             </p>
             <ButtonLink
               to={`/join?plan=${plan}&currency=${currency}&billing=${annual ? "annual" : "monthly"}`}
@@ -283,7 +279,6 @@ export default function Membership({
       </section>
       <section className="wrap section two-col">
         <div>
-          <p className="eyebrow">BEFORE YOUR NEXT STEP</p>
           <h2>
             Your questions,
             <br />

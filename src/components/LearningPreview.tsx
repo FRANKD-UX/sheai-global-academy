@@ -20,15 +20,15 @@ export function LearningPreview({
     <section className="learning-preview section">
       <div className="wrap learning-preview-grid">
         <header>
-          <p className="eyebrow">{content.eyebrow}</p>
+          <p className="learning-kicker">{content.eyebrow}</p>
           <h2>{content.title}</h2>
           <p>{content.introduction}</p>
           <p className="preview-availability">
             {content.availability === "authorised-extract"
               ? "Authorised learning extract"
               : content.availability === "outline"
-                ? "Verified public outline · not a manuscript extract"
-                : "Authorised sample content not yet available"}
+                ? "A public chapter outline"
+                : "A reading sample will be added with the author’s approval"}
           </p>
         </header>
         <div className="learning-preview-body">

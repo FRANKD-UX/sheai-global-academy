@@ -6,6 +6,7 @@ import { z } from "zod";
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { enquiryTopicFor, whatsappUrl } from "../data/contact";
+import { WhatsAppIcon } from "./ContactActions";
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
   email: z.email("Please enter a valid email address."),
@@ -50,7 +51,8 @@ export function InterestForm({
           target="_blank"
           rel="noreferrer"
         >
-          Review a WhatsApp message
+          <WhatsAppIcon />
+          <span>Continue on WhatsApp</span>
         </a>
         <button
           className="text-link"

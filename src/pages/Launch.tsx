@@ -5,32 +5,29 @@ export default function Launch() {
   return (
     <>
       <PageIntro
-        eyebrow="WHAT IS HERE · WHAT COMES NEXT"
-        title="An ambitious ecosystem, introduced honestly."
-        description="Explore what visitors can use today, what is in editorial and what remains planned or in development. No unconfirmed dates or operational claims."
+        eyebrow="EXPLORE THE ACADEMY"
+        title="What you can discover now—and what we are building next."
+        description="See what is open to explore today, follow Book One’s journey and discover the programmes taking shape."
       >
         <ButtonLink to="/contact">Ask the Academy</ButtonLink>
       </PageIntro>
       <section className="wrap section launch-overview">
         <div className="launch-introduction">
-          <p className="eyebrow">LAUNCH READINESS</p>
           <h2>
-            Discovery is open.
+            Begin with what is here.
             <br />
-            <em>Delivery follows responsibly.</em>
+            <em>Stay close to what comes next.</em>
           </h2>
           <p>
-            A public page does not automatically mean a product is available.
-            This overview brings the Academy’s verified statuses into one
-            customer-facing place.
+            The Academy is unfolding in chapters. Each entry below tells you
+            what you can explore and how to express your interest.
           </p>
         </div>
         <ol className="launch-list">
-          {launchAvailability.map((item, index) => (
+          {launchAvailability.map((item) => (
             <li key={item.id}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <p className="eyebrow">{item.label}</p>
+                <p className="launch-status">{item.label}</p>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <TextLink to={item.path}>{item.action}</TextLink>
@@ -42,7 +39,6 @@ export default function Launch() {
       <section className="launch-contact section">
         <div className="wrap two-col">
           <div>
-            <p className="eyebrow">A CLEAR NEXT STEP</p>
             <h2>
               Interested now?
               <br />
@@ -51,9 +47,9 @@ export default function Launch() {
           </div>
           <div>
             <p>
-              Where a service is not yet operational, the verified SHE.AI
-              contact remains the practical route for membership, learning,
-              events and institutional enquiries.
+              Tell us what interests you. The SHE.AI team can answer questions
+              about membership, learning, events and institutional
+              participation.
             </p>
             <ButtonLink to="/contact">Choose an enquiry</ButtonLink>
           </div>

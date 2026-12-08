@@ -12,12 +12,8 @@ import {
 } from "../data/content";
 import { TextLink, FAQ, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
-import {
-  contact,
-  enquiryTopicFor,
-  enquiryMessages,
-  whatsappUrl,
-} from "../data/contact";
+import { enquiryTopicFor, enquiryMessages } from "../data/contact";
+import { WhatsAppLink } from "../components/ContactActions";
 export function SearchPage() {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") || "";
@@ -157,14 +153,9 @@ export function Contact() {
             <br />
             <em>Let’s talk.</em>
           </h2>
-          <a
-            href={whatsappUrl(topic)}
-            className="contact-number"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {contact.whatsappDisplay}
-          </a>
+          <WhatsAppLink topic={topic} className="contact-whatsapp">
+            Chat with the SHE.AI team
+          </WhatsAppLink>
           <p>
             Connect directly with the SHE.AI team on WhatsApp. Explore
             membership, a learning opportunity or a conversation for your
@@ -174,14 +165,7 @@ export function Contact() {
             Prepared message: “{enquiryMessages[topic]}” You can review it in
             your own WhatsApp application before choosing to send.
           </p>
-          <a
-            className="button"
-            href={whatsappUrl(topic)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Continue with this enquiry
-          </a>
+          <WhatsAppLink topic={topic}>Continue on WhatsApp</WhatsAppLink>
         </div>
         <div>
           <label htmlFor="interest-type">I would like to explore</label>

@@ -37,7 +37,7 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
     >
       <div className="kitso-heading">
         <div>
-          <p className="eyebrow">YOUR SHE.AI GUIDE</p>
+          <p className="kitso-kicker">Your SHE.AI AI guide</p>
           <h2 id="kitso-title">Ask Kitso.</h2>
           <p>
             Kitso means knowledge in Setswana. Explore verified Academy
@@ -75,7 +75,7 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
         <section className="kitso-response" aria-live="polite">
           {response ? (
             <>
-              <p className="eyebrow">FROM THE ACADEMY</p>
+              <p className="kitso-kicker">From the Academy</p>
               <h3>{response.question}</h3>
               <p>{response.answer}</p>
               <div className="kitso-links">
@@ -87,7 +87,7 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
               </div>
               {response.followUps && (
                 <div className="kitso-followups">
-                  <span>Continue exploring</span>
+                  <strong>Continue exploring</strong>
                   {response.followUps.map((question) => (
                     <button
                       key={question}
@@ -102,7 +102,7 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
             </>
           ) : (
             <>
-              <p className="eyebrow">A QUESTION FOR THE TEAM</p>
+              <p className="kitso-kicker">A question for the team</p>
               <h3>I do not have that answer in these rooms yet.</h3>
               <p>
                 Try a topic below or contact the SHE.AI team through the
@@ -116,18 +116,16 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
         </section>
       ) : (
         <div className="kitso-topics">
-          {kitsoTopics.slice(0, 8).map((topic, index) => (
+          {kitsoTopics.slice(0, 8).map((topic) => (
             <button key={topic.id} onClick={() => choose(topic.question)}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
               {topic.question}
             </button>
           ))}
         </div>
       )}
       <p className="kitso-disclosure">
-        Kitso is currently a guided Academy assistant using verified website
-        content and deterministic matching. A live AI-powered experience is
-        planned for future development.
+        Kitso answers from the Academy’s approved knowledge. Generative AI
+        responses are not connected yet, so Kitso will not invent an answer.
       </p>
     </dialog>
   );

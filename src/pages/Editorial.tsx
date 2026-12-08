@@ -5,7 +5,8 @@ import { TextLink, Closing, PageIntro, Reveal } from "../components/UI";
 import { InterestForm, StoryForm } from "../components/Forms";
 import { Ecosystem } from "../components/Ecosystem";
 import NotFound from "./NotFound";
-import { enquiryTopicFor, whatsappUrl } from "../data/contact";
+import { enquiryTopicFor } from "../data/contact";
+import { WhatsAppLink } from "../components/ContactActions";
 export default function Editorial() {
   const { pathname: rawPathname } = useLocation();
   const pathname = rawPathname.replace(/\/+$/, "") || "/";
@@ -198,14 +199,12 @@ export default function Editorial() {
                 Explore your interest below or reach the team through the
                 verified WhatsApp contact.
               </p>
-              <a
-                className="text-link"
-                href={whatsappUrl(enquiryTopicFor(p.form))}
-                target="_blank"
-                rel="noreferrer"
+              <WhatsAppLink
+                className="text-link whatsapp-inline"
+                topic={enquiryTopicFor(p.form)}
               >
-                WhatsApp the SHE.AI team
-              </a>
+                Chat with the SHE.AI team
+              </WhatsAppLink>
             </div>
             <InterestForm kind={p.form} />
           </div>

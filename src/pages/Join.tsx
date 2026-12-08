@@ -1,10 +1,10 @@
 import { Check } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { availability } from "../data/availability";
-import { whatsappUrl } from "../data/contact";
 import { membershipPlan } from "./join-helpers";
 import { membershipPlans, membershipPrice } from "../data/membership";
 import { ButtonLink, PageIntro, TextLink } from "../components/UI";
+import { WhatsAppLink } from "../components/ContactActions";
 
 export default function Join() {
   const [params] = useSearchParams();
@@ -23,7 +23,7 @@ export default function Join() {
       <PageIntro
         eyebrow="BEGIN YOUR SHE.AI JOURNEY"
         title="Your interest, clearly prepared."
-        description="Review the membership option you selected and choose an honest next step. This is not a checkout, registration or payment experience."
+        description="Review the membership option you selected. When you are ready, continue the conversation directly with the SHE.AI team."
       >
         <TextLink to="/membership">Change membership selection</TextLink>
       </PageIntro>
@@ -47,11 +47,12 @@ export default function Join() {
             </p>
           )}
           <p className="preview-availability">
-            {availability.membership.label} · No payment or activation here
+            {availability.membership.label} · We’ll confirm availability with
+            you
           </p>
         </div>
         <div className="join-next-step">
-          <p className="eyebrow">WHAT THIS INTEREST INCLUDES</p>
+          <h3>What your membership is intended to include</h3>
           <ul>
             {plan.benefits.map((benefit) => (
               <li key={benefit}>
@@ -61,17 +62,10 @@ export default function Join() {
             ))}
           </ul>
           <p>
-            Review the prepared message before sending it through your own
-            WhatsApp application. No personal information is placed in the URL.
+            Your prepared enquiry will open in WhatsApp for you to review before
+            sending. We’ll answer your questions before any commitment.
           </p>
-          <a
-            className="button"
-            href={whatsappUrl(topic)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Ask about {plan.name}
-          </a>
+          <WhatsAppLink topic={topic}>Ask about {plan.name}</WhatsAppLink>
           <ButtonLink secondary to="/contact?interest=Membership">
             Choose another contact route
           </ButtonLink>
@@ -80,7 +74,6 @@ export default function Join() {
       <section className="join-options section">
         <div className="wrap section-heading">
           <div>
-            <p className="eyebrow">NOT THE RIGHT OPTION?</p>
             <h2>Choose another way to participate.</h2>
           </div>
           <div className="join-change-links">

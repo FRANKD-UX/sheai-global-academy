@@ -156,7 +156,7 @@ export const kitsoTopics: KitsoTopic[] = [
     question: "How can I contact the academy?",
     keywords: ["contact", "whatsapp", "phone", "human", "team", "talk"],
     answer:
-      "The verified public contact is the SHE.AI WhatsApp number, +267 78594449. Choose your enquiry topic on the contact page, review the prepared message and intentionally continue in WhatsApp.",
+      "You can speak directly with the SHE.AI team on WhatsApp. Choose your enquiry topic on the contact page, review the prepared message and continue when you are ready.",
     links: [{ label: "Contact SHE.AI", to: "/contact" }],
   },
 ];

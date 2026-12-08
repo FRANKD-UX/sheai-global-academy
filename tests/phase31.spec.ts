@@ -44,7 +44,9 @@ test("membership selection transfers into the focused Join experience", async ({
     "Founding Member",
   );
   await expect(page.locator(".join-selection")).toContainText("P5,000");
-  await expect(page.getByText("This is not a checkout")).toBeVisible();
+  await expect(
+    page.getByText("continue the conversation directly"),
+  ).toBeVisible();
   const contact = page.getByRole("link", {
     name: "Ask about Founding Member",
   });
@@ -58,7 +60,9 @@ test("invalid Join parameters fall back without simulating enrolment", async ({
   await page.goto("/join?plan=invented&currency=XYZ&billing=weekly");
   await expect(page.locator(".join-selection")).toContainText("SHE.AI Member");
   await expect(page.locator(".join-selection")).toContainText("$30");
-  await expect(page.getByText("No payment or activation here")).toBeVisible();
+  await expect(
+    page.getByText("We’ll confirm availability with you"),
+  ).toBeVisible();
 });
 
 test("launch overview presents central statuses without invented dates", async ({
@@ -83,17 +87,14 @@ test("Book One and contact journeys retain accurate assets and actions", async (
     /book-one-original\.jpg/,
   );
   await expect(page.locator(".learning-preview")).toContainText(
-    "Verified public outline",
-  );
-  await expect(page.locator(".learning-preview")).toContainText(
-    "not a manuscript extract",
+    "A public chapter outline",
   );
   await page.goto("/contact?interest=Workshop%20hosting");
   await expect(page.getByText("Prepared message:")).toContainText(
     "SHE.AI workshops",
   );
   await expect(
-    page.getByRole("link", { name: "Continue with this enquiry" }),
+    page.getByRole("link", { name: "Continue on WhatsApp" }),
   ).toHaveAttribute("href", /wa\.me\/26778594449/);
 });
 
