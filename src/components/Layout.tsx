@@ -369,15 +369,14 @@ export default function Layout() {
       <button
         ref={kitsoButton}
         className="kitso-fab"
-        aria-label="Ask Kitso"
+        aria-label="AI guide Ask Kitso"
         aria-haspopup="dialog"
         aria-expanded={kitso}
         onClick={() => setKitso(true)}
       >
         <KitsoMark />
         <span>
-          <small>AI guide</small>
-          Ask Kitso
+          <small>AI guide</small> Ask Kitso
         </span>
       </button>
       {kitso && (
