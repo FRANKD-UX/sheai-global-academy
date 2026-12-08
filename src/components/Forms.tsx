@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
+import { enquiryTopicFor, whatsappUrl } from "../data/contact";
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
   email: z.email("Please enter a valid email address."),
@@ -45,11 +46,11 @@ export function InterestForm({
         <p>To take the next step, contact the SHE.AI team directly.</p>
         <a
           className="button"
-          href="https://wa.me/26778594449"
+          href={whatsappUrl(enquiryTopicFor(kind))}
           target="_blank"
           rel="noreferrer"
         >
-          Continue on WhatsApp
+          Review a WhatsApp message
         </a>
         <button
           className="text-link"

@@ -134,9 +134,9 @@ test("visitor journeys retain clear learning, enterprise, parent and institution
     "US$370 / year",
   );
   await page
-    .getByRole("button", { name: "Select founding", exact: true })
+    .getByRole("link", { name: "Continue with founding", exact: true })
     .click();
-  await expect(page.locator("#membership-interest h2")).toHaveText(
-    "Founding membership.",
+  await expect(page.locator(".join-selection h2")).toHaveText(
+    "Founding Member",
   );
 });

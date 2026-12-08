@@ -1,5 +1,10 @@
 # Phase 3 — final polish and client presentation
 
+> Historical phase record: Phase 3 was subsequently merged and published to the
+> GitHub Pages URL. Phase 3.1 launch-readiness work is implemented separately in
+> source for review and is not yet deployed. See
+> [PHASE-3.1-LAUNCH-READINESS.md](PHASE-3.1-LAUNCH-READINESS.md).
+
 ## Review status
 
 Implemented on `phase-3/client-presentation`, based on main `1c6bdea`. This is a conservative refinement of Phase 2.1. The live site has not been deployed or merged by this work. Remote main remains `1c6bdea8a80444774cfc996927712f263a9082f3`; the published gh-pages revision remains `e9f1979dc6b09cbd3da8eec7601877e49facc629` at final verification.

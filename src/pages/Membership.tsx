@@ -3,43 +3,37 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Check } from "lucide-react";
 import { faq, memberBenefits } from "../data/content";
-import { TextLink, FAQ, PageIntro } from "../components/UI";
-import { InterestForm } from "../components/Forms";
+import { TextLink, FAQ, PageIntro, ButtonLink } from "../components/UI";
+import {
+  isMembershipPlan,
+  membershipPrices,
+  type MembershipCurrency,
+} from "../data/membership";
 export default function Membership({
   founding = false,
-  join = false,
 }: {
   founding?: boolean;
-  join?: boolean;
 }) {
   const [params] = useSearchParams();
+  const requestedPlan = params.get("plan");
   const [plan, setPlan] = useState(
-    founding ? "founding" : params.get("plan") || "member",
+    founding
+      ? "founding"
+      : isMembershipPlan(requestedPlan)
+        ? requestedPlan
+        : "member",
   );
   const [annual, setAnnual] = useState(false);
-  const [currency, setCurrency] = useState<"USD" | "BWP" | "ZAR">("USD");
-  const prices = {
-    USD: { monthly: 30, annual: 300, founding: 370, symbol: "$" },
-    BWP: { monthly: 450, annual: 4500, founding: 5000, symbol: "P" },
-    ZAR: { monthly: 550, annual: 5500, founding: 6800, symbol: "R" },
-  };
-  const price = prices[currency];
+  const [currency, setCurrency] = useState<MembershipCurrency>("USD");
+  const price = membershipPrices[currency];
   return (
     <>
       <PageIntro
-        eyebrow={
-          join
-            ? "BEGIN YOUR SHE.AI JOURNEY"
-            : founding
-              ? "THE FOUNDING CHAPTER"
-              : "SHE.AI MEMBERSHIP"
-        }
+        eyebrow={founding ? "THE FOUNDING CHAPTER" : "SHE.AI MEMBERSHIP"}
         title={
           founding
             ? "Be part of the beginning."
-            : join
-              ? "Explore SHE.AI membership."
-              : "Learning, community and participation."
+            : "Learning, community and participation."
         }
         description={
           founding
@@ -148,17 +142,11 @@ export default function Membership({
               {currency} / {annual ? "year" : "month"}
             </small>
           </div>
-          <button
-            className="button"
-            onClick={() => {
-              setPlan("member");
-              document
-                .getElementById("membership-interest")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+          <ButtonLink
+            to={`/join?plan=member&currency=${currency}&billing=${annual ? "annual" : "monthly"}`}
           >
-            Select membership
-          </button>
+            Continue with membership
+          </ButtonLink>
         </div>
         <div className={`plan-row ${plan === "founding" ? "selected" : ""}`}>
           <label className="plan-name">
@@ -183,17 +171,12 @@ export default function Membership({
             {price.founding.toLocaleString("en-US")}
             <small>{currency} / year</small>
           </div>
-          <button
-            className="button secondary"
-            onClick={() => {
-              setPlan("founding");
-              document
-                .getElementById("membership-interest")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+          <ButtonLink
+            secondary
+            to={`/join?plan=founding&currency=${currency}&billing=annual`}
           >
-            Select founding
-          </button>
+            Continue with founding
+          </ButtonLink>
         </div>
         <div className="sponsored-row">
           <div>
@@ -203,17 +186,9 @@ export default function Membership({
               funded as partner places open.
             </p>
           </div>
-          <button
-            className="text-link"
-            onClick={() => {
-              setPlan("sponsored");
-              document
-                .getElementById("membership-interest")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
+          <Link className="text-link" to="/join?plan=sponsored">
             Explore sponsored membership
-          </button>
+          </Link>
         </div>
         <p className="form-notice">
           Published prices from the existing academy. Benefits depend on future
@@ -282,31 +257,29 @@ export default function Membership({
           </div>
         </div>
       </section>
-      <section id="membership-interest" className="wrap section two-col">
-        <div>
-          <p className="eyebrow">YOUR SELECTED INTEREST</p>
-          <h2>
-            {plan === "founding"
-              ? "Founding membership."
-              : plan === "sponsored"
-                ? "Sponsored membership."
-                : "SHE.AI membership."}
-          </h2>
-          <p>
-            This is the first step in exploring your interest. Your selection
-            does not reserve a place or create an account.
-          </p>
-          <TextLink to="/contact">Speak to the team directly</TextLink>
-          {!founding && (
-            <TextLink to="/membership/founding">
-              Learn about the founding chapter
-            </TextLink>
-          )}
+      <section className="membership-next section">
+        <div className="wrap two-col">
+          <div>
+            <p className="eyebrow">A DISTINCT NEXT STEP</p>
+            <h2>
+              Compare here.
+              <br />
+              <em>Continue when ready.</em>
+            </h2>
+          </div>
+          <div>
+            <p>
+              Membership is the decision-making experience. Join SHE.AI carries
+              your selected option into a concise participation summary and a
+              verified contact action—never a simulated checkout.
+            </p>
+            <ButtonLink
+              to={`/join?plan=${plan}&currency=${currency}&billing=${annual ? "annual" : "monthly"}`}
+            >
+              Continue with this selection
+            </ButtonLink>
+          </div>
         </div>
-        <InterestForm
-          key={plan}
-          kind={`${plan === "founding" ? "Founding" : plan === "sponsored" ? "Sponsored" : "SHE.AI"} membership interest`}
-        />
       </section>
       <section className="wrap section two-col">
         <div>

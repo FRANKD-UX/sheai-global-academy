@@ -42,6 +42,7 @@ export const primaryRoutes = [
   "/membership",
   "/membership/founding",
   "/join",
+  "/launch",
   "/sign-in",
   "/shop",
   "/contact",

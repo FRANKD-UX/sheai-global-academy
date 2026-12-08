@@ -14,6 +14,7 @@ import {
   cover,
 } from "../data/content";
 import { TextLink, ButtonLink, Closing, Reveal } from "../components/UI";
+import { availability } from "../data/availability";
 export function JourneyFinder() {
   const [selected, setSelected] = useState(0);
   return (
@@ -241,6 +242,8 @@ export default function Home() {
         <img
           className="hero-image"
           src={asset("/images/hero.webp")}
+          srcSet={`${asset("/images/hero-768.webp")} 768w, ${asset("/images/hero.webp")} 1536w`}
+          sizes="100vw"
           alt="Conceptual portrait of an African woman looking confidently towards the future"
           width="1536"
           height="1024"
@@ -317,6 +320,25 @@ export default function Home() {
             <br />
             <Link to="/passport">Discover the Passport </Link>
           </p>
+        </div>
+      </section>
+      <section className="home-launch">
+        <div className="wrap home-launch-grid">
+          <div>
+            <p className="eyebrow">WHAT IS HERE · WHAT COMES NEXT</p>
+            <h2>
+              Explore today.
+              <br />
+              <em>See what is taking shape.</em>
+            </h2>
+          </div>
+          <div>
+            <p>
+              {availability.discovery.description} Book One is in editorial; the
+              Passport and workshop ecosystem remain in development.
+            </p>
+            <TextLink to="/launch">View the launch overview</TextLink>
+          </div>
         </div>
       </section>
       <section className="publishing dark section">

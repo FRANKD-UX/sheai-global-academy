@@ -12,6 +12,12 @@ import {
 } from "../data/content";
 import { TextLink, FAQ, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
+import {
+  contact,
+  enquiryTopicFor,
+  enquiryMessages,
+  whatsappUrl,
+} from "../data/contact";
 export function SearchPage() {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") || "";
@@ -135,6 +141,7 @@ export function SearchPage() {
 export function Contact() {
   const [params, setParams] = useSearchParams();
   const interest = params.get("interest") || "General enquiry";
+  const topic = enquiryTopicFor(interest);
   return (
     <>
       <PageIntro
@@ -151,12 +158,12 @@ export function Contact() {
             <em>Let’s talk.</em>
           </h2>
           <a
-            href="https://wa.me/26778594449"
+            href={whatsappUrl(topic)}
             className="contact-number"
             target="_blank"
             rel="noreferrer"
           >
-            +267 78594449
+            {contact.whatsappDisplay}
           </a>
           <p>
             Connect directly with the SHE.AI team on WhatsApp. Explore
@@ -164,9 +171,17 @@ export function Contact() {
             organisation.
           </p>
           <p className="caption">
-            The form is a local preview. To send an actual enquiry, use the
-            WhatsApp link.
+            Prepared message: “{enquiryMessages[topic]}” You can review it in
+            your own WhatsApp application before choosing to send.
           </p>
+          <a
+            className="button"
+            href={whatsappUrl(topic)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Continue with this enquiry
+          </a>
         </div>
         <div>
           <label htmlFor="interest-type">I would like to explore</label>

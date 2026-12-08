@@ -56,3 +56,19 @@ The automated suite covers public rendering, catalogue details, navigation, filt
 `src/data/metadata.ts` is the typed source for ten sharing identities and route-specific metadata. The existing route effect updates canonical, description, Open Graph and Twitter fields; prerendering preserves them in every static HTML document. `scripts/sharing-html.mjs` audits all 182 routes plus 404 for canonical/OG/Twitter consistency and local 1200×630 sharing asset dimensions/size. It runs after the unchanged production HTML URL guard. The route inventory and GitHub Pages base remain unchanged.
 
 `npm run assets:brand` regenerates committed social/favicon assets using local typography and existing imagery. It is a design-time command, not a runtime dependency or normal build requirement. `scripts/phase3-visual-qa.mjs` captures desktop/mobile evidence; `scripts/phase3-performance.mjs` records a three-run throttled CDP lab measurement. Neither is shipped in the browser bundle.
+
+## Phase 3.1 customer-experience boundaries
+
+`data/availability.ts`, `data/contact.ts` and `data/membership.ts` are the typed
+sources for launch status, verified contact actions and membership selection.
+`services/kitso.ts` contains deterministic guide logic behind a presentation
+boundary; `KitsoGuide` is lazy-loaded and can later consume another provider
+without changing the dialog contract. `LearningPreview` accepts verified
+outlines, authorised extracts or an explicit unavailable state. `Launch` and
+`Join` are dedicated lazy routes. No server, persistence, authentication,
+payment, generative AI or content-management dependency was introduced.
+
+`INDEXING_MODE=preview` adds noindex output for review builds; the default
+`public` mode preserves the current indexing behaviour. `SITE_URL` and
+`BASE_PATH` remain the origin/base controls for GitHub Pages and a future
+root-hosted official domain.

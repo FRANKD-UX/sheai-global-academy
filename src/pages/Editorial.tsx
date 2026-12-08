@@ -5,6 +5,7 @@ import { TextLink, Closing, PageIntro, Reveal } from "../components/UI";
 import { InterestForm, StoryForm } from "../components/Forms";
 import { Ecosystem } from "../components/Ecosystem";
 import NotFound from "./NotFound";
+import { enquiryTopicFor, whatsappUrl } from "../data/contact";
 export default function Editorial() {
   const { pathname: rawPathname } = useLocation();
   const pathname = rawPathname.replace(/\/+$/, "") || "/";
@@ -199,7 +200,7 @@ export default function Editorial() {
               </p>
               <a
                 className="text-link"
-                href="https://wa.me/26778594449"
+                href={whatsappUrl(enquiryTopicFor(p.form))}
                 target="_blank"
                 rel="noreferrer"
               >

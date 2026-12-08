@@ -4,6 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 const siteUrl = (
   process.env.SITE_URL || "https://sheaiglobalacademy.netlify.app"
 ).replace(/\/$/, "");
+const indexingMode =
+  process.env.INDEXING_MODE === "preview" ? "preview" : "public";
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
   define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl) },
@@ -13,12 +15,18 @@ export default defineConfig({
     {
       name: "deployment-metadata",
       transformIndexHtml(html) {
-        return html
+        const transformed = html
           .replaceAll("https://sheaiglobalacademy.netlify.app/", `${siteUrl}/`)
           .replace(
             'content="/images/social/home.jpg"',
             `content="${siteUrl}/images/social/home.jpg"`,
           );
+        return indexingMode === "preview"
+          ? transformed.replace(
+              "</head>",
+              '    <meta name="robots" content="noindex, nofollow" />\n  </head>',
+            )
+          : transformed;
       },
     },
   ],

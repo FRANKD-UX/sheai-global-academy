@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUp, ChevronDown, Menu, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -11,6 +11,9 @@ import {
   levelPath,
 } from "../data/content";
 import { InterestForm } from "./Forms";
+import { contact, whatsappUrl } from "../data/contact";
+
+const KitsoGuide = lazy(() => import("./KitsoGuide"));
 export function Logo() {
   return (
     <Link className="brand" to="/">
@@ -30,15 +33,18 @@ export default function Layout() {
   const [menu, setMenu] = useState<string | null>(null),
     [mobile, setMobile] = useState(false),
     [announcement, setAnnouncement] = useState(true),
-    [newsletter, setNewsletter] = useState(false);
+    [newsletter, setNewsletter] = useState(false),
+    [kitso, setKitso] = useState(false);
   const location = useLocation(),
     navigate = useNavigate();
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const newsletterButton = useRef<HTMLButtonElement>(null);
+  const kitsoButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     setMenu(null);
     setMobile(false);
+    setKitso(false);
     const hash = location.hash.slice(1);
     if (location.pathname === "/" && hash) {
       if (legacy[hash]) {
@@ -138,9 +144,13 @@ export default function Layout() {
             >
               <Search size={18} />
             </Link>
-            <Link className="sign-in" to="/sign-in">
-              Sign in
-            </Link>
+            <button
+              ref={kitsoButton}
+              className="kitso-trigger"
+              onClick={() => setKitso(true)}
+            >
+              Ask Kitso
+            </button>
             <Link className="button header-join" to="/join">
               Join SHE.AI
             </Link>
@@ -219,7 +229,15 @@ export default function Layout() {
               ))}
             </details>
           ))}
-          <Link to="/sign-in">Sign in</Link>
+          <button
+            className="mobile-kitso"
+            onClick={() => {
+              setMobile(false);
+              setKitso(true);
+            }}
+          >
+            Ask Kitso
+          </button>
           <Link className="button" to="/join">
             Join SHE.AI
           </Link>
@@ -270,6 +288,8 @@ export default function Layout() {
             <Link to="/about/institute">The Institute</Link>
             <Link to="/membership">Membership options</Link>
             <Link to="/membership/founding">Founding membership</Link>
+            <Link to="/launch">What is launching</Link>
+            <Link to="/sign-in">Future member access</Link>
           </nav>
           <div className="footer-middle">
             <div>
@@ -284,12 +304,8 @@ export default function Layout() {
             </div>
             <div>
               <Link to="/contact">Talk to SHE.AI </Link>
-              <a
-                href="https://wa.me/26778594449"
-                target="_blank"
-                rel="noreferrer"
-              >
-                WhatsApp · +267 78594449
+              <a href={whatsappUrl()} target="_blank" rel="noreferrer">
+                WhatsApp · {contact.whatsappDisplay}
               </a>
               <Link to="/shop">The SHE.AI Shop </Link>
             </div>
@@ -345,6 +361,16 @@ export default function Layout() {
         </h2>
         {newsletter && <InterestForm kind="Newsletter" compact />}
       </dialog>
+      {kitso && (
+        <Suspense fallback={null}>
+          <KitsoGuide
+            onClose={() => {
+              setKitso(false);
+              window.setTimeout(() => kitsoButton.current?.focus());
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

@@ -1,0 +1,187 @@
+{
+  "origin": "https://phase31.local",
+  "method": "Chrome CDP lab: three fresh 390×844 contexts per route, cache disabled, CPU 4× slowdown, 1.6Mbps down/750Kbps up/150ms latency; metrics collected through network idle plus three seconds. These are local lab observations, not field Core Web Vitals or Lighthouse scores.",
+  "historicalComparison": "The equivalent Phase 3 homepage median was LCP 3,260ms, FCP 1,372ms, observed CLS 0.00025 and long-task blocking 174ms.",
+  "results": [
+    {
+      "name": "home",
+      "path": "/",
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 1288,
+          "cls": 0,
+          "longTaskBlocking": 666,
+          "fcp": 1184,
+          "ttfb": 13.699999999720603,
+          "transferredBytes": 1321706,
+          "requests": 12
+        },
+        {
+          "run": 2,
+          "lcp": 1292,
+          "cls": 0,
+          "longTaskBlocking": 698,
+          "fcp": 1180,
+          "ttfb": 8.399999999906868,
+          "transferredBytes": 1321706,
+          "requests": 12
+        },
+        {
+          "run": 3,
+          "lcp": 1140,
+          "cls": 0,
+          "longTaskBlocking": 602,
+          "fcp": 1048,
+          "ttfb": 6.600000000093132,
+          "transferredBytes": 1321706,
+          "requests": 12
+        }
+      ]
+    },
+    {
+      "name": "passport",
+      "path": "/passport",
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 1224,
+          "cls": 0,
+          "longTaskBlocking": 419,
+          "fcp": 656,
+          "ttfb": 7.099999999627471,
+          "transferredBytes": 1306495,
+          "requests": 12
+        },
+        {
+          "run": 2,
+          "lcp": 1204,
+          "cls": 0,
+          "longTaskBlocking": 401,
+          "fcp": 644,
+          "ttfb": 4.600000000093132,
+          "transferredBytes": 1306495,
+          "requests": 12
+        },
+        {
+          "run": 3,
+          "lcp": 1264,
+          "cls": 0,
+          "longTaskBlocking": 444,
+          "fcp": 668,
+          "ttfb": 8.100000000093132,
+          "transferredBytes": 1306495,
+          "requests": 12
+        }
+      ]
+    },
+    {
+      "name": "books",
+      "path": "/learn/books",
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 2008,
+          "cls": 0.05191868207433369,
+          "longTaskBlocking": 405,
+          "fcp": 660,
+          "ttfb": 6.199999999720603,
+          "transferredBytes": 1402810,
+          "requests": 16
+        },
+        {
+          "run": 2,
+          "lcp": 1820,
+          "cls": 0.05191868207433369,
+          "longTaskBlocking": 397,
+          "fcp": 660,
+          "ttfb": 5.600000000093132,
+          "transferredBytes": 1402810,
+          "requests": 16
+        },
+        {
+          "run": 3,
+          "lcp": 1824,
+          "cls": 0.05191868207433369,
+          "longTaskBlocking": 413,
+          "fcp": 664,
+          "ttfb": 7.899999999906868,
+          "transferredBytes": 1402810,
+          "requests": 16
+        }
+      ]
+    },
+    {
+      "name": "membership",
+      "path": "/membership",
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 1132,
+          "cls": 0,
+          "longTaskBlocking": 443,
+          "fcp": 684,
+          "ttfb": 5.199999999720603,
+          "transferredBytes": 1305230,
+          "requests": 13
+        },
+        {
+          "run": 2,
+          "lcp": 1064,
+          "cls": 0,
+          "longTaskBlocking": 426,
+          "fcp": 640,
+          "ttfb": 5,
+          "transferredBytes": 1305230,
+          "requests": 13
+        },
+        {
+          "run": 3,
+          "lcp": 1012,
+          "cls": 0,
+          "longTaskBlocking": 382,
+          "fcp": 588,
+          "ttfb": 4.7999999998137355,
+          "transferredBytes": 1305230,
+          "requests": 13
+        }
+      ]
+    },
+    {
+      "name": "institutions",
+      "path": "/institutions",
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 1256,
+          "cls": 0,
+          "longTaskBlocking": 524,
+          "fcp": 768,
+          "ttfb": 10.299999999813735,
+          "transferredBytes": 1470578,
+          "requests": 14
+        },
+        {
+          "run": 2,
+          "lcp": 1136,
+          "cls": 0,
+          "longTaskBlocking": 469,
+          "fcp": 680,
+          "ttfb": 4.2999999998137355,
+          "transferredBytes": 1470578,
+          "requests": 14
+        },
+        {
+          "run": 3,
+          "lcp": 1256,
+          "cls": 0,
+          "longTaskBlocking": 473,
+          "fcp": 672,
+          "ttfb": 5.399999999906868,
+          "transferredBytes": 1470578,
+          "requests": 14
+        }
+      ]
+    }
+  ]
+}

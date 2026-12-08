@@ -24,6 +24,7 @@ import {
 import { InterestForm } from "../components/Forms";
 import { useSaved } from "../hooks/useSaved";
 import NotFound from "./NotFound";
+import { LearningPreview } from "../components/LearningPreview";
 export default function Catalogue({
   kind,
 }: {
@@ -397,6 +398,22 @@ export function BookDetail() {
           </div>
         </div>
       </section>
+      <LearningPreview
+        content={{
+          eyebrow: `BOOK ${b.w.toUpperCase()} · LEARNING PREVIEW`,
+          title:
+            b.n === 1
+              ? "A verified outline, ready to explore."
+              : "A preview awaiting authorised content.",
+          introduction:
+            b.n === 1
+              ? "The public chapter questions show the learning direction without reproducing or inventing manuscript text."
+              : "This verified title and chapter outline establish the intended direction. No authorised manuscript extract or lesson is available.",
+          objectives: b.ch.slice(0, 3).map(([title]) => title),
+          reflection: b.n === 1 ? b.ch[0]?.[1] : undefined,
+          availability: b.n === 1 ? "outline" : "unavailable",
+        }}
+      />
       <section id="release-interest" className="wrap section two-col">
         <div>
           <p className="eyebrow">FOLLOW THE COLLECTION</p>
