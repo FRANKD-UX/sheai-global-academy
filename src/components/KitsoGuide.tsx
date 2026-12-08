@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, X } from "lucide-react";
+import { SendHorizontal, X } from "lucide-react";
 import { IconButton } from "./UI";
 import {
   findKitsoResponse,
@@ -27,7 +27,7 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
   return (
     <dialog
       ref={dialog}
-      className="kitso-dialog"
+      className="kitso-dialog kitso-chat"
       aria-labelledby="kitso-title"
       onCancel={(event) => {
         event.preventDefault();
@@ -35,21 +35,96 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
       }}
       onClose={onClose}
     >
-      <div className="kitso-heading">
-        <div>
-          <p className="kitso-kicker">Your SHE.AI AI guide</p>
-          <h2 id="kitso-title">Ask Kitso.</h2>
-          <p>
-            Kitso means knowledge in Setswana. Explore verified Academy
-            information and find your next page.
-          </p>
+      <header className="kitso-chat-header">
+        <div className="kitso-chat-identity">
+          <span className="kitso-avatar" aria-hidden="true">
+            K
+          </span>
+          <div>
+            <h2 id="kitso-title">Ask Kitso</h2>
+            <p>
+              <span aria-hidden="true" />
+              SHE.AI AI guide
+            </p>
+          </div>
         </div>
         <IconButton aria-label="Close Ask Kitso" onClick={onClose}>
-          <X />
+          <X size={19} />
         </IconButton>
+      </header>
+
+      <div className="kitso-chat-body">
+        <div className="kitso-message">
+          <span className="kitso-speaker">Kitso</span>
+          <p>
+            Dumela. I can help you explore the Academy, its books, membership
+            and pathways. What would you like to know?
+          </p>
+        </div>
+
+        {searched ? (
+          <section className="kitso-response" aria-live="polite">
+            <div className="kitso-message">
+              <span className="kitso-speaker">Kitso</span>
+              {response ? (
+                <>
+                  <h3>{response.question}</h3>
+                  <p>{response.answer}</p>
+                  <div className="kitso-links">
+                    {response.links.map((link) => (
+                      <Link key={link.to} className="text-link" to={link.to}>
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h3>I do not have that answer in these rooms yet.</h3>
+                  <p>
+                    Try one of the suggestions below or contact the SHE.AI team.
+                    Kitso will not invent an answer.
+                  </p>
+                  <Link className="text-link" to="/contact">
+                    Contact SHE.AI
+                  </Link>
+                </>
+              )}
+            </div>
+            {response?.followUps && (
+              <div className="kitso-followups">
+                <span>Continue exploring</span>
+                <div>
+                  {response.followUps.map((question) => (
+                    <button key={question} onClick={() => choose(question)}>
+                      {question}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        ) : (
+          <div className="kitso-suggestions">
+            <span>Suggested questions</span>
+            <div className="kitso-topics">
+              {kitsoTopics.slice(0, 4).map((topic) => (
+                <button key={topic.id} onClick={() => choose(topic.question)}>
+                  {topic.question}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <p className="kitso-disclosure">
+          Answers come from approved Academy information. Kitso will tell you
+          when something is not yet known.
+        </p>
       </div>
+
       <form
-        className="kitso-search"
+        className="kitso-composer"
         role="search"
         onSubmit={(event) => {
           event.preventDefault();
@@ -57,76 +132,24 @@ export default function KitsoGuide({ onClose }: { onClose: () => void }) {
           setSearched(true);
         }}
       >
-        <label htmlFor="kitso-question">What would you like to know?</label>
-        <div>
-          <input
-            id="kitso-question"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="A book, pathway, membership or next step…"
-          />
-          <button className="button" type="submit">
-            Find an answer
-            <Search size={16} aria-hidden="true" />
-          </button>
-        </div>
+        <label className="sr-only" htmlFor="kitso-question">
+          What would you like to know?
+        </label>
+        <input
+          id="kitso-question"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Ask Kitso a question…"
+        />
+        <button
+          className="kitso-send"
+          type="submit"
+          aria-label="Find an answer"
+          disabled={!query.trim()}
+        >
+          <SendHorizontal size={18} aria-hidden="true" />
+        </button>
       </form>
-      {searched ? (
-        <section className="kitso-response" aria-live="polite">
-          {response ? (
-            <>
-              <p className="kitso-kicker">From the Academy</p>
-              <h3>{response.question}</h3>
-              <p>{response.answer}</p>
-              <div className="kitso-links">
-                {response.links.map((link) => (
-                  <Link key={link.to} className="text-link" to={link.to}>
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-              {response.followUps && (
-                <div className="kitso-followups">
-                  <strong>Continue exploring</strong>
-                  {response.followUps.map((question) => (
-                    <button
-                      key={question}
-                      className="text-link"
-                      onClick={() => choose(question)}
-                    >
-                      {question}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              <p className="kitso-kicker">A question for the team</p>
-              <h3>I do not have that answer in these rooms yet.</h3>
-              <p>
-                Try a topic below or contact the SHE.AI team through the
-                verified channel. Kitso will not invent an answer.
-              </p>
-              <Link className="text-link" to="/contact">
-                Contact SHE.AI
-              </Link>
-            </>
-          )}
-        </section>
-      ) : (
-        <div className="kitso-topics">
-          {kitsoTopics.slice(0, 8).map((topic) => (
-            <button key={topic.id} onClick={() => choose(topic.question)}>
-              {topic.question}
-            </button>
-          ))}
-        </div>
-      )}
-      <p className="kitso-disclosure">
-        Kitso answers from the Academy’s approved knowledge. Generative AI
-        responses are not connected yet, so Kitso will not invent an answer.
-      </p>
     </dialog>
   );
 }

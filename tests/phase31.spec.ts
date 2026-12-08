@@ -6,7 +6,7 @@ test("Kitso opens, answers verified topics and handles unknown questions", async
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Ask Kitso", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "Ask Kitso." });
+  const dialog = page.getByRole("dialog", { name: "Ask Kitso" });
   await expect(dialog).toBeVisible();
   await dialog
     .getByRole("button", {
@@ -30,6 +30,23 @@ test("Kitso opens, answers verified topics and handles unknown questions", async
   await expect(
     page.getByRole("button", { name: "Ask Kitso", exact: true }),
   ).toBeFocused();
+});
+
+test("Kitso remains a compact chat panel on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ask Kitso" }).click();
+  const dialog = page.getByRole("dialog", { name: "Ask Kitso" });
+  const bounds = await dialog.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.y).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(375);
+  expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(844);
+  await expect(dialog.getByPlaceholder("Ask Kitso a question…")).toBeVisible();
+  await expect(
+    dialog.getByText("Suggested questions", { exact: true }),
+  ).toBeVisible();
 });
 
 test("membership selection transfers into the focused Join experience", async ({

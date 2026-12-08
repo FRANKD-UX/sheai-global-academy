@@ -570,3 +570,231 @@ body .eyebrow {
     justify-content: start;
   }
 }
+
+/* Kitso's open state is intentionally conversational rather than page-like. */
+.kitso-dialog.kitso-chat {
+  width: min(410px, calc(100% - 32px));
+  height: min(620px, calc(100svh - 132px));
+  max-height: none;
+  background: #f3efe8;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.kitso-chat::backdrop {
+  background: rgba(32, 26, 52, 0.2);
+}
+
+.kitso-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  padding: 14px 16px 14px 18px;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.kitso-chat-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kitso-avatar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--ink);
+  background: #d9ac65;
+  border-radius: 50%;
+  font: 600 23px/1 var(--serif);
+}
+
+.kitso-chat-identity h2 {
+  color: var(--paper);
+  font: 600 16px/1.2 var(--font-sans);
+}
+
+.kitso-chat-identity p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: #cfc7d3;
+  font-size: 10px;
+}
+
+.kitso-chat-identity p span {
+  width: 6px;
+  height: 6px;
+  background: #8fb778;
+  border-radius: 50%;
+}
+
+.kitso-chat-header .icon-button {
+  color: #e5dfe8;
+}
+
+.kitso-chat-body {
+  height: calc(100% - 146px);
+  padding: 20px 18px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kitso-message {
+  max-width: 92%;
+  padding: 14px 16px 15px;
+  background: #fffdf9;
+  border-radius: 5px 16px 16px 16px;
+  box-shadow: 0 5px 18px #3d30420b;
+}
+
+.kitso-speaker {
+  display: block;
+  margin-bottom: 6px;
+  color: #80572d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.kitso-message p {
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.kitso-message h3 {
+  margin-bottom: 8px;
+  font: 500 19px/1.25 var(--serif);
+}
+
+.kitso-chat .kitso-response {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.kitso-chat .kitso-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+
+.kitso-chat .kitso-links .text-link {
+  font-size: 11px;
+}
+
+.kitso-suggestions,
+.kitso-chat .kitso-followups {
+  margin-top: 20px;
+  padding: 0;
+}
+
+.kitso-suggestions > span,
+.kitso-chat .kitso-followups > span {
+  display: block;
+  width: auto;
+  margin: 0 0 9px 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kitso-chat .kitso-topics,
+.kitso-chat .kitso-followups > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+}
+
+.kitso-chat .kitso-topics button,
+.kitso-chat .kitso-followups button {
+  min-height: 0;
+  padding: 9px 12px;
+  color: #4e3d58;
+  background: #fffdf9;
+  border: 1px solid #d9ced8;
+  border-radius: 18px;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.kitso-chat .kitso-topics button:hover,
+.kitso-chat .kitso-followups button:hover {
+  color: var(--paper);
+  background: #57378c;
+  border-color: #57378c;
+}
+
+.kitso-chat .kitso-disclosure {
+  margin: 22px 4px 0;
+  padding: 0;
+  color: #756c76;
+  background: transparent;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.kitso-composer {
+  display: grid;
+  grid-template-columns: 1fr 42px;
+  gap: 9px;
+  height: 68px;
+  padding: 11px 12px;
+  background: #fffdf9;
+  border-top: 1px solid #e2d9df;
+}
+
+.kitso-composer input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 15px;
+  background: #f3efe8;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  font-size: 12px;
+}
+
+.kitso-composer input:focus {
+  border-color: #8b719a;
+  outline: 0;
+}
+
+.kitso-send {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #f1dda4;
+  background: var(--ink);
+  border: 0;
+  border-radius: 50%;
+}
+
+.kitso-send:disabled {
+  color: #918694;
+  background: #ded7dd;
+  cursor: default;
+}
+
+.kitso-send:not(:disabled):hover {
+  background: #57378c;
+}
+
+@media (max-width: 650px) {
+  .kitso-dialog.kitso-chat {
+    inset: auto 8px 8px;
+    width: calc(100% - 16px);
+    height: min(650px, calc(100svh - 24px));
+    border-radius: 18px;
+  }
+
+  .kitso-chat-body {
+    padding-inline: 14px;
+  }
+}
