@@ -157,9 +157,11 @@ try {
     .click();
   assert.match(page.url(), /\/learn\/pathways\/ai-innovation/);
   await page.goto(origin + "/join/?plan=founding&currency=BWP");
-  assert.match(await page.locator(".join-price").innerText(), /P5,000 BWP/);
+  assert.match(await page.locator(".join-price").innerText(), /P5,000\s*BWP/);
   assert.match(
-    await page.locator(".join-next .button").getAttribute("href"),
+    await page
+      .getByRole("link", { name: "Ask about Founding Member", exact: true })
+      .getAttribute("href"),
     /wa.me\/26778594449/,
   );
   await page.goto(origin + "/launch/");
@@ -168,21 +170,18 @@ try {
     /In editorial/,
   );
   await page.goto(origin + "/");
-  await page.getByRole("button", { name: "Open navigation" }).click();
   await page
-    .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("button", { name: "Ask Kitso", exact: true })
+    .getByRole("button", { name: "AI guide Ask Kitso", exact: true })
     .click();
-  const guide = page.getByRole("dialog", { name: "Kitso", exact: true });
+  const guide = page.getByRole("dialog", { name: "Ask Kitso", exact: true });
   await guide
-    .getByRole("button", {
-      name: "What is the Entrepreneurship Passport?",
-      exact: true,
-    })
-    .click();
+    .getByRole("textbox", { name: "What would you like to know?" })
+    .fill("What is the Entrepreneurship Passport?");
+  await guide.getByRole("button", { name: "Find an answer" }).click();
+  await guide.locator(".kitso-response").waitFor();
   assert.match(
-    await guide.locator(".kitso-answer").innerText(),
-    /does not currently issue|no credential is issued/,
+    await guide.locator(".kitso-response").innerText(),
+    /issues no record or credential/,
   );
   await page.keyboard.press("Escape");
   assert.equal(await guide.count(), 0);
