@@ -31,6 +31,7 @@ describe("verified client journeys", () => {
     for (const t of guideTopics) {
       const a = topicAnswer(t.id);
       expect(a.text).toBe(t.answer);
+      expect(guidedDiscovery.answer(t.question).title).toBe(t.question);
       expect(a.links.length).toBeGreaterThan(0);
       for (const id of a.followUps)
         expect(guideTopics.some((t) => t.id === id)).toBe(true);
@@ -44,6 +45,14 @@ describe("verified client journeys", () => {
     expect(guidedDiscovery.answer("AI Leadership").title).toBe("AI Leadership");
     expect(guidedDiscovery.answer("Are workshops available?").text).toBe(
       availability.workshops.description,
+    );
+    expect(
+      guidedDiscovery.answer(
+        "Tell me about the SHE.AI Entrepreneurship Passport",
+      ).title,
+    ).toBe("What is the Entrepreneurship Passport?");
+    expect(guidedDiscovery.answer("What is the price of Book One?").title).toBe(
+      "Help me find a book.",
     );
     expect(guidedDiscovery.answer("quantum banana warranty").matched).toBe(
       false,

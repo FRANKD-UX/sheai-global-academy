@@ -33,6 +33,15 @@ test("Kitso offers optional keyboard-accessible guidance and honest search", asy
   );
   await dialog
     .getByLabel("What would you like to explore?")
+    .fill("Tell me about the SHE.AI Entrepreneurship Passport");
+  await dialog
+    .getByRole("button", { name: "Find guidance", exact: true })
+    .click();
+  await expect(dialog.locator(".kitso-answer h3")).toHaveText(
+    "What is the Entrepreneurship Passport?",
+  );
+  await dialog
+    .getByLabel("What would you like to explore?")
     .fill("quantum banana warranty");
   await dialog
     .getByRole("button", { name: "Find guidance", exact: true })

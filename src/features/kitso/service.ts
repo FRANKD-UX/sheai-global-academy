@@ -45,6 +45,8 @@ export const guidedDiscovery: GuideService = {
   answer(query) {
     const q = normalise(query).slice(0, 400);
     if (!q) return fallback;
+    const exactTopic = guideTopics.find((t) => normalise(t.question) === q);
+    if (exactTopic) return topicAnswer(exactTopic.id);
     const book = books.find((b) => q.includes(normalise(b.t)));
     if (book)
       return {
@@ -54,6 +56,7 @@ export const guidedDiscovery: GuideService = {
         followUps: ["book", "launch"],
         matched: true,
       };
+    if (/\bpassport\b/.test(q)) return topicAnswer("passport");
     const level = levels.find((l) => q.includes(normalise(l.t)));
     if (level)
       return {
@@ -71,10 +74,19 @@ export const guidedDiscovery: GuideService = {
           (score, k) =>
             score +
             (new RegExp(`\\b${normalise(k)}(?:s|ship)?\\b`).test(q)
-              ? t.id === "launch" &&
-                ["available", "when", "date", "next"].includes(k)
+              ? ["available", "when", "date", "next", "price", "cost"].includes(
+                  k,
+                )
                 ? 1
-                : k.length
+                : (
+                    {
+                      passport: 30,
+                      membership: 25,
+                      workshop: 24,
+                      book: 20,
+                      girls: 28,
+                    } as Record<string, number>
+                  )[k] || k.length
               : 0),
           0,
         ),
