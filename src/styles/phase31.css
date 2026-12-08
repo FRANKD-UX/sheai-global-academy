@@ -573,6 +573,8 @@ body .eyebrow {
 
 /* Kitso's open state is intentionally conversational rather than page-like. */
 .kitso-dialog.kitso-chat {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   width: min(410px, calc(100% - 32px));
   height: min(620px, calc(100svh - 132px));
   max-height: none;
@@ -638,7 +640,8 @@ body .eyebrow {
 }
 
 .kitso-chat-body {
-  height: calc(100% - 146px);
+  min-height: 0;
+  height: auto;
   padding: 20px 18px 14px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -743,20 +746,30 @@ body .eyebrow {
 .kitso-composer {
   display: grid;
   grid-template-columns: 1fr 42px;
+  align-items: center;
   gap: 9px;
+  width: 100%;
   height: 68px;
+  margin: 0;
   padding: 11px 12px;
   background: #fffdf9;
   border-top: 1px solid #e2d9df;
+  border-radius: 0 0 18px 18px;
+  box-sizing: border-box;
 }
 
 .kitso-composer input {
+  display: block;
+  width: 100%;
   min-width: 0;
+  max-width: none;
   height: 44px;
+  margin: 0;
   padding: 0 15px;
   background: #f3efe8;
   border: 1px solid transparent;
   border-radius: 24px;
+  box-sizing: border-box;
   font-size: 12px;
 }
 
@@ -769,7 +782,9 @@ body .eyebrow {
   display: grid;
   width: 42px;
   height: 42px;
+  margin: 0;
   place-items: center;
+  justify-self: end;
   color: #f1dda4;
   background: var(--ink);
   border: 0;

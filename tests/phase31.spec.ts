@@ -47,6 +47,26 @@ test("Kitso remains a compact chat panel on mobile", async ({ page }) => {
   await expect(
     dialog.getByText("Suggested questions", { exact: true }),
   ).toBeVisible();
+  const composer = await dialog.locator(".kitso-composer").boundingBox();
+  const input = await dialog
+    .getByPlaceholder("Ask Kitso a question…")
+    .boundingBox();
+  const send = await dialog
+    .getByRole("button", { name: "Find an answer" })
+    .boundingBox();
+  expect(composer).not.toBeNull();
+  expect(input).not.toBeNull();
+  expect(send).not.toBeNull();
+  expect(composer!.x).toBeGreaterThanOrEqual(bounds!.x);
+  expect(composer!.x + composer!.width).toBeLessThanOrEqual(
+    bounds!.x + bounds!.width,
+  );
+  expect(composer!.y + composer!.height).toBeLessThanOrEqual(
+    bounds!.y + bounds!.height,
+  );
+  expect(
+    Math.abs(input!.y + input!.height / 2 - (send!.y + send!.height / 2)),
+  ).toBeLessThan(2);
 });
 
 test("membership selection transfers into the focused Join experience", async ({
