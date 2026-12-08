@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Check, ArrowUpRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { faq, memberBenefits } from "../data/content";
-import { ArrowLink, FAQ, PageIntro } from "../components/UI";
+import { TextLink, FAQ, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
 export default function Membership({
   founding = false,
@@ -107,7 +107,7 @@ export default function Membership({
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            Select membership <ArrowUpRight size={16} />
+            Select membership
           </button>
         </div>
         <div className={`plan-row ${plan === "founding" ? "selected" : ""}`}>
@@ -142,7 +142,7 @@ export default function Membership({
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            Select founding <ArrowUpRight size={16} />
+            Select founding
           </button>
         </div>
         <div className="sponsored-row">
@@ -162,7 +162,7 @@ export default function Membership({
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            Explore sponsored membership ↗
+            Explore sponsored membership
           </button>
         </div>
         <p className="form-notice">
@@ -246,11 +246,11 @@ export default function Membership({
             This is the first step in exploring your interest. Your selection
             does not reserve a place or create an account.
           </p>
-          <ArrowLink to="/contact">Speak to the team directly</ArrowLink>
+          <TextLink to="/contact">Speak to the team directly</TextLink>
           {!founding && (
-            <ArrowLink to="/membership/founding">
+            <TextLink to="/membership/founding">
               Learn about the founding chapter
-            </ArrowLink>
+            </TextLink>
           )}
         </div>
         <InterestForm
@@ -266,7 +266,7 @@ export default function Membership({
             <br />
             <em>thoughtfully answered.</em>
           </h2>
-          <Link to="/faq">All questions ↗</Link>
+          <Link to="/faq">All questions </Link>
         </div>
         <FAQ items={faq} />
       </section>

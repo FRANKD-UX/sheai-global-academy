@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import { pages } from "./data/pages";
 import { books, levels, workshops, slugify } from "./data/content";
 import "./styles.css";
+import "./styles/actions.css";
 const Editorial = lazy(() => import("./pages/Editorial"));
 const Catalogue = lazy(() => import("./pages/Catalogue"));
 const BookDetail = lazy(() =>

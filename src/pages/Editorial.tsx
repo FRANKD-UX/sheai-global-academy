@@ -1,7 +1,7 @@
 import { asset } from "../lib/assets";
 import { useLocation } from "react-router-dom";
 import { pages } from "../data/pages";
-import { ArrowLink, Closing, PageIntro, Reveal } from "../components/UI";
+import { TextLink, Closing, PageIntro, Reveal } from "../components/UI";
 import { InterestForm, StoryForm } from "../components/Forms";
 import { PassportVisual } from "./Home";
 import NotFound from "./NotFound";
@@ -76,9 +76,9 @@ export default function Editorial() {
           ))}
           <div className="editorial-related">
             {p.links.map(([label, to]) => (
-              <ArrowLink to={to} key={to}>
+              <TextLink to={to} key={to}>
                 {label}
-              </ArrowLink>
+              </TextLink>
             ))}
           </div>
         </aside>
@@ -143,7 +143,7 @@ export default function Editorial() {
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp the SHE.AI team ↗
+                WhatsApp the SHE.AI team
               </a>
             </div>
             <InterestForm kind={p.form} />

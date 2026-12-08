@@ -1,7 +1,7 @@
 import { asset } from "../lib/assets";
 import { Link, useParams } from "react-router-dom";
 import { themes, books, bookPath } from "../data/content";
-import { ArrowLink, PageIntro } from "../components/UI";
+import { TextLink, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
 import NotFound from "./NotFound";
 const themeCopy = [
@@ -76,7 +76,7 @@ export default function HerVoices() {
               </span>
               <h3>{themeCopy[i][0]}</h3>
               <p>{themeCopy[i][1]}</p>
-              <span className="text-link">Explore the theme ↗</span>
+              <span className="text-link">Explore the theme </span>
             </Link>
           ))}
         </div>
@@ -98,12 +98,12 @@ export default function HerVoices() {
               without her consent, and she approves every word before
               publication.
             </p>
-            <ArrowLink light to="/contact?interest=Her%20Voices%20nomination">
+            <TextLink light to="/contact?interest=Her%20Voices%20nomination">
               Explore a nomination
-            </ArrowLink>
-            <ArrowLink light to="/community/her-story">
+            </TextLink>
+            <TextLink light to="/community/her-story">
               Reflect on your own story
-            </ArrowLink>
+            </TextLink>
           </div>
         </div>
       </section>
@@ -124,10 +124,8 @@ export function VoiceDetail() {
       <section className="wrap section article-layout">
         <aside>
           <p className="eyebrow">FROM THE BOOK’S THEMES</p>
-          <ArrowLink to={bookPath(books[0])}>
-            The Future Belongs to Her
-          </ArrowLink>
-          <ArrowLink to="/community/her-voices">All editorial themes</ArrowLink>
+          <TextLink to={bookPath(books[0])}>The Future Belongs to Her</TextLink>
+          <TextLink to="/community/her-voices">All editorial themes</TextLink>
         </aside>
         <article>
           <p className="article-lead">

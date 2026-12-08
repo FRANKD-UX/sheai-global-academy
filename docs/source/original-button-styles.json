@@ -1,0 +1,290 @@
+[
+  {
+    "text": "Bring it to your organisation",
+    "normal": {
+      "tag": "A",
+      "class": "btn b1",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "999px",
+        "backgroundColor": "rgb(106, 46, 251)",
+        "color": "rgb(255, 255, 255)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12.5px",
+        "fontWeight": "500",
+        "letterSpacing": "2.25px",
+        "padding": "12px 30px",
+        "minHeight": "50px",
+        "height": "50px",
+        "textAlign": "start",
+        "justifyContent": "center",
+        "gap": "10px",
+        "transition": "transform 0.2s, filter 0.2s, background 0.2s, color 0.2s",
+        "transform": "none",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "12px",
+        "flexWrap": "wrap"
+      }
+    },
+    "hover": {
+      "tag": "A",
+      "class": "btn b1",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "999px",
+        "backgroundColor": "rgb(61, 27, 146)",
+        "color": "rgb(255, 255, 255)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12.5px",
+        "fontWeight": "500",
+        "letterSpacing": "2.25px",
+        "padding": "12px 30px",
+        "minHeight": "50px",
+        "height": "50px",
+        "textAlign": "start",
+        "justifyContent": "center",
+        "gap": "10px",
+        "transition": "transform 0.2s, filter 0.2s, background 0.2s, color 0.2s",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)",
+        "outline": "rgb(255, 255, 255) none 3px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "12px",
+        "flexWrap": "wrap"
+      }
+    },
+    "focus": {
+      "tag": "A",
+      "class": "btn b1",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "999px",
+        "backgroundColor": "rgb(61, 27, 146)",
+        "color": "rgb(255, 255, 255)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12.5px",
+        "fontWeight": "500",
+        "letterSpacing": "2.25px",
+        "padding": "12px 30px",
+        "minHeight": "50px",
+        "height": "50px",
+        "textAlign": "start",
+        "justifyContent": "center",
+        "gap": "10px",
+        "transition": "transform 0.2s, filter 0.2s, background 0.2s, color 0.2s",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)",
+        "outline": "rgb(16, 16, 16) auto 1px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "12px",
+        "flexWrap": "wrap"
+      }
+    }
+  },
+  {
+    "text": "Join an open workshop",
+    "normal": {
+      "tag": "A",
+      "class": "btn b2",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "999px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(106, 46, 251)",
+        "border": "1px solid rgb(106, 46, 251)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12.5px",
+        "fontWeight": "500",
+        "letterSpacing": "2.25px",
+        "padding": "12px 30px",
+        "minHeight": "50px",
+        "height": "50px",
+        "textAlign": "start",
+        "justifyContent": "center",
+        "gap": "10px",
+        "transition": "transform 0.2s, filter 0.2s, background 0.2s, color 0.2s",
+        "transform": "none",
+        "outline": "rgb(106, 46, 251) none 3px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "12px",
+        "flexWrap": "wrap"
+      }
+    },
+    "hover": {
+      "tag": "A",
+      "class": "btn b2",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "999px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(106, 46, 251)",
+        "border": "1px solid rgb(106, 46, 251)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12.5px",
+        "fontWeight": "500",
+        "letterSpacing": "2.25px",
+        "padding": "12px 30px",
+        "minHeight": "50px",
+        "height": "50px",
+        "textAlign": "start",
+        "justifyContent": "center",
+        "gap": "10px",
+        "transition": "transform 0.2s, filter 0.2s, background 0.2s, color 0.2s",
+        "transform": "matrix(1, 0, 0, 1, 0, -1)",
+        "outline": "rgb(106, 46, 251) none 3px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "12px",
+        "flexWrap": "wrap"
+      }
+    },
+    "focus": {
+      "tag": "A",
+      "class": "btn b2",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "999px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(106, 46, 251)",
+        "border": "1px solid rgb(106, 46, 251)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12.5px",
+        "fontWeight": "500",
+        "letterSpacing": "2.25px",
+        "padding": "12px 30px",
+        "minHeight": "50px",
+        "height": "50px",
+        "textAlign": "start",
+        "justifyContent": "center",
+        "gap": "10px",
+        "transition": "transform 0.2s, filter 0.2s, background 0.2s, color 0.2s",
+        "transform": "matrix(1, 0, 0, 1, 0, -0.778669)",
+        "outline": "rgb(16, 16, 16) auto 1px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "12px",
+        "flexWrap": "wrap"
+      }
+    }
+  },
+  {
+    "text": "Enquire",
+    "normal": {
+      "tag": "A",
+      "class": "",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(106, 46, 251)",
+        "border": "0px none rgb(106, 46, 251)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "11px",
+        "fontWeight": "400",
+        "letterSpacing": "1.76px",
+        "padding": "0px",
+        "minHeight": "auto",
+        "height": "17.5938px",
+        "textAlign": "start",
+        "justifyContent": "normal",
+        "gap": "8px",
+        "transition": "all",
+        "transform": "none",
+        "outline": "rgb(106, 46, 251) none 3px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "6px",
+        "flexWrap": "nowrap"
+      }
+    },
+    "hover": {
+      "tag": "A",
+      "class": "",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(106, 46, 251)",
+        "border": "0px none rgb(106, 46, 251)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "11px",
+        "fontWeight": "400",
+        "letterSpacing": "1.76px",
+        "padding": "0px",
+        "minHeight": "auto",
+        "height": "17.5938px",
+        "textAlign": "start",
+        "justifyContent": "normal",
+        "gap": "8px",
+        "transition": "all",
+        "transform": "none",
+        "outline": "rgb(106, 46, 251) none 3px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "6px",
+        "flexWrap": "nowrap"
+      }
+    },
+    "focus": {
+      "tag": "A",
+      "class": "",
+      "href": "#take-part",
+      "css": {
+        "display": "flex",
+        "borderRadius": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(106, 46, 251)",
+        "border": "0px none rgb(106, 46, 251)",
+        "fontFamily": "Jost, \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "11px",
+        "fontWeight": "400",
+        "letterSpacing": "1.76px",
+        "padding": "0px",
+        "minHeight": "auto",
+        "height": "17.5938px",
+        "textAlign": "start",
+        "justifyContent": "normal",
+        "gap": "8px",
+        "transition": "all",
+        "transform": "none",
+        "outline": "rgb(16, 16, 16) auto 1px",
+        "boxShadow": "none"
+      },
+      "group": {
+        "display": "flex",
+        "gap": "6px",
+        "flexWrap": "nowrap"
+      }
+    }
+  }
+]

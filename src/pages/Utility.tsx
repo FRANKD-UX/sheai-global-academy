@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   books,
   bookPath,
@@ -10,7 +10,7 @@ import {
   faq,
   navigation,
 } from "../data/content";
-import { ArrowLink, FAQ, PageIntro } from "../components/UI";
+import { TextLink, FAQ, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
 export function SearchPage() {
   const [params, setParams] = useSearchParams();
@@ -91,7 +91,6 @@ export function SearchPage() {
                   <span className="eyebrow">{x.type}</span>
                   <h2>{x.title}</h2>
                   <p>{x.desc}</p>
-                  <ArrowUpRight size={22} />
                 </Link>
               ))}
             </div>
@@ -124,7 +123,7 @@ export function SearchPage() {
                 key={s}
                 onClick={() => setParams({ q: s })}
               >
-                {s} ↗
+                {s}
               </button>
             ))}
           </div>
@@ -157,7 +156,7 @@ export function Contact() {
             target="_blank"
             rel="noreferrer"
           >
-            +267 78594449 ↗
+            +267 78594449
           </a>
           <p>
             Connect directly with the SHE.AI team on WhatsApp. Explore
@@ -218,7 +217,7 @@ export function FAQPage() {
             <br />
             <em>belongs here.</em>
           </h2>
-          <ArrowLink to="/contact">Continue the conversation</ArrowLink>
+          <TextLink to="/contact">Continue the conversation</TextLink>
         </div>
         <FAQ items={faq} />
       </section>
@@ -244,7 +243,7 @@ export function SignIn() {
               <p>Explore a rules-based Future Map now.</p>
             </div>
             <Link to="/learn/future-map" aria-label="Explore Future Map">
-              ↗
+              Explore
             </Link>
           </div>
           <div className="member-preview-row">
@@ -254,7 +253,7 @@ export function SignIn() {
               <p>Save books locally as interests.</p>
             </div>
             <Link to="/learn/books" aria-label="Explore books">
-              ↗
+              Explore
             </Link>
           </div>
           <div className="member-preview-row">
@@ -264,7 +263,7 @@ export function SignIn() {
               <p>A future record of learning and contribution.</p>
             </div>
             <Link to="/passport" aria-label="Explore Passport">
-              ↗
+              Explore
             </Link>
           </div>
         </div>
@@ -279,8 +278,8 @@ export function SignIn() {
             this version. Explore membership interest or speak to the team about
             the launch.
           </p>
-          <ArrowLink to="/membership">Explore membership</ArrowLink>
-          <ArrowLink to="/contact">Ask about member access</ArrowLink>
+          <TextLink to="/membership">Explore membership</TextLink>
+          <TextLink to="/contact">Ask about member access</TextLink>
         </div>
       </section>
     </>
@@ -371,7 +370,7 @@ export function Shop() {
                     ?.scrollIntoView({ behavior: "smooth" });
                 }}
               >
-                Explore release interest <ArrowUpRight size={17} />
+                Explore release interest
               </button>
             </article>
           ))}
@@ -386,9 +385,9 @@ export function Shop() {
               No price or launch date has been confirmed. This form does not
               place an order.
             </p>
-            <ArrowLink to="/contact?interest=Group%20shop%20order">
+            <TextLink to="/contact?interest=Group%20shop%20order">
               Ask about a group order
-            </ArrowLink>
+            </TextLink>
           </div>
           <InterestForm
             key={selected}
@@ -511,7 +510,7 @@ export function Legal({
             </p>
           </>
         )}
-        <ArrowLink to="/contact">Contact SHE.AI</ArrowLink>
+        <TextLink to="/contact">Contact SHE.AI</TextLink>
       </section>
     </>
   );

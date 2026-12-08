@@ -37,7 +37,7 @@ Page gutters range from 22px on mobile to 100px on wide screens. Section spacing
 
 ## Component language
 
-Rectangular buttons, underlined directional links, numbered editorial rows, native disclosure accordions, book-cover shelves, open pricing rows and inset paper surfaces. Icons use Lucide with restrained outline weights. No generic trust badges, fictional statistics, testimonials or partner logos are present.
+Rounded primary and outlined secondary buttons from the original Workshops page, understated underlined text links, numbered editorial rows, native disclosure accordions, book-cover shelves, open pricing rows and inset paper surfaces. Icons use Lucide with restrained outline weights. No generic trust badges, fictional statistics, testimonials or partner logos are present.
 
 ## Image direction
 
@@ -52,3 +52,11 @@ Motion for React provides modest one-time editorial reveals. CSS handles small h
 ## Accessibility
 
 Skip link, semantic landmarks, one h1 per route, visible focus, native dialog focus containment, labelled inputs, inline validation, live status text and keyboard-operated audience tabs. Small accent text was darkened after axe contrast findings. No certification is claimed. Automated checks supplement rather than replace human assistive-technology review.
+
+## Targeted action refinement
+
+The original Workshops buttons were inspected in the browser, including computed default, hover and keyboard-focus styles. Their 999px radius, centred uppercase medium-weight labels, 50px minimum height, 12px × 30px padding and 12px grouping are restored. Manrope and the established violet remain; tracking is adapted from the original .18em to .12em. Compact header actions use 44px height, and mobile labels use 11px type with 24px horizontal padding. Secondary actions are outlined rather than a separate invented treatment.
+
+`src/styles/actions.css` owns the shared tokens and states; `ButtonLink`, `ActionButton`, `TextLink` and `IconButton` provide reusable semantics. Filters, tabs and selection controls retain their existing visual role. Default, hover, active, focus-visible, disabled, busy and selected states are supported. No fake asynchronous work is introduced.
+
+Decorative diagonal arrows and decorative forward arrows are removed from the executable frontend. Functional search, dropdown, accordion, close, save, back and scroll-to-top icons remain. The original source archive and previous screenshots remain unchanged as historical evidence. See `BUTTON-REFINEMENT.md` and `source/original-button-styles.json`.

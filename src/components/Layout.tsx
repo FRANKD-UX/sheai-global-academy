@@ -95,7 +95,6 @@ export default function Layout() {
         <div className="announcement">
           <Link to="/learn/books/the-future-belongs-to-her">
             A new chapter begins. Discover Book One, now in editorial{" "}
-            <span aria-hidden="true">↗</span>
           </Link>
           <button
             aria-label="Dismiss announcement"
@@ -141,8 +140,8 @@ export default function Layout() {
             <Link className="sign-in" to="/sign-in">
               Sign in
             </Link>
-            <Link className="header-join" to="/join">
-              Join SHE.AI <span aria-hidden="true">↗</span>
+            <Link className="button header-join" to="/join">
+              Join SHE.AI
             </Link>
             <button
               aria-label={mobile ? "Close navigation" : "Open navigation"}
@@ -181,7 +180,7 @@ export default function Layout() {
                             : "Rooted here. Reaching further."}
                 </h2>
                 <Link to={navigation.find((x) => x.label === menu)!.path}>
-                  Explore {menu.toLowerCase()} →
+                  Explore {menu.toLowerCase()}
                 </Link>
               </div>
               <div className="mega-links">
@@ -190,7 +189,6 @@ export default function Layout() {
                   .links.map(([label, to]) => (
                     <Link key={to} to={to}>
                       {label}
-                      <span aria-hidden="true">↗</span>
                     </Link>
                   ))}
               </div>
@@ -221,7 +219,7 @@ export default function Layout() {
           ))}
           <Link to="/sign-in">Sign in</Link>
           <Link className="button" to="/join">
-            Join SHE.AI →
+            Join SHE.AI
           </Link>
         </nav>
       )}
@@ -270,19 +268,19 @@ export default function Layout() {
                 className="newsletter-link"
                 onClick={() => setNewsletter(true)}
               >
-                A little intelligence in your inbox <span>↗</span>
+                A little intelligence in your inbox
               </button>
             </div>
             <div>
-              <Link to="/contact">Talk to SHE.AI ↗</Link>
+              <Link to="/contact">Talk to SHE.AI </Link>
               <a
                 href="https://wa.me/26778594449"
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp · +267 78594449 ↗
+                WhatsApp · +267 78594449
               </a>
-              <Link to="/shop">The SHE.AI Shop ↗</Link>
+              <Link to="/shop">The SHE.AI Shop </Link>
             </div>
           </div>
           <div className="footer-bottom">

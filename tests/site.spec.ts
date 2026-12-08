@@ -309,3 +309,73 @@ for (const route of [
       })),
     ).toEqual([]);
   });
+
+test("shared actions retain the original rounded button identity and keyboard states", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const primary = page.getByRole("link", {
+    name: "Explore your learning journey",
+    exact: true,
+  });
+  await expect(primary).toHaveCSS("border-radius", "999px");
+  await expect(primary).toHaveCSS("justify-content", "center");
+  await expect(primary).toHaveCSS("min-height", "50px");
+  const before = await primary.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  await primary.hover();
+  await expect
+    .poll(() => primary.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .not.toBe(before);
+  await primary.focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(primary).toBeFocused();
+  await expect(primary).toHaveCSS("outline-style", "solid");
+  await primary.click();
+  await expect(page).toHaveURL(/learn\/pathways/);
+  await page.goto("/learn/future-map");
+  await expect(
+    page.getByRole("button", { name: "Continue", exact: true }),
+  ).toBeDisabled();
+  await page.getByRole("radio", { name: "Starting out", exact: true }).check();
+  await expect(
+    page.getByRole("button", { name: "Continue", exact: true }),
+  ).toBeEnabled();
+});
+
+test("decorative diagonal arrows are absent from executable source and rendered controls", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  for (const file of fs
+    .readdirSync("src", { recursive: true })
+    .filter((file) => /\.(tsx?|css)$/.test(String(file)))) {
+    const contents = fs.readFileSync(`src/${file}`, "utf8");
+    expect(contents, String(file)).not.toMatch(
+      /ArrowUpRight|MoveUpRight|ExternalLink|\u2197|&#(?:8599|x2197);|\\2197/i,
+    );
+  }
+  for (const route of routes) {
+    await page.goto(route);
+    await expect(page.locator("body")).not.toContainText("\u2197");
+    await expect(
+      page.locator(
+        ".lucide-arrow-up-right,.lucide-move-up-right,.lucide-external-link",
+      ),
+    ).toHaveCount(0);
+    const purposes = await page
+      .locator("button,a.icon-button,a.catalogue-explore")
+      .evaluateAll((elements) =>
+        elements.map(
+          (element) =>
+            element.getAttribute("aria-label") || element.textContent?.trim(),
+        ),
+      );
+    expect(
+      purposes.every(Boolean),
+      `All controls on ${route} need an accessible purpose`,
+    ).toBe(true);
+  }
+});

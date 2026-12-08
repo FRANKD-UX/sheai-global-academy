@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Bookmark, Check } from "lucide-react";
+import { Bookmark, Check } from "lucide-react";
 import {
   books,
   levels,
@@ -12,7 +12,7 @@ import {
   themes,
 } from "../data/content";
 import {
-  ArrowLink,
+  TextLink,
   BookCard,
   Breadcrumb,
   ButtonLink,
@@ -123,9 +123,9 @@ export default function Catalogue({
             ))}
           </div>
         ) : (
-          <ArrowLink to="/learn/future-map">
+          <TextLink to="/learn/future-map">
             Let your Future Map guide you
-          </ArrowLink>
+          </TextLink>
         )}
       </PageIntro>
       <section className="wrap section catalogue">
@@ -263,7 +263,7 @@ export default function Catalogue({
                   )}
                 </button>
                 <Link
-                  className="icon-button"
+                  className="catalogue-explore"
                   aria-label={`Explore ${x.title}`}
                   to={
                     kind === "pathways"
@@ -271,7 +271,7 @@ export default function Catalogue({
                       : `/learn/workshops/${x.id}`
                   }
                 >
-                  <ArrowUpRight />
+                  Explore
                 </Link>
               </article>
             ))}
@@ -324,7 +324,7 @@ export function BookDetail() {
           </p>
           <div className="button-row">
             <a className="button" href="#release-interest">
-              Explore release interest <ArrowUpRight size={17} />
+              Explore release interest
             </a>
             <button
               className="button secondary"
@@ -337,7 +337,7 @@ export function BookDetail() {
               <Bookmark size={17} />
             </button>
           </div>
-          <ArrowLink to={levelPath(l)}>Explore {l.t}</ArrowLink>
+          <TextLink to={levelPath(l)}>Explore {l.t}</TextLink>
         </div>
       </section>
       <section className="chapter-section section">
@@ -354,9 +354,9 @@ export function BookDetail() {
               thirty-chapter format also includes ten applied chapters that
               build a capstone.
             </p>
-            <ArrowLink to="/learn/read-it-earn-it">
+            <TextLink to="/learn/read-it-earn-it">
               How reading becomes practice
-            </ArrowLink>
+            </TextLink>
           </div>
           <div className="chapter-list">
             {b.ch.map(([title, q], i) => (
@@ -390,7 +390,7 @@ export function BookDetail() {
       <section className="wrap section">
         <div className="section-heading">
           <h2>Continue exploring.</h2>
-          <ArrowLink to="/learn/books">The complete collection</ArrowLink>
+          <TextLink to="/learn/books">The complete collection</TextLink>
         </div>
         <div className="books-grid related-books">
           {books
@@ -458,9 +458,9 @@ export function PathwayDetail() {
                 <li key={b.n}>{b.ch[0][1]}</li>
               ))}
           </ul>
-          <ArrowLink to="/learn/future-map">
+          <TextLink to="/learn/future-map">
             Reflect with your Future Map
-          </ArrowLink>
+          </TextLink>
         </div>
       </section>
       <section className="wrap section">
@@ -489,7 +489,7 @@ export function PathwayDetail() {
               .filter((b) => b.l === l.n)
               .map((b) => (
                 <p key={b.n}>
-                  <Link to={bookPath(b)}>{b.p} ↗</Link>
+                  <Link to={bookPath(b)}>{b.p} </Link>
                 </p>
               ))}
             <p className="caption">
@@ -545,12 +545,12 @@ export function WorkshopDetail() {
             campus series, executive briefings and in-house programmes. The
             format for this topic has not yet been announced.
           </p>
-          <ArrowLink to={bookPath(books[0])}>
+          <TextLink to={bookPath(books[0])}>
             Read about the source book
-          </ArrowLink>
-          <ArrowLink to={levelPath(levels[0])}>
+          </TextLink>
+          <TextLink to={levelPath(levels[0])}>
             Explore Digital Awareness
-          </ArrowLink>
+          </TextLink>
           <div className="theme-index">
             {themes.map((t) => (
               <span className={t === w.category ? "active" : ""} key={t}>

@@ -1,7 +1,7 @@
 import { asset } from "../lib/assets";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+
 import {
   audience,
   books,
@@ -10,7 +10,7 @@ import {
   levelPath,
   cover,
 } from "../data/content";
-import { ArrowLink, ButtonLink, Closing, Reveal } from "../components/UI";
+import { TextLink, ButtonLink, Closing, Reveal } from "../components/UI";
 export function JourneyFinder() {
   const [selected, setSelected] = useState(0);
   return (
@@ -71,7 +71,6 @@ export function JourneyFinder() {
             >
               <span className="index">0{i + 1}</span>
               {label}
-              <ArrowUpRight size={20} />
             </button>
           ))}
         </div>
@@ -91,9 +90,9 @@ export function JourneyFinder() {
           <div>
             <span className="eyebrow">YOUR NEXT CHAPTER</span>
             <h3>{audience[selected][1]}</h3>
-            <ArrowLink to={audience[selected][2]}>
+            <TextLink to={audience[selected][2]}>
               Explore this direction
-            </ArrowLink>
+            </TextLink>
           </div>
         </div>
       </div>
@@ -118,9 +117,9 @@ export function Curriculum() {
             From finding your place to shaping what comes next. A curriculum
             designed to grow with you.
           </p>
-          <ArrowLink to="/learn/pathways">
+          <TextLink to="/learn/pathways">
             Explore all learning pathways
-          </ArrowLink>
+          </TextLink>
           <p className="caption">
             Curriculum in development. Books and workshops open progressively.
           </p>
@@ -156,11 +155,10 @@ export function Curriculum() {
                   <Link key={b.n} to={bookPath(b)}>
                     <span>BOOK {String(b.n).padStart(2, "0")}</span>
                     {b.t}
-                    <ArrowUpRight size={16} />
                   </Link>
                 ))}
             </div>
-            <ArrowLink to={levelPath(l)}>Discover Level {l.w}</ArrowLink>
+            <TextLink to={levelPath(l)}>Discover Level {l.w}</TextLink>
           </div>
         </div>
       </div>
@@ -230,15 +228,15 @@ export function MembershipPreview() {
         <div className="price">
           $370<small>USD / year</small>
         </div>
-        <ArrowLink to="/membership/founding">Become a founder</ArrowLink>
+        <TextLink to="/membership/founding">Become a founder</TextLink>
       </div>
       <p className="caption">
         Published membership prices. Benefits open with programme launches. Live
         enrolment is not yet connected.
       </p>
-      <ArrowLink to="/membership">
+      <TextLink to="/membership">
         Compare membership and planned benefits
-      </ArrowLink>
+      </TextLink>
     </section>
   );
 }
@@ -269,13 +267,11 @@ export default function Home() {
           <ButtonLink to="/learn/pathways">
             Explore your learning journey
           </ButtonLink>
-          <ArrowLink to="/about">Discover SHE.AI</ArrowLink>
+          <TextLink to="/about">Discover SHE.AI</TextLink>
         </div>
         <div className="hero-bottom">
           <span>INTELLIGENCE. BELONGING. POSSIBILITY.</span>
-          <a href="#a-new-era">
-            A new era begins below <ArrowRight size={15} />
-          </a>
+          <a href="#a-new-era">A new era begins below</a>
         </div>
         <span className="hero-image-credit">CONCEPTUAL CAMPAIGN IMAGERY</span>
       </section>
@@ -300,9 +296,9 @@ export default function Home() {
                 begins from what women already know, creating pathways to
                 participate in—and help shape—the systems changing our world.
               </p>
-              <ArrowLink to="/about/institute">
+              <TextLink to="/about/institute">
                 Meet the institution behind the vision
-              </ArrowLink>
+              </TextLink>
             </div>
           </div>
         </Reveal>
@@ -323,7 +319,7 @@ export default function Home() {
             One connected vision.
             <br />A lifetime of possibility.
             <br />
-            <Link to="/passport">Discover the Passport ↗</Link>
+            <Link to="/passport">Discover the Passport </Link>
           </p>
         </div>
       </section>
@@ -341,9 +337,9 @@ export default function Home() {
               One hundred planned books. Ten connected levels. An intellectual
               collection for women shaping the age of intelligence.
             </p>
-            <ArrowLink light to="/learn/books">
+            <TextLink light to="/learn/books">
               Enter the collection
-            </ArrowLink>
+            </TextLink>
           </div>
           <div className="book-display">
             <img
@@ -373,9 +369,9 @@ export default function Home() {
             <span className="status-line">
               In editorial · Release date to be announced
             </span>
-            <ArrowLink light to={bookPath(books[0])}>
+            <TextLink light to={bookPath(books[0])}>
               Discover Book One
-            </ArrowLink>
+            </TextLink>
           </div>
         </div>
       </section>
@@ -421,7 +417,6 @@ export default function Home() {
                   <h3>{t}</h3>
                   <p>{d}</p>
                 </div>
-                <ArrowUpRight size={22} />
               </Link>
             ))}
           </div>
@@ -447,7 +442,7 @@ export default function Home() {
               In development. Credential standards, the card and the app are
               planned. No external accreditation is claimed.
             </p>
-            <ArrowLink to="/passport">Explore the Passport vision</ArrowLink>
+            <TextLink to="/passport">Explore the Passport vision</TextLink>
           </div>
         </div>
       </section>
@@ -470,9 +465,9 @@ export default function Home() {
               <ButtonLink to="/community/girls">
                 Discover SHE.AI Girls
               </ButtonLink>
-              <ArrowLink light to="/institutions/education">
+              <TextLink light to="/institutions/education">
                 For schools and educators
-              </ArrowLink>
+              </TextLink>
             </div>
           </div>
           <div className="girls-art" aria-hidden="true">
@@ -506,9 +501,9 @@ export default function Home() {
             international perspective to a deeply grounded question: where is
             the woman?
           </p>
-          <ArrowLink to="/about/founder">
+          <TextLink to="/about/founder">
             Meet the woman behind the vision
-          </ArrowLink>
+          </TextLink>
         </div>
       </section>
       <section className="events-preview section">
@@ -522,7 +517,7 @@ export default function Home() {
                 <em>at this table.</em>
               </h2>
             </div>
-            <ArrowLink to="/events">Explore our gatherings</ArrowLink>
+            <TextLink to="/events">Explore our gatherings</TextLink>
           </div>
           <div className="event-editorial">
             <Link to="/events/high-tea" className="tea-feature">
@@ -548,9 +543,7 @@ export default function Home() {
                 <br />
                 Date to be announced
               </p>
-              <span className="text-link">
-                Discover the High Tea <ArrowUpRight size={20} />
-              </span>
+              <span className="text-link">Discover the High Tea</span>
             </Link>
             <Link to="/events/conference" className="conference-feature">
               <span className="eyebrow">THE GLOBAL CONFERENCE</span>
@@ -569,9 +562,7 @@ export default function Home() {
                 <br />
                 Date and venue to be announced.
               </p>
-              <span className="text-link">
-                Explore the conference <ArrowUpRight size={20} />
-              </span>
+              <span className="text-link">Explore the conference</span>
             </Link>
           </div>
         </div>
@@ -615,7 +606,7 @@ export default function Home() {
             six editorial themes behind the book’s Featuring section, and how
             voices will be gathered—with consent.
           </p>
-          <ArrowLink to="/community/her-voices">Discover Her Voices</ArrowLink>
+          <TextLink to="/community/her-voices">Discover Her Voices</TextLink>
         </div>
         <div className="voices-type">
           <span>“</span>

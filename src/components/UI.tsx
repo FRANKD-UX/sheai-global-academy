@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowRight, Bookmark, Check } from "lucide-react";
+import { Bookmark, Check } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 import type { Book } from "../data/content";
 import { bookPath, cover } from "../data/content";
-export function ArrowLink({
+export function TextLink({
   to,
   children,
   light = false,
@@ -16,24 +16,71 @@ export function ArrowLink({
   return (
     <Link className={`text-link ${light ? "light" : ""}`} to={to}>
       {children}
-      <ArrowUpRight size={19} />
     </Link>
   );
+}
+type ButtonVariant = "primary" | "secondary" | "outlined";
+function buttonClass(variant: ButtonVariant, className = "") {
+  return `button ${variant === "primary" ? "" : "secondary"} ${className}`.trim();
 }
 export function ButtonLink({
   to,
   children,
   secondary = false,
+  variant,
+  className = "",
 }: {
   to: string;
   children: ReactNode;
   secondary?: boolean;
+  variant?: ButtonVariant;
+  className?: string;
 }) {
   return (
-    <Link className={`button ${secondary ? "secondary" : ""}`} to={to}>
+    <Link
+      className={buttonClass(
+        variant || (secondary ? "secondary" : "primary"),
+        className,
+      )}
+      to={to}
+    >
       {children}
-      <ArrowRight size={17} />
     </Link>
+  );
+}
+export function ActionButton({
+  variant = "primary",
+  loading = false,
+  className = "",
+  children,
+  disabled,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  loading?: boolean;
+}) {
+  return (
+    <button
+      {...props}
+      className={buttonClass(variant, className)}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+    >
+      {loading && <span className="button-progress" aria-hidden="true" />}
+      {children}
+    </button>
+  );
+}
+export function IconButton({
+  className = "",
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type="button"
+      {...props}
+      className={`icon-button ${className}`.trim()}
+    />
   );
 }
 export function Reveal({
@@ -124,14 +171,13 @@ export function BookCard({
           LEVEL {book.l} · {book.st}
         </span>
         {toggle && (
-          <button
-            className="icon-button"
+          <IconButton
             aria-label={`${saved ? "Unsave" : "Save"} ${book.t}`}
             aria-pressed={saved}
             onClick={() => toggle(String(book.n))}
           >
             {saved ? <Check size={17} /> : <Bookmark size={17} />}
-          </button>
+          </IconButton>
         )}
       </div>
       <h3>
@@ -165,7 +211,7 @@ export function Empty({ reset }: { reset: () => void }) {
         collection.
       </p>
       <button className="button" onClick={reset}>
-        Reset filters <ArrowRight size={17} />
+        Reset filters
       </button>
     </div>
   );
@@ -186,7 +232,7 @@ export function Closing() {
             intelligence.
           </p>
           <ButtonLink to="/join">Begin your SHE.AI journey</ButtonLink>
-          <ArrowLink to="/learn">Explore the Academy</ArrowLink>
+          <TextLink to="/learn">Explore the Academy</TextLink>
         </div>
       </div>
     </section>

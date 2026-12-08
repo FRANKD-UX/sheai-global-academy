@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLink, ButtonLink, PageIntro } from "../components/UI";
+import { TextLink, ButtonLink, PageIntro } from "../components/UI";
 import { InterestForm } from "../components/Forms";
 import NotFound from "./NotFound";
 export default function Events() {
@@ -111,8 +111,9 @@ export function EventDetail({ type }: { type?: "tea" | "conference" }) {
                 : "The Future Belongs to Her. One hundred women from ten sectors, in one room for one day."}
             </p>
             <a href="#event-interest" className="button">
-              {tea ? "Explore a seat or host enquiry" : "Explore participation"}{" "}
-              ↗
+              {tea
+                ? "Explore a seat or host enquiry"
+                : "Explore participation"}{" "}
             </a>
           </div>
           <span className="status-line">
@@ -205,7 +206,7 @@ export function EventDetail({ type }: { type?: "tea" | "conference" }) {
               {tea ? "author and host" : "convenor and opening speaker"}. Other
               speakers, final timings and logistics have not been confirmed.
             </p>
-            <ArrowLink to="/about/founder">Meet the author</ArrowLink>
+            <TextLink to="/about/founder">Meet the author</TextLink>
           </div>
           <ol className="programme-list">
             {(tea
@@ -280,7 +281,7 @@ export function EventDetail({ type }: { type?: "tea" | "conference" }) {
           </p>
           <p>No seat is reserved through this preview.</p>
           <Link className="text-link" to="/sponsorship">
-            Support the gathering ↗
+            Support the gathering
           </Link>
         </div>
         <InterestForm

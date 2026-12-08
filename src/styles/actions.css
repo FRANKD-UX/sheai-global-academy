@@ -1,0 +1,247 @@
+/* SHE.AI Workshops reference: rounded ends, centred uppercase type, 50px height. */
+:root {
+  --action-radius: 999px;
+  --action-min-height: 50px;
+  --action-padding-block: 12px;
+  --action-padding-inline: 30px;
+  --action-font-size: 12.5px;
+  --action-font-weight: 500;
+  --action-tracking: 0.12em;
+  --action-group-gap: 12px;
+  --action-primary: #57378c;
+  --action-primary-hover: #402568;
+  --action-primary-active: #34204f;
+  --action-on-primary: #fff;
+  --action-secondary-hover: #eee6f9;
+  --action-focus: #80572d;
+  --action-duration: 0.2s;
+}
+.button {
+  --button-bg: var(--action-primary);
+  --button-hover: var(--action-primary-hover);
+  --button-ink: var(--action-on-primary);
+  --button-outline: var(--action-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--action-radius);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  text-transform: uppercase;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  text-decoration: none;
+  transition:
+    background-color var(--action-duration),
+    color var(--action-duration),
+    border-color var(--action-duration);
+}
+/* Keep former page-specific button sizes on the shared responsive tokens. */
+.button,
+.hero .button,
+.map-controls .button,
+.book-detail .button,
+.interest-form .button {
+  min-height: var(--action-min-height);
+  padding: var(--action-padding-block) var(--action-padding-inline);
+  font-size: var(--action-font-size);
+  font-weight: var(--action-font-weight);
+  letter-spacing: var(--action-tracking);
+  gap: 10px;
+}
+.button:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--button-hover);
+  transform: none;
+}
+.button:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--action-primary-active);
+  color: #fff;
+}
+.button.secondary {
+  background: transparent;
+  color: var(--button-outline);
+  border-color: currentColor;
+}
+.button.secondary:hover:not(:disabled) {
+  background: var(--action-secondary-hover);
+  color: var(--action-primary-hover);
+  border-color: currentColor;
+}
+.button.secondary[aria-pressed="true"] {
+  background: var(--action-secondary-hover);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.button[aria-busy="true"] {
+  cursor: progress;
+}
+.button:focus-visible,
+.icon-button:focus-visible {
+  outline: 3px solid var(--action-focus);
+  outline-offset: 4px;
+}
+.dark .button {
+  --button-bg: #f5eddf;
+  --button-hover: #eadcc3;
+  --button-ink: #201a34;
+  --button-outline: #f5eddf;
+}
+.dark .button.secondary:hover:not(:disabled) {
+  background: #ffffff0d;
+  color: #fff;
+}
+.dark .button:focus-visible {
+  outline-color: #d9ac65;
+}
+.editorial-page.dark .enquiry-section .button,
+.editorial-page.dark .closing .button {
+  --button-bg: var(--action-primary);
+  --button-hover: var(--action-primary-hover);
+  --button-ink: #fff;
+  --button-outline: var(--action-primary);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  border-color: transparent;
+}
+.editorial-page.dark .enquiry-section .button:hover,
+.editorial-page.dark .closing .button:hover {
+  background: var(--button-hover);
+}
+.button-progress {
+  width: 1em;
+  height: 1em;
+  border: 1px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: button-progress 0.8s linear infinite;
+}
+@keyframes button-progress {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6em;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 0;
+  border-bottom: 1px solid #a69aa7;
+  background: transparent;
+  padding: 8px 0;
+  margin-top: 20px;
+  text-align: left;
+  transition:
+    color var(--action-duration),
+    border-color var(--action-duration);
+}
+.text-link:hover {
+  color: var(--action-primary-hover);
+  border-bottom-color: currentColor;
+}
+.dark .text-link:hover {
+  color: #eadcc3;
+}
+.editorial-page.dark .text-link:hover {
+  color: var(--action-primary-hover);
+}
+.hero-content > .text-link {
+  width: max-content;
+  max-width: 100%;
+}
+.girls-section .button-row,
+.book-detail .button-row {
+  gap: var(--action-group-gap);
+}
+.catalogue-explore,
+.member-preview-row > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--action-duration);
+}
+.catalogue-explore:hover,
+.member-preview-row > a:hover {
+  color: var(--action-primary);
+}
+.search-results > a {
+  padding-right: 0;
+}
+.icon-button {
+  border-radius: 50%;
+  transition:
+    color var(--action-duration),
+    background-color var(--action-duration);
+}
+.icon-button:hover {
+  background-color: #eee6f966;
+}
+.billing-toggle button,
+.level-tabs button {
+  transition:
+    color var(--action-duration),
+    background-color var(--action-duration),
+    border-color var(--action-duration);
+}
+@media (max-width: 650px) {
+  .button {
+    --action-font-size: 11px;
+    --action-padding-inline: 24px;
+  }
+  .catalogue-explore {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-progress {
+    animation: none;
+  }
+}
+.button.secondary:active:not(:disabled) {
+  background: #e1d4ed;
+  color: var(--action-primary-active);
+}
+.dark .button.secondary:active:not(:disabled) {
+  background: #ffffff1a;
+  color: #fff;
+}
+.conference-hero .button {
+  --button-bg: #eadac1;
+  --button-hover: #dcc8a8;
+  --button-ink: #201a34;
+}
+.dark .icon-button:focus-visible,
+footer .icon-button:focus-visible {
+  outline-color: #d9ac65;
+}
+.editorial-page.dark .enquiry-section .button:focus-visible,
+.editorial-page.dark .closing .button:focus-visible {
+  outline-color: var(--action-focus);
+}
+@media (max-width: 650px) {
+  .header-actions .button.header-join {
+    display: none;
+  }
+}
+.dark .icon-button:hover,
+footer .icon-button:hover {
+  color: #faf7f1;
+  background-color: #ffffff0d;
+}

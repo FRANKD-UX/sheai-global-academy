@@ -18,6 +18,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1000 },
     reducedMotion: "reduce",
+    extraHTTPHeaders: { "Cache-Control": "no-cache" },
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -28,8 +29,14 @@ try {
           timeout: 60000,
         });
         assert.equal(response.status(), 200, route + " must serve static HTML");
+        const html = await response.text();
+        assert.doesNotMatch(
+          html,
+          /\u2197|lucide-(?:arrow-up-right|move-up-right|external-link)/,
+          route + " must not contain decorative diagonal arrows",
+        );
         assert.match(
-          await response.text(),
+          html,
           /<h1[ >]/,
           route + " must include prerendered content",
         );
@@ -81,6 +88,15 @@ try {
       "Broken images on " + route,
     );
   }
+  await page.goto(origin + "/");
+  assert.equal(
+    await page
+      .locator("main .button")
+      .first()
+      .evaluate((element) => getComputedStyle(element).borderRadius),
+    "999px",
+    "The deployed button system must match the verified original identity",
+  );
   await page.goto(origin + "/learn/books/");
   await page.getByLabel("Search books").fill("Digital Confidence");
   assert.equal(await page.locator(".book-card").count(), 1);

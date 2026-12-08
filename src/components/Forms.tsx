@@ -1,8 +1,9 @@
+import { ActionButton } from "./UI";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
@@ -48,7 +49,7 @@ export function InterestForm({
           target="_blank"
           rel="noreferrer"
         >
-          Continue on WhatsApp ↗
+          Continue on WhatsApp
         </a>
         <button
           className="text-link"
@@ -131,9 +132,7 @@ export function InterestForm({
       {errors.consent && (
         <span className="error">{errors.consent.message}</span>
       )}
-      <button className="button" type="submit">
-        Review my interest <ArrowRight size={17} />
-      </button>
+      <ActionButton type="submit">Review my interest</ActionButton>
     </form>
   );
 }
@@ -207,9 +206,7 @@ export function StoryForm() {
         </p>
       )}
       <div className="button-row">
-        <button className="button">
-          Review my story <ArrowRight size={17} />
-        </button>
+        <ActionButton type="submit">Review my story</ActionButton>
         <button
           type="button"
           className="button secondary"

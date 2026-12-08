@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import { books, bookPath, levels, levelPath } from "../data/content";
 import { recommend } from "../lib/recommend";
 import type { Answers } from "../lib/recommend";
-import { ArrowLink, BookCard, PageIntro } from "../components/UI";
+import { TextLink, BookCard, PageIntro } from "../components/UI";
 const questions: {
   key: keyof Answers;
   title: string;
@@ -104,9 +104,9 @@ export default function FutureMap() {
             No AI service. No assessment or qualification. Your answers remain
             in this page’s memory and are cleared when you leave or restart.
           </p>
-          <ArrowLink to={bookPath(books[0])}>
+          <TextLink to={bookPath(books[0])}>
             Discover the book behind the map
-          </ArrowLink>
+          </TextLink>
         </aside>
         <div className="map-panel">
           {!done ? (
@@ -138,7 +138,6 @@ export default function FutureMap() {
                       }
                     />
                     {option}
-                    <span aria-hidden="true">↗</span>
                   </label>
                 ))}
               </fieldset>
@@ -162,7 +161,6 @@ export default function FutureMap() {
                   {step === questions.length - 1
                     ? "Reveal my direction"
                     : "Continue"}
-                  <ArrowRight size={17} />
                 </button>
               </div>
             </>
@@ -181,9 +179,9 @@ export default function FutureMap() {
                     {answers.objective}.
                   </p>
                 </div>
-                <ArrowLink to={levelPath(levels[result.level - 1])}>
+                <TextLink to={levelPath(levels[result.level - 1])}>
                   Explore your recommended pathway
-                </ArrowLink>
+                </TextLink>
                 <h3>Begin exploring these books.</h3>
                 <div className="map-books">
                   {books

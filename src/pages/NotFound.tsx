@@ -1,4 +1,4 @@
-import { ButtonLink, ArrowLink } from "../components/UI";
+import { ButtonLink, TextLink } from "../components/UI";
 export default function NotFound() {
   return (
     <section className="wrap section not-found">
@@ -12,7 +12,7 @@ export default function NotFound() {
         search the collection.
       </p>
       <ButtonLink to="/">Return to SHE.AI</ButtonLink>
-      <ArrowLink to="/search">Search the Academy</ArrowLink>
+      <TextLink to="/search">Search the Academy</TextLink>
     </section>
   );
 }
