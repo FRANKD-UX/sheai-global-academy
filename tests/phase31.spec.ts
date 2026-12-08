@@ -78,6 +78,25 @@ test("launch overview presents central statuses without invented dates", async (
   await expect(page.locator(".launch-list")).not.toContainText(/202[4-9]/);
 });
 
+test("upcoming gatherings use responsive editorial imagery", async ({
+  page,
+}) => {
+  await page.goto("/events");
+  const images = page.locator(".event-list .event-image img");
+  await expect(images).toHaveCount(2);
+  await expect(images.nth(0)).toHaveAttribute("src", /digital-high-tea\.webp/);
+  await expect(images.nth(1)).toHaveAttribute("src", /global-conference\.webp/);
+  await expect
+    .poll(() =>
+      images.evaluateAll((items) =>
+        items.every(
+          (item) => item instanceof HTMLImageElement && item.naturalWidth > 0,
+        ),
+      ),
+    )
+    .toBe(true);
+});
+
 test("Book One and contact journeys retain accurate assets and actions", async ({
   page,
 }) => {
